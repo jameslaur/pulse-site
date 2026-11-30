@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T17:09:26+00:00",
+ "generated_at": "2026-11-30T20:29:26+00:00",
  "cards": {
   "276": [
    {
@@ -112,12 +112,12 @@
    {
     "card_id": "MYS.EXCHANGE_RATE",
     "n": "Ringgit per US dollar",
-    "v": "RM 4.08",
-    "p": "Oct 2026",
-    "c": "ringgit 3% stronger than a year ago",
+    "v": "RM 4.09",
+    "p": "Nov 2026",
+    "c": "ringgit 2% stronger than a year ago",
     "t": "good",
-    "period": "2026-10-01",
-    "updated": "2026-11-20",
+    "period": "2026-11-01",
+    "updated": "2026-11-30",
     "label": "final",
     "stale": false,
     "checking": false,
@@ -3736,8 +3736,8 @@
    ],
    [
     "Ringgit per US dollar",
-    "Ringgit per US dollar, Oct 2026",
-    "RM 4.08"
+    "Ringgit per US dollar, Nov 2026",
+    "RM 4.09"
    ],
    [
     "Goods exports",
