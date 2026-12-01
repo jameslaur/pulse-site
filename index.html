@@ -985,7 +985,7 @@ const scale = d3.scaleLinear().domain([0,25,50,75,100]).range(['#D92D20','#F7900
 const stage = document.getElementById('stage');
 const canvas = document.getElementById('globe');
 const ctx = canvas.getContext('2d');
-const projection = d3.geoOrthographic().clipAngle(90).precision(0.4);
+const projection = d3.geoOrthographic().clipAngle(89.995).precision(0.4);   // a hair inside 90: a border lying exactly on the edge can make d3 draw a country inside-out
 const path = d3.geoPath(projection, ctx);
 const HITPATH = d3.geoPath(projection);
 const graticule = d3.geoGraticule10();
@@ -1021,8 +1021,8 @@ function draw(){
   // countries
   const DISC = Math.PI * projection.scale() ** 2;
   for (const f of features){
-    // safety: a small island must never cover a big part of the globe (an inside-out outline would flood the map)
-    if (f.properties.small && HITPATH.area(f) > DISC * 0.05) continue;
+    // safety: no shape may cover more of the globe than a real country could (an inside-out outline would flood the map)
+    if (HITPATH.area(f) > DISC * (f.properties.small ? 0.05 : 0.5)) continue;
     ctx.beginPath(); path(f);
     const d = DATA[f.id], v = d ? scoreOf(d) : null;
     ctx.fillStyle = v != null ? scale(v) : NAVY;
