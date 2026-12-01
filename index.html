@@ -1019,7 +1019,10 @@ function draw(){
   // graticule
   ctx.beginPath(); path(graticule); ctx.strokeStyle = 'rgba(120,150,200,.08)'; ctx.lineWidth = 0.6; ctx.stroke();
   // countries
+  const DISC = Math.PI * projection.scale() ** 2;
   for (const f of features){
+    // safety: a small island must never cover a big part of the globe (an inside-out outline would flood the map)
+    if (f.properties.small && HITPATH.area(f) > DISC * 0.05) continue;
     ctx.beginPath(); path(f);
     const d = DATA[f.id], v = d ? scoreOf(d) : null;
     ctx.fillStyle = v != null ? scale(v) : NAVY;
