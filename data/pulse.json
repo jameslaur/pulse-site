@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T01:45:25+00:00",
+ "generated_at": "2026-12-01T12:17:02+00:00",
  "cards": {
   "276": [
    {
@@ -50,13 +50,13 @@
    {
     "card_id": "DEU.INFLATION_CPI",
     "n": "Inflation",
-    "v": "2.9%",
-    "p": "Oct 2026",
-    "c": "from 2.3% a year ago",
+    "v": "2.7%",
+    "p": "Nov 2026",
+    "c": "from 2.5% a year ago",
     "t": "bad",
-    "period": "2026-10-01",
-    "updated": "2026-11-18",
-    "label": "final",
+    "period": "2026-11-01",
+    "updated": "2026-12-01",
+    "label": "estimate",
     "stale": false,
     "checking": false,
     "check_detail": "no independent headline series; freshness and labels apply",
@@ -2654,6 +2654,10 @@
     [
      "2026-10",
      2.9
+    ],
+    [
+     "2026-11",
+     2.7
     ]
    ],
    "une": [
@@ -3803,8 +3807,8 @@
    ],
    [
     "Inflation",
-    "Inflation, Oct 2026",
-    "2.9%"
+    "Inflation, Nov 2026",
+    "2.7%"
    ],
    [
     "Unemployment (EU measure)",
