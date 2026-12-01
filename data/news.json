@@ -1,0 +1,159 @@
+{
+ "updated": "2026-12-01",
+ "policy": "News is summarised in Pulse's own words with a link to the source. Every party and candidate is described the same way, using what they themselves said or did. Business notes describe practical effects only and never judge politicians. News never changes any score. Election alerts appear automatically when a national election or referendum is less than 90 days away.",
+ "countries": {
+  "458": {
+   "elections": [
+    {"name": "General election (GE16)", "date": null, "national": true, "status": "not announced",
+     "detail": "No date announced yet. If Parliament runs its full term it dissolves in December 2027, and the election must follow within 60 days. The Election Commission sets the date.",
+     "body": "Election Commission of Malaysia (SPR)", "url": "https://www.spr.gov.my"},
+    {"name": "Sarawak state election", "date": null, "national": false, "status": "expected",
+     "detail": "A state election, not a national one, so it doesn't trigger an alert.", "body": "Election Commission of Malaysia (SPR)", "url": "https://www.spr.gov.my"}
+   ],
+   "political": [
+    {"h": "Barisan Nasional keeps control of Melaka in the state election", "date": "16 Nov 2026", "src": "The Vibes",
+     "url": "https://www.thevibes.com/articles/news/129611/phs-melaka-gains-point-to-need-for-wider-political-cooperation-says-amirudin",
+     "sum": "In the 14 November Melaka state election, Barisan Nasional won 21 of the 28 seats, Pakatan Harapan four and Perikatan Nasional three. At the federal level, Pakatan Harapan and Barisan Nasional govern together while competing against each other in state elections.",
+     "means": "A state result: federal policy and the national budget don't change. The date of the next general election has not been announced."},
+    {"h": "Partners in the federal government debate their partnership after state losses", "date": "16 Nov 2026", "src": "Bloomberg, via ThePrint",
+     "url": "https://theprint.in/world/anwars-coalition-suffers-third-straight-regional-poll-defeat/3099124/",
+     "sum": "Pakatan Harapan has now lost three state elections this year. Senior DAP leaders have called for UMNO ministers to be removed from the federal cabinet; no change to the government has been announced.",
+     "means": "Open disagreement inside a governing coalition can slow decisions on new policies. Existing laws and the 2027 budget are unaffected for now."}
+   ],
+   "areas": {}
+  },
+  "276": {
+   "elections": [
+    {"name": "Federal (Bundestag) election", "date": null, "national": true, "status": "due early 2029",
+     "detail": "Due in early 2029: it must be held 46–48 months after the Bundestag first sat (25 March 2025), unless an early election is called. The Federal President sets the date.",
+     "body": "Federal Returning Officer", "url": "https://bundeswahlleiterin.de/en/bundestagswahlen/2029.html"}
+   ],
+   "political": [
+    {"h": "Coalition agrees a temporary electricity tax cut for households", "date": "18 Nov 2026", "src": "Bloomberg Tax",
+     "url": "https://news.bgov.com/daily-tax-report-international/merzs-coalition-agrees-to-slash-electricity-tax-for-households",
+     "sum": "The CDU/CSU–SPD coalition led by Chancellor Friedrich Merz agreed a temporary cut to the electricity tax for households while the federal budget is under pressure.",
+     "means": "Somewhat lower power bills for households while the cut lasts; it leaves less room in an already tight federal budget."},
+    {"h": "Government sets out a 34-measure reform package", "date": "2026", "src": "Federal Government of Germany",
+     "url": "https://www.bundesregierung.de/breg-en/service/pension-job-market-tax-reforms-2445962",
+     "sum": "The governing coalition agreed 34 measures covering competitiveness, red tape, the welfare state and taxes, including dropping many reporting obligations to government bodies. Implementation is planned by the end of 2026.",
+     "means": "If carried out as planned, companies would face less paperwork. Most measures still need laws passed by parliament."},
+    {"h": "Coalition leaders pledge to speed up reforms", "date": "8 Oct 2026", "src": "Reuters, via Internazionale",
+     "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/10/08/german-coalition-affirms-reform-agenda-amid-historic-test-for-democracy",
+     "sum": "Senior coalition members told their lawmakers they would push reforms through quickly, as the government faces record-low approval ratings. Pressures include welfare costs from an ageing population and funding for defence and infrastructure.",
+     "means": "Pension, health and welfare changes are on the agenda; details and timing will matter for labour costs."}
+   ],
+   "areas": {}
+  },
+  "678": {
+   "elections": [
+    {"name": "Presidential election", "date": "2026-07-19", "national": true, "status": "held",
+     "detail": "Held on 19 July 2026. Parliamentary, local and regional elections followed on 27 September 2026. No national vote is due in the next 90 days.",
+     "body": "EU Election Observation Mission reports", "url": "https://www.eeas.europa.eu/eeas/about-eom-s%C3%A3o-tom%C3%A9-e-pr%C3%ADncipe-2026_en"}
+   ],
+   "political": [
+    {"h": "President Carlos Vila Nova re-elected in the first round", "date": "19 Jul 2026", "src": "GlobalSecurity.org",
+     "url": "https://www.globalsecurity.org/military/world/africa/stp-politics-2026.htm",
+     "sum": "The incumbent won a second five-year term with about 56% of the vote, so the runoff planned for 9 August wasn't needed. EU observers reported that nearly 59% of voters stayed home, a record low turnout.",
+     "means": "Continuity at the presidency for the next five years."},
+    {"h": "Parliamentary, local and regional elections held in an orderly vote", "date": "27 Sep 2026", "src": "EU Election Observation Mission",
+     "url": "https://www.eeas.europa.eu/eom-sao-tome-e-principe-2026/orderly-well-organised-legislative-poll-closes-electoral-cycle-marked-abstention-and-calls-judicial_en",
+     "sum": "Voters elected the 55 members of the National Assembly plus local and regional assemblies. EU observers called the vote orderly and well organised, noted low turnout across the election cycle and recommended judicial reform.",
+     "means": "With the 2026 election cycle complete, no national election is due for several years."}
+   ],
+   "areas": {}
+  },
+  "690": {
+   "elections": [
+    {"name": "Presidential and National Assembly elections", "date": null, "national": true, "status": "held 2025",
+     "detail": "The last national elections were held in 2025; President Patrick Herminie's government took office in late 2025. No national vote is due in the next 90 days.",
+     "body": "State House Seychelles", "url": "https://statehouse.gov.sc/news"}
+   ],
+   "political": [
+    {"h": "Government stops accepting business cheques from 1 December", "date": "Dec 2026", "src": "Ministry of Finance, Seychelles",
+     "url": "https://www.finance.gov.sc/blog/category/latest-news/page/2/",
+     "sum": "From 1 December 2026 the government no longer accepts cheques from businesses (non-individual cheques) as a form of payment.",
+     "means": "Companies paying taxes or fees must switch to other payment methods."},
+    {"h": "Fuel prices to adjust in phases; households' first 400 kWh shielded", "date": "31 Jul 2026", "src": "State House Seychelles",
+     "url": "https://statehouse.gov.sc/news?page=8",
+     "sum": "The government said it would pass on global fuel costs gradually while continuing to cushion the impact, and protected households from the fuel cost adjustment on their first 400 kWh of electricity.",
+     "means": "Energy costs for businesses may rise in steps rather than all at once."},
+    {"h": "Seychelles and India sign an agreement for 1,008 affordable homes", "date": "29 Jul 2026", "src": "State House Seychelles",
+     "url": "https://statehouse.gov.sc/news?page=8",
+     "sum": "The two governments signed an agreement to build 1,008 affordable homes.",
+     "means": "More construction activity over the coming years."}
+   ],
+   "areas": {}
+  },
+  "480": {
+   "elections": [
+    {"name": "General election", "date": null, "national": true, "status": "due by 2029",
+     "detail": "The current government took office in November 2024, and its programme runs 2025–2029. No national vote is due in the next 90 days.",
+     "body": "Government of Mauritius", "url": null}
+   ],
+   "political": [
+    {"h": "Mauritius and the UK aim for a shared plan on the Chagos Islands by year end", "date": "14 Nov 2026", "src": "The Rio Times",
+     "url": "https://www.riotimesonline.com/mauritius-pm-returns-chagos-water-crisis-talks/",
+     "sum": "Prime Minister Navin Ramgoolam returned from talks abroad; Mauritius and the UK agreed to work on a shared plan for the Chagos Islands with a year-end target, and he was due to brief MPs on 17 November.",
+     "means": "A sovereignty and diplomatic matter with no immediate effect on business rules."},
+    {"h": "October unrest led to a week-long night curfew", "date": "Oct 2026", "src": "The Rio Times",
+     "url": "https://www.riotimesonline.com/mauritius-pm-returns-chagos-water-crisis-talks/",
+     "sum": "Riots in October led to a nightly curfew from 13 to 19 October across about a third of the island, with 195 arrests reported.",
+     "means": "Short-term disruption to shops and night-time trade in affected areas; the curfew has ended."}
+   ],
+   "areas": {
+    "Government and Fiscal Health": [
+     {"h": "2026/27 budget: central government debt estimated at 79.4% of GDP", "date": "19 Jun 2026", "src": "Mauritius Chamber of Commerce and Industry",
+      "url": "https://www.mcci.org/media/416590/budget-highlight-26_27.pdf",
+      "sum": "Prime Minister Ramgoolam, who is also finance minister, presented the 2026/27 budget on 19 June. Budgetary central government debt was estimated at MUR 617.2 billion, about 79.4% of GDP, for 2025/26.",
+      "means": "High debt limits room for new spending or tax cuts; watch for credit-rating news."}
+    ]
+   }
+  },
+  "174": {
+   "elections": [
+    {"name": "Presidential and parliamentary elections", "date": null, "national": true, "status": "held 2024–25",
+     "detail": "The president was re-elected in January 2024 and parliament was elected in January 2025. No national vote is due in the next 90 days.",
+     "body": "Government of Comoros", "url": null}
+   ],
+   "political": [
+    {"h": "Fuel price rises suspended after strikes and deadly protests", "date": "16 May 2026", "src": "Reuters, via ThePrint",
+     "url": "https://theprint.in/world/comoros-suspends-fuel-price-hikes-after-deadly-protests/2933359/",
+     "sum": "The government raised diesel prices by 46% and petrol by 35%, citing the global oil price surge. A transport strike and protests followed, and the increases were suspended.",
+     "means": "Transport costs stay lower for now, but subsidising fuel costs the budget money."},
+    {"h": "President gives his son wider powers over government business", "date": "Mar 2026", "src": "Reuters, via ThePrint",
+     "url": "https://theprint.in/world/comoros-president-grants-sweeping-new-powers-to-his-son/2212933",
+     "sum": "A presidential decree lets Nour El Fath, the secretary general of the government, evaluate ministers and intervene at every stage of carrying out government decisions. The government spokesperson said the decree formalised his existing role.",
+     "means": "Government decisions run more through the presidency's office."}
+   ],
+   "areas": {
+    "Government and Fiscal Health": [
+     {"h": "World Bank: public debt 25.2% of GDP, high risk of debt distress", "date": "2026", "src": "World Bank",
+      "url": "https://www.worldbank.org/comoros",
+      "sum": "Public debt reached 25.2% of GDP in 2025. The January 2026 IMF–World Bank debt analysis keeps Comoros at high risk of debt distress.",
+      "means": "Borrowing room is limited even though debt looks low; new loans are likely to be concessional."}
+    ]
+   }
+  },
+  "462": {
+   "elections": [
+    {"name": "Presidential and parliamentary elections", "date": null, "national": true, "status": "separate timetables",
+     "detail": "In April 2026 voters rejected holding the presidential and parliamentary elections together, so they stay on separate timetables. No national vote is due in the next 90 days.",
+     "body": "President's Office, Maldives", "url": "https://presidency.gov.mv/Press/Article/36233"}
+   ],
+   "political": [
+    {"h": "Voters reject a constitutional change to hold presidential and parliamentary elections together", "date": "4 Apr 2026", "src": "MV+",
+     "url": "https://www.plus.mv/?p=161443",
+     "sum": "In the first nationwide referendum since 2007, held alongside local council elections, about 68–69% voted no to the Eighth Amendment, which proposed joint presidential and parliamentary elections. In the local elections the Maldivian Democratic Party kept the mayor's seat in all five cities.",
+     "means": "Election dates stay as they were; no change to economic policy."}
+   ],
+   "areas": {
+    "Government and Fiscal Health": [
+     {"h": "US$500 million sukuk repaid in April; large debt payments remain", "date": "11 Jun 2026", "src": "World Bank, Maldives Development Update",
+      "url": "https://www.worldbank.org/en/country/maldives/publication/maldives-development-update-2026",
+      "sum": "The government repaid its US$500 million sovereign sukuk and a US$400 million currency swap in April. The World Bank estimates public and publicly guaranteed debt at about 130% of GDP in 2025, with about US$1 billion of external debt payments still due in 2026.",
+      "means": "Avoiding default eased immediate risk, but heavy repayments keep pressure on foreign-currency reserves and imports."}
+    ]
+   }
+  }
+ }
+}

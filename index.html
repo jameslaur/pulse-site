@@ -5,24 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pulse — World Economic Globe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#050913; --ink:#F2F5FA; --muted:#A3B1C6; --line:rgba(163,177,198,.18);
     --panel:rgba(12,20,38,.92); --blue:#4F7DFF; --navy:#1E3A66;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;overflow:hidden}
+  html,body{font-variant-ligatures:none;margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
   #stage{position:fixed;inset:0;cursor:grab;touch-action:none}
   #stage.dragging{cursor:grabbing}
   canvas{display:block;width:100%;height:100%}
 
-  header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 24px;pointer-events:none;z-index:5}
+  header{position:fixed;top:0;left:0;right:0;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:12px 16px;pointer-events:none;z-index:5}
   header > *{pointer-events:auto}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand{display:flex;align-items:center;gap:10px;min-height:46px;text-decoration:none;color:var(--ink)}
   .brand b{font-size:22px;letter-spacing:-.02em}
   .brand span{font-size:13px;color:var(--muted);margin-left:6px}
   .spacer{flex:1 1 auto}
+  .find{display:flex;flex-direction:column;gap:8px;width:min(340px,100%)}
+  .find .search{width:100%;z-index:3}
+  .filter{position:relative;z-index:2}
+  .fbtn{width:100%;display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;color:var(--ink);background:rgba(12,20,38,.85);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:42px;cursor:pointer;text-align:left}
+  .fbtn:hover,.fbtn[aria-expanded="true"]{border-color:var(--blue)}
+  .fbtn .flab{color:var(--muted)}
+  .fbtn b{font-weight:600;flex:1 1 auto}
+  .fbtn .chev{transition:transform .15s}
+  .fbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .fmenu{position:absolute;top:48px;left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;list-style:none;margin:0;padding:6px;display:none;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .fmenu.open{display:block}
+  .fmenu button{width:100%;display:flex;align-items:center;gap:12px;font:inherit;font-size:14px;color:var(--ink);background:none;border:0;padding:9px 10px;border-radius:8px;cursor:pointer;min-height:40px;text-align:left}
+  .fmenu button:hover,.fmenu button:focus-visible{background:rgba(79,125,255,.18);outline:none}
+  .fmenu .box{width:18px;height:18px;flex:0 0 18px;border:1.5px solid #6B7FA3;border-radius:5px;display:grid;place-items:center}
+  .fmenu button[aria-checked="true"] .box{background:var(--blue);border-color:var(--blue)}
+  .fmenu button[aria-checked="false"] .box svg{display:none}
+  .fmenu .sep{height:1px;background:var(--line);margin:4px 8px}
   .search{position:relative;width:min(340px,100%)}
   .search input{width:100%;font:inherit;font-size:15px;padding:12px 14px 12px 40px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(12,20,38,.85);color:var(--ink);outline:none}
   .search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,125,255,.25)}
@@ -34,16 +51,16 @@
   .tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;background:rgba(163,177,198,.15);color:var(--muted)}
   .tag.has{background:rgba(71,205,137,.18);color:#75E0A7}
 
-  .quick{position:fixed;left:24px;top:84px;display:flex;flex-direction:column;gap:8px;z-index:4}
+  .quick{position:fixed;left:16px;top:68px;display:flex;flex-direction:column;gap:8px;z-index:4}
   .quick small{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
   .chip{display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:rgba(12,20,38,.8);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;min-height:44px;cursor:pointer}
   .chip:hover{border-color:var(--blue)}
-  .chip i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#06111f;font-weight:600}
+  .chip i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#06111f;font-weight:600}
 
-  .legend{position:fixed;left:24px;bottom:24px;background:rgba(12,20,38,.82);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;width:280px}
+  .legend{position:fixed;left:16px;bottom:16px;background:rgba(12,20,38,.82);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;width:280px}
   .legend h2{margin:0 0 10px;font-size:13px;font-weight:600}
   .bar{height:10px;border-radius:99px;background:linear-gradient(90deg,#D92D20,#F79009,#FDE272,#47CD89,#079455)}
-  .ticks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-top:5px}
+  .ticks{display:flex;justify-content:space-between;font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--muted);margin-top:5px}
   .nodata{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
   .nodata i{width:16px;height:16px;border-radius:4px;background:var(--navy);border:1px solid #3B5A8C}
   .legend p{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted)}
@@ -63,20 +80,67 @@
   aside h1{margin:4px 0 4px;font-size:30px;letter-spacing:-.02em;padding-right:48px}
   .sub{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.45}
   .scorebox{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
-  .scorebox .num{font-family:'IBM Plex Mono',monospace;font-size:44px;font-weight:600;line-height:1}
+  .scorebox .num{font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-size:44px;font-weight:600;line-height:1}
   .scorebox p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
   .toggle{display:flex;background:rgba(255,255,255,.06);border-radius:10px;padding:4px;gap:4px;margin-bottom:16px;width:max-content}
   .toggle button{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:7px;padding:7px 12px;min-height:34px;cursor:pointer;background:transparent;color:var(--muted)}
   .toggle button[aria-pressed="true"]{background:#F2F5FA;color:#0B1220}
   h3{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:22px 0 10px}
   .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  /* views: Global (globe) and Charts */
+  .views{display:flex;gap:4px;background:rgba(12,20,38,.85);border:1px solid var(--line);border-radius:12px;padding:4px;margin-left:8px}
+  .views button{font:inherit;font-size:14px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;min-height:36px}
+  .views button[aria-current="page"]{background:rgba(79,125,255,.22);color:var(--ink)}
+  .views button:hover{color:var(--ink)}
+  .charts{position:fixed;inset:0;z-index:6;background:var(--bg,#070d1c);overflow-y:auto;display:none}
+  body.view-charts .charts{display:block}
+  body.view-charts header{z-index:7;background:linear-gradient(var(--bg,#070d1c) 70%,transparent)}
+  body.view-charts header .find{display:none}
+  .cwrap{max-width:980px;margin:0 auto;padding:96px 24px 60px}
+  .cwrap h1{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}
+  .cwrap .lead{color:var(--muted);margin:0 0 16px;font-size:13px;line-height:1.5}
+  .cbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin-bottom:18px}
+  .cbar .filter{width:300px;max-width:100%}
+  .ptabs{display:flex;flex-wrap:wrap;gap:4px;background:rgba(12,20,38,.85);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .ptabs button{font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;min-height:34px}
+  .ptabs button[aria-selected="true"]{background:rgba(79,125,255,.22);color:var(--ink)}
+  .cbig{background:rgba(12,20,38,.6);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+  .cbig .ct{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .crank{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .crow2 .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .crow2 .nm svg{flex:none}
+  .crow2{border-bottom:1px solid var(--line)}
+  .crow2 > button{width:100%;display:grid;grid-template-columns:34px 210px 120px 1fr 70px 110px 18px;align-items:center;gap:12px;font:inherit;color:var(--ink);background:none;border:0;padding:14px 6px;cursor:pointer;text-align:left}
+  .crow2 > button:hover{background:rgba(79,125,255,.08)}
+  .crow2 .rk{font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;color:var(--muted);font-size:15px}
+  .crow2 .nm{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px}
+  .crow2 .sc{font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-size:20px;font-weight:600;text-align:right}
+  .crow2 .ch{font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-size:14px;text-align:right}
+  .crow2 .ch small{display:block;font-family:inherit;font-size:11px;color:var(--muted)}
+  .crow2 .chev2{transition:transform .15s;color:var(--muted)}
+  .crow2.open .chev2{transform:rotate(180deg)}
+  .cdet{display:none;padding:4px 6px 22px}
+  .crow2.open .cdet{display:block}
+  .cdet h3{margin:18px 0 8px}
+  .ctab{width:100%;border-collapse:collapse;font-size:14px}
+  .ctab td{padding:8px 4px;border-bottom:1px solid rgba(163,177,198,.12)}
+  .ctab td:nth-child(n+2){text-align:right;font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace}
+  .cnote{color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:14px}
+  .golink{font:inherit;font-size:13.5px;font-weight:600;color:#9DB7FF;background:none;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;margin-top:16px}
+  @media (max-width:640px){ .crow2 > button{grid-template-columns:26px 1fr 64px 84px 14px} .crow2 .spk,.crow2 .gap{display:none} .brand span{display:none} }
+  .cats .cat:last-child:nth-child(odd){grid-column:1/-1}
+  .elec{border:1px solid rgba(163,177,198,.25);border-radius:10px;padding:12px 14px;margin:8px 0}
+  .elec b{display:block;margin-bottom:4px}.elec p{margin:0 0 6px;color:#A3B1C6;font-size:13.5px;line-height:1.5}.elec a{font-size:13px;font-weight:600;color:#9DB7FF}
+  .ealert{border-left:3px solid #F2B84B;background:rgba(242,184,75,.10);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:13.5px;line-height:1.5}
+  .esoon{font-size:10.5px;font-weight:600;color:#1a1200;background:#F2B84B;border-radius:99px;padding:2px 7px;margin-left:4px}
+  .ealert b{display:block}.ealert.sample{opacity:.85}.ealert small{display:block;color:#A3B1C6;margin-top:4px;font-size:12px}
   .cat{text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
   .cat:hover,.cat:focus-visible{border-color:var(--blue);background:rgba(79,125,255,.10);outline:none}
   .cat .more{font-size:11.5px;color:#9DB7FF;margin-top:6px;display:block}
   .back{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:600;color:#9DB7FF;background:none;border:0;padding:8px 0;min-height:40px;cursor:pointer}
   .about{font-size:15px;line-height:1.6;color:#DCE3EE;margin:0}
   .dline{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:8px 0;border-top:1px solid var(--line)}
-  .dline b{font-family:'IBM Plex Mono',monospace;font-weight:600}
+  .dline b{font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-weight:600}
   .news{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
   .news .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
   .news h4{margin:0 0 8px;font-size:15.5px;line-height:1.35}
@@ -87,13 +151,13 @@
   .nonews{font-size:14px;color:var(--muted);line-height:1.55}
   .cat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
   .cat div{display:flex;justify-content:space-between;font-size:13px;gap:6px}
-  .cat b{font-family:'IBM Plex Mono',monospace}
+  .cat b{font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace}
   .cat .track{height:5px;background:rgba(255,255,255,.08);border-radius:9px;margin-top:8px;overflow:hidden}
   .cat .fill{height:5px;border-radius:9px}
   .ind{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
   .ind .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .ind .name{font-size:14px;font-weight:600}
-  .ind .val{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600}
+  .ind .val{font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-size:20px;font-weight:600}
   .ind .meta{font-size:12.5px;color:var(--muted)}
   .ind .upd{font-size:11.5px;color:var(--muted)}
   .ind .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -125,7 +189,7 @@
   .chart .ct b{font-size:14px}
   .chart .cs{font-size:12px;color:var(--muted);margin:0 0 6px;line-height:1.45}
   .chart .plot{position:relative}
-  .chart svg text.ax{font-family:'IBM Plex Mono',monospace;font-size:10.5px;fill:#8A97AD}
+  .chart svg text.ax{font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;fill:#8A97AD}
   .chart svg text.lab{font-size:11.5px;font-weight:600;fill:#DCE3EE}
   .chart svg text.ann{font-size:10.5px;fill:#A3B1C6}
   .lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#C9D3E2;margin:4px 0 2px}
@@ -136,13 +200,13 @@
   .ctip{position:absolute;top:0;pointer-events:none;background:#0B1220;border:1px solid rgba(163,177,198,.3);border-radius:9px;padding:7px 10px;font-size:12px;white-space:nowrap;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.4)}
   .ctip b{display:block;font-size:12px;margin-bottom:3px;color:#F2F5FA}
   .ctip div{display:flex;align-items:center;gap:6px;color:#C9D3E2}
-  .ctip div span{margin-left:auto;padding-left:12px;font-family:'IBM Plex Mono',monospace;color:#F2F5FA;font-weight:600}
+  .ctip div span{margin-left:auto;padding-left:12px;font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;color:#F2F5FA;font-weight:600}
   .ctip i{width:8px;height:8px;border-radius:50%;display:inline-block}
   details.tbl{margin:4px 0 2px}
   details.tbl summary{font-size:12px;color:#9DB7FF;cursor:pointer;padding:4px 0;min-height:28px}
   details.tbl .wrap{max-height:220px;overflow:auto;margin-top:4px}
   details.tbl table{width:100%;border-collapse:collapse;font-size:12px}
-  details.tbl th,details.tbl td{text-align:right;padding:4px 6px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace}
+  details.tbl th,details.tbl td{text-align:right;padding:4px 6px;border-top:1px solid var(--line);font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace}
   details.tbl th:first-child,details.tbl td:first-child{text-align:left}
   details.tbl th{font-family:inherit;color:var(--muted);font-weight:600;position:sticky;top:0;background:#101a30}
   .ind .row.top{align-items:center}
@@ -155,7 +219,7 @@
   details.inews summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px 10px;min-height:38px;font-size:13px;font-weight:600;color:#9DB7FF;border-radius:10px}
   details.inews summary::-webkit-details-marker{display:none}
   details.inews summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-  details.inews summary .cnt{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:#C9D3E2;background:rgba(255,255,255,.08);border-radius:99px;padding:1px 7px}
+  details.inews summary .cnt{font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:600;color:#C9D3E2;background:rgba(255,255,255,.08);border-radius:99px;padding:1px 7px}
   details.inews summary .lat{margin-left:auto;font-size:11.5px;font-weight:400;color:var(--muted)}
   details.inews summary .chev{flex:0 0 auto;transition:transform .2s}
   details.inews[open] summary .chev{transform:rotate(180deg)}
@@ -186,6 +250,7 @@
     header{padding:12px 14px}
     .brand span{display:none}
     .search{width:100%}
+    .find{width:100%}
     .quick{top:auto;bottom:150px;left:14px;flex-direction:row;flex-wrap:wrap}
     .quick small{display:none}
     .legend{left:14px;right:14px;bottom:14px;width:auto;padding:10px 12px}
@@ -202,25 +267,55 @@
 <header>
   <a class="brand" href="#" aria-label="Pulse home">
     <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#4F7DFF"/><path d="M5 15h4l2.5-6 4 11 2.5-7H23" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <b>Pulse</b><span>The world economy, country by country</span>
+    <b>Pulse</b>
   </a>
+  <nav class="views" aria-label="Pages"><button type="button" data-view="global" aria-current="page">Global</button><button type="button" data-view="charts">Charts</button></nav>
   <div class="spacer"></div>
+  <div class="find">
   <div class="search" role="search">
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#A3B1C6" stroke-width="2"/><path d="M20 20l-4-4" stroke="#A3B1C6" stroke-width="2" stroke-linecap="round"/></svg>
     <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Find a country</label>
     <input id="q" type="search" placeholder="Find a country…" autocomplete="off" aria-controls="res" aria-expanded="false">
     <ul class="results" id="res" role="listbox"></ul>
   </div>
+  <div class="filter" id="filter">
+    <button type="button" class="fbtn" id="fbtn" aria-haspopup="true" aria-expanded="false" aria-controls="fmenu">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z" fill="none" stroke="#A3B1C6" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="flab">Filter:</span><b id="fcur">Overall score</b>
+      <svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#A3B1C6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <ul class="fmenu" id="fmenu" role="menu" aria-label="Show on the globe"></ul>
+  </div>
+  </div>
 </header>
 
-<div class="quick" id="quick"><small>Countries with data</small></div>
+<div class="quick" id="quick" aria-label="Countries with data"></div>
 
 <section class="legend" aria-label="Map key">
-  <h2>Economic score <span class="badge">SAMPLE</span></h2>
+  <h2><span id="legtitle">Economic score</span> <span class="badge" id="legbadge">SAMPLE</span></h2>
   <div class="bar" aria-hidden="true"></div>
   <div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
   <div class="nodata"><i aria-hidden="true"></i>No data</div>
-  <p>Germany and Malaysia are the first countries Pulse covers. Their scores are samples until the scoring method is approved. The indicator figures inside are real.</p>
+  <p id="legnote">Germany and Malaysia are the first countries Pulse covers. Their scores are samples until the scoring method is approved. The indicator figures inside are real.</p>
+</section>
+
+<section class="charts" id="charts" aria-label="Charts">
+  <div class="cwrap"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Charts</h1>
+    <p class="lead">Every country Pulse covers, ranked like a stock list. <b>Today</b> ranks by current score; the other tabs rank by how much the score has grown over that time.</p>
+    <div class="cbar">
+      <div class="filter" id="cfilter">
+        <button type="button" class="fbtn" id="cfbtn" aria-haspopup="true" aria-expanded="false" aria-controls="cfmenu">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z" fill="none" stroke="#A3B1C6" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span class="flab">Filter:</span><b id="cfcur">Overall score</b>
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#A3B1C6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="fmenu" id="cfmenu" role="menu" aria-label="Rank countries by"></ul>
+      </div>
+      <div class="ptabs" id="ptabs" role="tablist" aria-label="Time period"></div>
+    </div>
+    <ol class="crank" id="crank"></ol>
+    <p class="cnote" id="cnote"></p>
+  </div>
 </section>
 
 <div class="controls">
@@ -243,7 +338,7 @@ const DATA = {
   '458': {
     name:'Malaysia', score:68,
     sub:'Upper-middle-income, export-driven economy · ringgit (RM)',
-    cats:[['Economic Growth',74],['Financial Stability',71],['International Trade',70],['Investment Environment',63],['Government & Fiscal',55],['Industry & Competitiveness',66]],
+    cats:[['Economic Growth',74],['Financial Stability',71],['International Trade',70],['Investment Environment',63],['Government & Fiscal',55],['Industry & Competitiveness',66],['Political Stability',60]],
     inds:[
       {n:'GDP growth',v:'5.5%',p:'Q3 2026',c:'from 5.3% a year ago',t:'good',e:'The economy produced 5.5% more than a year earlier, which is strong growth.',a:'Real GDP, % y/y, constant 2015 prices · DOSM gdp_qtr_real (final Q3 figures, released 18 Nov 2026)'},
       {n:'Inflation',v:'1.8%',p:'Sep 2026',c:'from 1.5% a year ago',t:'bad',e:'Prices are about 1.8% higher than last year. That is still low for households.',a:'CPI % y/y, calculated from index 2010=100 · DOSM cpi_2d'},
@@ -253,13 +348,13 @@ const DATA = {
       {n:'Goods trade balance',v:'RM 33.7bn',p:'Sep 2026',c:'from RM 20.5bn a year ago',t:'good',e:'Malaysia sold RM 33.7bn more goods abroad than it bought this month.',a:'Exports − imports (calculated) · DOSM trade_headline'},
       {n:'Budget balance',v:'−3.7% of GDP',p:'2025',c:'narrower than −4.1% in 2024',t:'good',e:'The federal government spent more than it collected, but the gap is shrinking.',a:'Federal overall balance ÷ nominal GDP (calculated) · federal govt, cash basis'}
     ],
-    notes:['Public debt is held back until the Accountant General’s Department confirms it can be shown commercially.','Latest open foreign-investment figure is Q3 2025 (net inflow RM 8.5bn), shown as context only.'],
+    notes:['Public debt is central-government debt from the World Bank (the federal government only), so compare its trend with Germany’s, not its level.','Latest open foreign-investment figure is Q3 2025 (net inflow RM 8.5bn), shown as context only.'],
     src:'Department of Statistics Malaysia (OpenDOSM, CC BY 4.0) · Bank Negara Malaysia (subject to Terms of Use for BNM Datasets) · data.gov.my (CC BY 4.0). Calculations by Pulse.'
   },
   '276': {
     name:'Germany', score:64,
     sub:'High-income industrial economy · euro area member · euro (€)',
-    cats:[['Economic Growth',52],['Financial Stability',66],['International Trade',72],['Investment Environment',58],['Government & Fiscal',69],['Industry & Competitiveness',67]],
+    cats:[['Economic Growth',52],['Financial Stability',66],['International Trade',72],['Investment Environment',58],['Government & Fiscal',69],['Industry & Competitiveness',67],['Political Stability',72]],
     inds:[
       {n:'GDP growth',v:'1.2%',p:'Q3 2026',c:'from 0.3% a year ago',t:'good',e:'Growing again after a long flat stretch, though still modest.',a:'Real GDP, % y/y, chain-linked · Eurostat namq_10_gdp'},
       {n:'Inflation',v:'2.9%',p:'Oct 2026',c:'from 2.3% a year ago',t:'bad',e:'Prices are 2.9% higher than last year, a little above the ECB’s 2% goal.',a:'HICP (EU-harmonised) % y/y · Eurostat prc_hicp_minr, final October figure released 18 Nov 2026'},
@@ -273,16 +368,60 @@ const DATA = {
     src:'Eurostat (calculations by Pulse) · ECB statistics · Deutsche Bundesbank · Statistisches Bundesamt (Destatis), dl-de/by-2-0.'
   }
 };
-/* ---------- the six areas: what they mean, what the data says, recent news (summaries in Pulse's own words) ---------- */
+/* ---------- island countries (COUNTRIES-02): figures and areas come from data/pulse.json ('extra') ---------- */
+Object.assign(DATA, {
+  '678': {
+    name:'São Tomé and Príncipe', score:null, annual:true,
+    sub:'Small island economy in the Gulf of Guinea · dobra (STN)',
+    cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]],
+    inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year.','No government-finance figures are published for it yet, so Government & Fiscal shows “not enough data”.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'
+  },
+  '690': {
+    name:'Seychelles', score:null, annual:true,
+    sub:'Island economy in the Indian Ocean · Seychelles rupee (SCR)',
+    cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]],
+    inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year.','No government-finance figures are published for it yet, so Government & Fiscal shows “not enough data”.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'
+  },
+  '480': {
+    name:'Mauritius', score:null, annual:true,
+    sub:'Island economy in the Indian Ocean, east of Madagascar · Mauritian rupee (MUR)',
+    cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]],
+    inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year.','No government-finance figures are published for it yet, so Government & Fiscal shows “not enough data”.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'
+  },
+  '174': {
+    name:'Comoros', score:null, annual:true,
+    sub:'Island economy in the Indian Ocean, between Mozambique and Madagascar · Comorian franc (KMF)',
+    cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]],
+    inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year.','No government-finance figures are published for it yet, so Government & Fiscal shows “not enough data”.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'
+  },
+  '462': {
+    name:'Maldives', score:null, annual:true,
+    sub:'Island economy in the Indian Ocean, south-west of India · rufiyaa (MVR)',
+    cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]],
+    inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year.','No government-finance figures are published for it yet, so Government & Fiscal shows “not enough data”.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'
+  },
+});
+/* ---------- the seven areas: what they mean, what the data says, recent news (summaries in Pulse's own words) ---------- */
 const AREA_ABOUT = {
   'Economic Growth': 'How fast the economy is producing more goods and services. When growth is strong, businesses usually hire and incomes rise. When it slows or turns negative, jobs and profits come under pressure.',
   'Financial Stability': 'Whether prices, jobs, interest rates and the currency are steady. Stable prices protect what wages buy, and steady interest rates and currencies make it easier for families and businesses to plan.',
   'International Trade': 'How much the country sells to and buys from the rest of the world. Strong exports bring in money and jobs, but a very trade-dependent economy feels global slowdowns and tariffs faster.',
   'Investment Environment': 'How much money is being put into factories, buildings, equipment and technology, including from foreign companies. Investment today is what drives jobs and growth tomorrow.',
   'Government & Fiscal': 'The health of the government’s finances: how much it collects, spends, borrows and pays in interest. High interest costs leave less room for schools, roads or help in a crisis, and can worry investors.',
-  'Industry & Competitiveness': 'How productive and cost-competitive the country’s industries are: output per hour worked, labour costs and manufacturing strength. This decides whether local firms can win against foreign rivals.'
+  'Industry & Competitiveness': 'How productive and cost-competitive the country’s industries are: output per hour worked, labour costs and manufacturing strength. This decides whether local firms can win against foreign rivals.',
+  'Political Stability': 'How steady and dependable the political system is: the risk of unrest or unconstitutional change, whether laws and contracts are enforced, how much corruption there is, and how well government works. The score uses World Bank governance data only. Elections and political news are shown below but never change the score, and Pulse doesn’t take sides.'
 };
-const AREAS = {
+const AREAS = {'678':{}, '690':{}, '480':{}, '174':{}, '462':{},
   '458': {
     'Economic Growth': {
       data: [['GDP growth, Q3 2026', '5.5%'], ['GDP growth, a year earlier', '5.3%'], ['Industrial production vs a year ago', '+6.3%']],
@@ -315,7 +454,7 @@ const AREAS = {
          means:'Expect growth rates to look smaller next year simply because 2026 sets such a high base.'}
       ]},
     'Investment Environment': {
-      data: [['Investment share of GDP, Q3 2026', '20.4%'], ['Net foreign direct investment, Q2 2026', 'RM 7.4bn']],
+      data: [['Investment share of GDP, Q3 2026', '20.4%'], ['Net foreign direct investment, Q2 2026', 'RM 7.4bn'], ['New businesses registered vs a year earlier, 2024', '–']],
       news: [
         {h:'RM218.5 billion of investment approved in the first half of 2026', src:'MIDA (official announcement)', date:'28 Aug 2026', url:'https://www.mida.gov.my/media-release/malaysia-secures-rm218-5-billion-in-approved-investments-in-1h-2026-with-domestic-investment-in-manufacturing-up-23/',
          sum:'Approved investments rose 11.7% from a year earlier across 2,746 projects, expected to create about 99,000 jobs. Foreign investors accounted for RM126.9 billion. Data-centre and cloud projects alone made up roughly RM95.8 billion, close to half the total.',
@@ -325,7 +464,7 @@ const AREAS = {
          means:'Large investors are arriving, but helping smaller Malaysian firms grow and modernise is the next challenge.'}
       ]},
     'Government & Fiscal': {
-      data: [['Budget balance, 2025', '−3.7% of GDP'], ['Interest ÷ revenue, 2025', '16.0%'], ['Public debt', 'awaiting data rights']],
+      data: [['Budget balance, 2025', '−3.7% of GDP'], ['Interest ÷ revenue, 2025', '16.0%'], ['Public debt (central government), 2024', '64.6% of GDP']],
       news: [
         {h:'Government projects the deficit narrowing to 3.5% of GDP in 2026', src:'Ministry of Finance Malaysia', date:'2026 Budget', url:'https://www.mof.gov.my/portal/en/news/press-citations/malaysia-to-sustain-growth-at-4-4-5-pct-next-year-driven-by-higher-demand-for-semiconductors-ai-applications---mof',
          sum:'The finance ministry’s budget outlook projects the overall fiscal deficit falling to 3.5% of GDP in 2026.',
@@ -335,12 +474,15 @@ const AREAS = {
          means:'Interest already takes about 16 sen of every ringgit of federal revenue. More room in the budget would help in a downturn.'}
       ]},
     'Industry & Competitiveness': {
-      data: [['Output per hour, Q2 2026', 'RM 46.50'], ['Industry output per hour', 'RM 62.20'], ['Industrial production vs a year ago', '+6.3%']],
+      data: [['Output per hour, Q2 2026', 'RM 46.50'], ['Industry output per hour', 'RM 62.20'], ['Industrial production vs a year ago', '+6.3%'], ['R&D spending, 2022', '–']],
       news: [
         {h:'Manufacturing projects up 88% in the first half, though their total value fell', src:'MIDA (official announcement)', date:'28 Aug 2026', url:'https://www.mida.gov.my/beyond-the-numbers-how-investments-are-building-malaysias-future-capabilities/',
          sum:'Manufacturing drew RM51.3 billion of approved investment across 973 projects. The value was lower than an exceptionally large first half of 2025, but the number of projects rose 88%.',
          means:'Investment is spreading across many more factories rather than a few giant projects, which can broaden the industrial base.'}
-      ]}
+      ]},
+    'Political Stability': {
+      data: [['Political stability, 2025', '72 / 100'], ['Rule of law, 2025', '65 / 100'], ['Control of corruption, 2025', '59 / 100'], ['Regulatory quality, 2025', '67 / 100'], ['Government effectiveness, 2025', '72 / 100']],
+      news: []}
   },
   '276': {
     'Economic Growth': {
@@ -371,7 +513,7 @@ const AREAS = {
          means:'Exporters got some relief, but US tariffs and strong Chinese competition mean exports are unlikely to bounce back as strongly as in past recoveries.'}
       ]},
     'Investment Environment': {
-      data: [['Investment share of GDP, Q2 2026', '20.1%'], ['Credit growth, Sep 2026', '4.0%']],
+      data: [['Investment share of GDP, Q2 2026', '20.1%'], ['Credit growth, Sep 2026', '4.0%'], ['New businesses registered vs a year earlier, 2024', '–']],
       news: [
         {h:'Business investment fell in the third quarter', src:'Commerzbank Research', date:'30 Oct 2026', url:'https://www.commerzbank.de/group/newsroom/publications/261030-ei-german-gdp-e.html',
          sum:'Investment dropped in the third quarter even as the wider economy grew. Commerzbank argues that without bigger reforms, company investment is unlikely to recover much.',
@@ -391,15 +533,59 @@ const AREAS = {
          means:'A big change for a country known for strict debt limits: watch whether this spending lifts growth enough to justify the extra debt.'}
       ]},
     'Industry & Competitiveness': {
-      data: [['Manufacturing output per hour, Q2 2026', '€68.28'], ['Unit labour cost (2020=100), 2025', '122.6'], ['Industrial production vs a year ago', '+0.9%']],
+      data: [['Manufacturing output per hour, Q2 2026', '€68.28'], ['Unit labour cost (2020=100), 2025', '122.6'], ['Industrial production vs a year ago', '+0.9%'], ['R&D spending, 2022', '–']],
       news: [
         {h:'Factory mood at its best since the Ukraine war began', src:'Commerzbank Research', date:'11 Nov 2026', url:'https://www.commerzbank.de/group/newsroom/publications/261111-eb-recovery-monitor-e.html',
          sum:'The Ifo business climate for industry improved again in October, with slightly more firms positive than negative for the first time since early 2022. Production rose 0.7% in September and new orders jumped 4.4%.',
          means:'German manufacturing may finally be turning the corner after years of decline, though high energy costs remain a risk.'}
-      ]}
+      ]},
+    'Political Stability': {
+      data: [['Political stability, 2025', '69 / 100'], ['Rule of law, 2025', '85 / 100'], ['Control of corruption, 2025', '82 / 100'], ['Regulatory quality, 2025', '76 / 100'], ['Government effectiveness, 2025', '83 / 100']],
+      news: []}
   }
 };
 
+
+/* ---------- elections (Political stability page). Facts only, from official election bodies; never scored (POLSTAB-01).
+   An alert shows when a national general, presidential or parliamentary election, or a referendum, is within 90 days. ---------- */
+const ELECTIONS = {
+  '458': {next:'General election (GE16): no date announced yet', detail:'If Parliament runs its full term it dissolves in December 2027, and the election must follow within 60 days. The Election Commission sets the date.', body:'Election Commission of Malaysia (SPR)', url:'https://www.spr.gov.my', date:null},
+  '276': {next:'Federal (Bundestag) election: due in early 2029', detail:'It must be held 46–48 months after the Bundestag first sat (25 March 2025), unless an early election is called. The Federal President sets the date.', body:'Federal Returning Officer', url:'https://bundeswahlleiterin.de/en/bundestagswahlen/2029.html', date:null}
+};
+let NEWS = null;
+function electionSoon(id){
+  const n = NEWS && NEWS.countries[id]; if (!n) return null;
+  const now = new Date();
+  return (n.elections || []).find(e => e.national && e.date && new Date(e.date) >= now && (new Date(e.date) - now) / 864e5 <= 90) || null;
+}
+function newsCard(n, label){
+  return `<article class="news"><div class="meta">${n.src} · ${n.date}</div><h4>${n.h}</h4><p>${n.sum}</p>
+    ${n.means ? `<div class="means"><span>${label}</span>${n.means}</div>` : ''}
+    ${n.url ? `<a href="${n.url}" target="_blank" rel="noopener noreferrer">Read the source ↗</a>` : ''}</article>`;
+}
+function electionBlock(id){
+  const n = NEWS && NEWS.countries[id];
+  if (n){
+    const soon = electionSoon(id);
+    const days = soon ? Math.ceil((new Date(soon.date) - new Date()) / 864e5) : 0;
+    return `<h3>Upcoming elections</h3>
+      ${soon ? `<div class="ealert" role="status"><b>Major election in ${days} day${days === 1 ? '' : 's'}</b>${soon.name}, ${new Date(soon.date).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'})}<small>Shown automatically because a national election is less than 90 days away. It never changes the score.</small></div>` : ''}
+      ${(n.elections || []).map(e => `<div class="elec"><b>${e.name}${e.national ? '' : ' <span class="tag info">State / local</span>'}</b><p>${e.detail}</p>${e.url ? `<a href="${e.url}" target="_blank" rel="noopener noreferrer">${e.body} ↗</a>` : `<p style="margin:0">${e.body}</p>`}</div>`).join('')}
+      <h3>Political news</h3>
+      ${(n.political || []).length ? n.political.map(x => newsCard(x, 'BUSINESS NOTE · NEUTRAL')).join('') : '<p class="nonews">No major political news recently.</p>'}
+      <p class="src">${NEWS.policy} Updated ${fmtDay(NEWS.updated)}.</p>`;
+  }
+  const e = ELECTIONS[id];
+  if (!e) return `<h3>Upcoming elections</h3><p class="nonews">Election dates for ${DATA[id].name} are coming soon, from its official election body.</p>
+    <h3>Political news</h3><p class="nonews">Coming soon: election coverage and business-relevant policy changes, every party and candidate covered the same way, with sources.</p>`;
+  const soon = e.date && (new Date(e.date) - new Date()) / 864e5 <= 90 && new Date(e.date) >= new Date();
+  return `<h3>Upcoming elections</h3>
+    ${soon ? `<div class="ealert" role="status"><b>Major election in ${Math.ceil((new Date(e.date) - new Date()) / 864e5)} days</b>${e.next}</div>` : ''}
+    <div class="elec"><b>${e.next}</b><p>${e.detail}</p><a href="${e.url}" target="_blank" rel="noopener noreferrer">${e.body} ↗</a></div>
+    
+    <h3>Political news</h3>
+    <p class="nonews">Coming soon: election coverage and business-relevant policy changes. Every major party and candidate will be covered the same way, using their own stated economic plans, with sources. No predictions and no endorsements.</p>`;
+}
 
 /* ---------- recent news for each key indicator (summaries in Pulse's own words, checked 19 Nov 2026) ---------- */
 const IND_NEWS = {
@@ -543,13 +729,16 @@ function newsDrop(id, n){
 
 /* ---------- history for charts (real, from the Pulse test database, 16 Nov 2026) ---------- */
 const HIST = {"458":{"gdp":[["2016-01",4.3],["2016-04",4.2],["2016-07",4.5],["2016-10",4.8],["2017-01",5.6],["2017-04",5.7],["2017-07",6.1],["2017-10",5.8],["2018-01",5.3],["2018-04",4.8],["2018-07",4.5],["2018-10",4.8],["2019-01",4.7],["2019-04",4.9],["2019-07",4.5],["2019-10",3.6],["2020-01",0.7],["2020-04",-16.9],["2020-07",-2.5],["2020-10",-3.2],["2021-01",-0.2],["2021-04",16.3],["2021-07",-4.2],["2021-10",3.5],["2022-01",5.1],["2022-04",9.2],["2022-07",14.6],["2022-10",7.4],["2023-01",5.7],["2023-04",2.7],["2023-07",3.1],["2023-10",2.9],["2024-01",4.2],["2024-04",6.0],["2024-07",5.5],["2024-10",5.0],["2025-01",4.4],["2025-04",4.6],["2025-07",5.3],["2025-10",6.2],["2026-01",5.4],["2026-04",6.0],["2026-07",5.5]],"cpi":[["2016-01",3.53],["2016-02",4.19],["2016-03",2.61],["2016-04",2.14],["2016-05",2.05],["2016-06",1.59],["2016-07",1.05],["2016-08",1.49],["2016-09",1.5],["2016-10",1.4],["2016-11",1.74],["2016-12",1.74],["2017-01",3.14],["2017-02",4.45],["2017-03",4.92],["2017-04",4.29],["2017-05",3.84],["2017-06",3.4],["2017-07",3.13],["2017-08",3.63],["2017-09",4.16],["2017-10",3.72],["2017-11",3.42],["2017-12",3.51],["2018-01",2.71],["2018-02",1.42],["2018-03",1.26],["2018-04",1.43],["2018-05",1.76],["2018-06",0.76],["2018-07",0.93],["2018-08",0.17],["2018-09",0.33],["2018-10",0.58],["2018-11",0.17],["2018-12",0.17],["2019-01",-0.66],["2019-02",-0.41],["2019-03",0.17],["2019-04",0.17],["2019-05",0.25],["2019-06",1.51],["2019-07",1.42],["2019-08",1.5],["2019-09",1.08],["2019-10",1.08],["2019-11",0.91],["2019-12",0.99],["2020-01",1.58],["2020-02",1.32],["2020-03",-0.17],["2020-04",-2.89],["2020-05",-2.88],["2020-06",-1.89],["2020-07",-1.32],["2020-08",-1.4],["2020-09",-1.4],["2020-10",-1.48],["2020-11",-1.72],["2020-12",-1.39],["2021-01",-0.25],["2021-02",0.08],["2021-03",1.65],["2021-04",4.68],["2021-05",4.41],["2021-06",3.44],["2021-07",2.17],["2021-08",2.0],["2021-09",2.25],["2021-10",2.91],["2021-11",3.33],["2021-12",3.23],["2022-01",2.29],["2022-02",2.2],["2022-03",2.2],["2022-04",2.27],["2022-05",2.84],["2022-06",3.41],["2022-07",4.41],["2022-08",4.65],["2022-09",4.48],["2022-10",3.96],["2022-11",4.03],["2022-12",3.78],["2023-01",3.68],["2023-02",3.67],["2023-03",3.42],["2023-04",3.26],["2023-05",2.84],["2023-06",2.35],["2023-07",2.03],["2023-08",1.95],["2023-09",1.95],["2023-10",1.79],["2023-11",1.47],["2023-12",1.55],["2024-01",1.47],["2024-02",1.77],["2024-03",1.77],["2024-04",1.85],["2024-05",2.0],["2024-06",1.99],["2024-07",1.99],["2024-08",1.91],["2024-09",1.83],["2024-10",1.91],["2024-11",1.83],["2024-12",1.68],["2025-01",1.67],["2025-02",1.51],["2025-03",1.44],["2025-04",1.44],["2025-05",1.2],["2025-06",1.13],["2025-07",1.2],["2025-08",1.28],["2025-09",1.5],["2025-10",1.27],["2025-11",1.35],["2025-12",1.57],["2026-01",1.57],["2026-02",1.42],["2026-03",1.72],["2026-04",1.94],["2026-05",2.01],["2026-06",1.93],["2026-07",1.78],["2026-08",1.93],["2026-09",1.78]],"une":[["2016-01",3.3],["2016-02",3.3],["2016-03",3.4],["2016-04",3.5],["2016-05",3.5],["2016-06",3.4],["2016-07",3.5],["2016-08",3.5],["2016-09",3.5],["2016-10",3.5],["2016-11",3.5],["2016-12",3.4],["2017-01",3.3],["2017-02",3.3],["2017-03",3.4],["2017-04",3.4],["2017-05",3.4],["2017-06",3.4],["2017-07",3.4],["2017-08",3.5],["2017-09",3.4],["2017-10",3.4],["2017-11",3.4],["2017-12",3.3],["2018-01",3.3],["2018-02",3.2],["2018-03",3.3],["2018-04",3.3],["2018-05",3.3],["2018-06",3.4],["2018-07",3.4],["2018-08",3.4],["2018-09",3.4],["2018-10",3.4],["2018-11",3.4],["2018-12",3.3],["2019-01",3.2],["2019-02",3.3],["2019-03",3.3],["2019-04",3.4],["2019-05",3.4],["2019-06",3.4],["2019-07",3.3],["2019-08",3.3],["2019-09",3.3],["2019-10",3.3],["2019-11",3.3],["2019-12",3.3],["2020-01",3.3],["2020-02",3.3],["2020-03",3.8],["2020-04",4.9],["2020-05",5.2],["2020-06",4.8],["2020-07",4.6],["2020-08",4.6],["2020-09",4.7],["2020-10",4.8],["2020-11",4.9],["2020-12",5.0],["2021-01",4.9],["2021-02",4.9],["2021-03",4.7],["2021-04",4.5],["2021-05",4.5],["2021-06",4.7],["2021-07",4.7],["2021-08",4.6],["2021-09",4.5],["2021-10",4.4],["2021-11",4.4],["2021-12",4.3],["2022-01",4.2],["2022-02",4.1],["2022-03",4.1],["2022-04",3.9],["2022-05",3.8],["2022-06",3.6],["2022-07",3.6],["2022-08",3.6],["2022-09",3.7],["2022-10",3.7],["2022-11",3.7],["2022-12",3.7],["2023-01",3.6],["2023-02",3.5],["2023-03",3.5],["2023-04",3.5],["2023-05",3.4],["2023-06",3.3],["2023-07",3.3],["2023-08",3.4],["2023-09",3.4],["2023-10",3.4],["2023-11",3.4],["2023-12",3.4],["2024-01",3.3],["2024-02",3.3],["2024-03",3.3],["2024-04",3.3],["2024-05",3.3],["2024-06",3.2],["2024-07",3.2],["2024-08",3.2],["2024-09",3.2],["2024-10",3.2],["2024-11",3.2],["2024-12",3.2],["2025-01",3.1],["2025-02",3.1],["2025-03",3.1],["2025-04",3.1],["2025-05",3.1],["2025-06",3.0],["2025-07",3.0],["2025-08",3.0],["2025-09",3.0],["2025-10",3.0],["2025-11",3.0],["2025-12",2.9],["2026-01",3.0],["2026-02",2.9],["2026-03",2.9],["2026-04",2.9],["2026-05",3.0],["2026-06",3.0],["2026-07",3.0],["2026-08",2.9],["2026-09",3.0]],"rate":[["2016-01",3.25],["2016-02",3.25],["2016-03",3.25],["2016-04",3.25],["2016-05",3.25],["2016-06",3.25],["2016-07",3.0],["2016-08",3.0],["2016-09",3.0],["2016-10",3.0],["2016-11",3.0],["2016-12",3.0],["2017-01",3.0],["2017-02",3.0],["2017-03",3.0],["2017-04",3.0],["2017-05",3.0],["2017-06",3.0],["2017-07",3.0],["2017-08",3.0],["2017-09",3.0],["2017-10",3.0],["2017-11",3.0],["2017-12",3.0],["2018-01",3.25],["2018-02",3.25],["2018-03",3.25],["2018-04",3.25],["2018-05",3.25],["2018-06",3.25],["2018-07",3.25],["2018-08",3.25],["2018-09",3.25],["2018-10",3.25],["2018-11",3.25],["2018-12",3.25],["2019-01",3.25],["2019-02",3.25],["2019-03",3.25],["2019-04",3.25],["2019-05",3.0],["2019-06",3.0],["2019-07",3.0],["2019-08",3.0],["2019-09",3.0],["2019-10",3.0],["2019-11",3.0],["2019-12",3.0],["2020-01",2.75],["2020-02",2.75],["2020-03",2.5],["2020-04",2.5],["2020-05",2.0],["2020-06",2.0],["2020-07",1.75],["2020-08",1.75],["2020-09",1.75],["2020-10",1.75],["2020-11",1.75],["2020-12",1.75],["2021-01",1.75],["2021-02",1.75],["2021-03",1.75],["2021-04",1.75],["2021-05",1.75],["2021-06",1.75],["2021-07",1.75],["2021-08",1.75],["2021-09",1.75],["2021-10",1.75],["2021-11",1.75],["2021-12",1.75],["2022-01",1.75],["2022-02",1.75],["2022-03",1.75],["2022-04",1.75],["2022-05",2.0],["2022-06",2.0],["2022-07",2.25],["2022-08",2.25],["2022-09",2.5],["2022-10",2.5],["2022-11",2.75],["2022-12",2.75],["2023-01",2.75],["2023-02",2.75],["2023-03",2.75],["2023-04",2.75],["2023-05",3.0],["2023-06",3.0],["2023-07",3.0],["2023-08",3.0],["2023-09",3.0],["2023-10",3.0],["2023-11",3.0],["2023-12",3.0],["2024-01",3.0],["2024-02",3.0],["2024-03",3.0],["2024-04",3.0],["2024-05",3.0],["2024-06",3.0],["2024-07",3.0],["2024-08",3.0],["2024-09",3.0],["2024-10",3.0],["2024-11",3.0],["2024-12",3.0],["2025-01",3.0],["2025-02",3.0],["2025-03",3.0],["2025-04",3.0],["2025-05",3.0],["2025-06",3.0],["2025-07",2.75],["2025-08",2.75],["2025-09",2.75],["2025-10",2.75],["2025-11",2.75],["2025-12",2.75],["2026-01",2.75],["2026-02",2.75],["2026-03",2.75],["2026-04",2.75],["2026-05",2.75],["2026-06",2.75],["2026-07",2.75],["2026-08",2.75],["2026-09",2.75],["2026-10",2.75],["2026-11",2.75]]},"276":{"gdp":[["2016-01",2.5],["2016-04",2.2],["2016-07",2.1],["2016-10",2.0],["2017-01",2.4],["2017-04",2.9],["2017-07",3.4],["2017-10",4.0],["2018-01",2.2],["2018-04",2.1],["2018-07",0.8],["2018-10",0.1],["2019-01",1.4],["2019-04",0.7],["2019-07",1.7],["2019-10",0.8],["2020-01",-1.8],["2020-04",-10.6],["2020-07",-3.3],["2020-10",-2.0],["2021-01",-0.6],["2021-04",11.6],["2021-07",2.8],["2021-10",2.4],["2022-01",3.7],["2022-04",1.5],["2022-07",1.7],["2022-10",0.9],["2023-01",-0.6],["2023-04",-0.8],["2023-07",-1.0],["2023-10",-0.9],["2024-01",0.0],["2024-04",-0.1],["2024-07",-0.1],["2024-10",0.4],["2025-01",0.3],["2025-04",0.4],["2025-07",0.3],["2025-10",0.3],["2026-01",0.6],["2026-04",1.0],["2026-07",1.2]],"cpi":[["2016-01",0.4],["2016-02",-0.1],["2016-03",0.1],["2016-04",-0.3],["2016-05",-0.1],["2016-06",0.1],["2016-07",0.4],["2016-08",0.3],["2016-09",0.5],["2016-10",0.7],["2016-11",0.7],["2016-12",1.6],["2017-01",1.8],["2017-02",2.1],["2017-03",1.5],["2017-04",2.0],["2017-05",1.4],["2017-06",1.7],["2017-07",1.7],["2017-08",1.9],["2017-09",1.9],["2017-10",1.5],["2017-11",1.8],["2017-12",1.5],["2018-01",1.4],["2018-02",1.2],["2018-03",1.7],["2018-04",1.3],["2018-05",2.4],["2018-06",2.0],["2018-07",2.2],["2018-08",2.1],["2018-09",2.2],["2018-10",2.6],["2018-11",2.1],["2018-12",1.6],["2019-01",1.7],["2019-02",1.7],["2019-03",1.4],["2019-04",2.1],["2019-05",1.3],["2019-06",1.6],["2019-07",1.2],["2019-08",1.0],["2019-09",0.9],["2019-10",0.8],["2019-11",1.2],["2019-12",1.6],["2020-01",1.7],["2020-02",1.7],["2020-03",1.3],["2020-04",0.8],["2020-05",0.5],["2020-06",0.8],["2020-07",0.0],["2020-08",-0.1],["2020-09",-0.4],["2020-10",-0.4],["2020-11",-0.7],["2020-12",-0.6],["2021-01",1.6],["2021-02",1.6],["2021-03",2.0],["2021-04",2.0],["2021-05",2.4],["2021-06",2.0],["2021-07",3.1],["2021-08",3.4],["2021-09",4.0],["2021-10",4.6],["2021-11",6.0],["2021-12",5.7],["2022-01",5.1],["2022-02",5.4],["2022-03",7.6],["2022-04",7.9],["2022-05",8.6],["2022-06",8.3],["2022-07",8.4],["2022-08",8.8],["2022-09",11.0],["2022-10",11.6],["2022-11",11.3],["2022-12",9.6],["2023-01",9.2],["2023-02",9.3],["2023-03",7.7],["2023-04",7.5],["2023-05",6.3],["2023-06",6.7],["2023-07",6.5],["2023-08",6.4],["2023-09",4.3],["2023-10",2.9],["2023-11",2.3],["2023-12",3.7],["2024-01",3.0],["2024-02",2.7],["2024-03",2.4],["2024-04",2.4],["2024-05",2.8],["2024-06",2.6],["2024-07",2.6],["2024-08",2.1],["2024-09",1.9],["2024-10",2.4],["2024-11",2.4],["2024-12",2.8],["2025-01",2.8],["2025-02",2.6],["2025-03",2.3],["2025-04",2.2],["2025-05",2.1],["2025-06",2.0],["2025-07",1.9],["2025-08",2.0],["2025-09",2.3],["2025-10",2.3],["2025-11",2.5],["2025-12",2.0],["2026-01",2.1],["2026-02",2.0],["2026-03",2.8],["2026-04",2.9],["2026-05",2.7],["2026-06",2.4],["2026-07",2.8],["2026-08",2.9],["2026-09",3.3],["2026-10",2.9]],"une":[["2016-01",4.1],["2016-02",4.1],["2016-03",4.0],["2016-04",4.0],["2016-05",4.0],["2016-06",4.0],["2016-07",3.9],["2016-08",3.9],["2016-09",3.8],["2016-10",3.7],["2016-11",3.7],["2016-12",3.7],["2017-01",3.7],["2017-02",3.6],["2017-03",3.6],["2017-04",3.6],["2017-05",3.6],["2017-06",3.5],["2017-07",3.5],["2017-08",3.5],["2017-09",3.4],["2017-10",3.4],["2017-11",3.4],["2017-12",3.4],["2018-01",3.3],["2018-02",3.3],["2018-03",3.3],["2018-04",3.2],["2018-05",3.2],["2018-06",3.2],["2018-07",3.2],["2018-08",3.2],["2018-09",3.1],["2018-10",3.1],["2018-11",3.1],["2018-12",3.1],["2019-01",3.0],["2019-02",3.0],["2019-03",3.0],["2019-04",2.9],["2019-05",2.9],["2019-06",2.9],["2019-07",2.9],["2019-08",2.9],["2019-09",2.9],["2019-10",2.9],["2019-11",3.0],["2019-12",3.1],["2020-01",3.2],["2020-02",3.3],["2020-03",3.4],["2020-04",3.5],["2020-05",3.7],["2020-06",3.8],["2020-07",3.8],["2020-08",3.9],["2020-09",3.8],["2020-10",3.8],["2020-11",3.8],["2020-12",3.8],["2021-01",3.9],["2021-02",3.9],["2021-03",3.9],["2021-04",3.8],["2021-05",3.7],["2021-06",3.6],["2021-07",3.5],["2021-08",3.4],["2021-09",3.4],["2021-10",3.4],["2021-11",3.4],["2021-12",3.4],["2022-01",3.3],["2022-02",3.2],["2022-03",3.2],["2022-04",3.1],["2022-05",3.1],["2022-06",3.1],["2022-07",3.1],["2022-08",3.1],["2022-09",3.1],["2022-10",3.1],["2022-11",3.1],["2022-12",3.1],["2023-01",3.1],["2023-02",3.0],["2023-03",3.0],["2023-04",3.0],["2023-05",3.0],["2023-06",3.0],["2023-07",3.0],["2023-08",3.1],["2023-09",3.1],["2023-10",3.1],["2023-11",3.2],["2023-12",3.2],["2024-01",3.2],["2024-02",3.3],["2024-03",3.3],["2024-04",3.4],["2024-05",3.4],["2024-06",3.4],["2024-07",3.4],["2024-08",3.4],["2024-09",3.4],["2024-10",3.4],["2024-11",3.4],["2024-12",3.5],["2025-01",3.5],["2025-02",3.6],["2025-03",3.6],["2025-04",3.7],["2025-05",3.7],["2025-06",3.7],["2025-07",3.8],["2025-08",3.8],["2025-09",3.8],["2025-10",3.8],["2025-11",3.9],["2025-12",3.9],["2026-01",3.9],["2026-02",3.9],["2026-03",3.9],["2026-04",3.9],["2026-05",3.9],["2026-06",4.0],["2026-07",4.0],["2026-08",4.1],["2026-09",4.1]],"rate":[["2016-01",-0.3],["2016-02",-0.3],["2016-03",-0.4],["2016-04",-0.4],["2016-05",-0.4],["2016-06",-0.4],["2016-07",-0.4],["2016-08",-0.4],["2016-09",-0.4],["2016-10",-0.4],["2016-11",-0.4],["2016-12",-0.4],["2017-01",-0.4],["2017-02",-0.4],["2017-03",-0.4],["2017-04",-0.4],["2017-05",-0.4],["2017-06",-0.4],["2017-07",-0.4],["2017-08",-0.4],["2017-09",-0.4],["2017-10",-0.4],["2017-11",-0.4],["2017-12",-0.4],["2018-01",-0.4],["2018-02",-0.4],["2018-03",-0.4],["2018-04",-0.4],["2018-05",-0.4],["2018-06",-0.4],["2018-07",-0.4],["2018-08",-0.4],["2018-09",-0.4],["2018-10",-0.4],["2018-11",-0.4],["2018-12",-0.4],["2019-01",-0.4],["2019-02",-0.4],["2019-03",-0.4],["2019-04",-0.4],["2019-05",-0.4],["2019-06",-0.4],["2019-07",-0.4],["2019-08",-0.4],["2019-09",-0.5],["2019-10",-0.5],["2019-11",-0.5],["2019-12",-0.5],["2020-01",-0.5],["2020-02",-0.5],["2020-03",-0.5],["2020-04",-0.5],["2020-05",-0.5],["2020-06",-0.5],["2020-07",-0.5],["2020-08",-0.5],["2020-09",-0.5],["2020-10",-0.5],["2020-11",-0.5],["2020-12",-0.5],["2021-01",-0.5],["2021-02",-0.5],["2021-03",-0.5],["2021-04",-0.5],["2021-05",-0.5],["2021-06",-0.5],["2021-07",-0.5],["2021-08",-0.5],["2021-09",-0.5],["2021-10",-0.5],["2021-11",-0.5],["2021-12",-0.5],["2022-01",-0.5],["2022-02",-0.5],["2022-03",-0.5],["2022-04",-0.5],["2022-05",-0.5],["2022-06",-0.5],["2022-07",0.0],["2022-08",0.0],["2022-09",0.75],["2022-10",0.75],["2022-11",1.5],["2022-12",2.0],["2023-01",2.0],["2023-02",2.5],["2023-03",3.0],["2023-04",3.0],["2023-05",3.25],["2023-06",3.5],["2023-07",3.5],["2023-08",3.75],["2023-09",4.0],["2023-10",4.0],["2023-11",4.0],["2023-12",4.0],["2024-01",4.0],["2024-02",4.0],["2024-03",4.0],["2024-04",4.0],["2024-05",4.0],["2024-06",3.75],["2024-07",3.75],["2024-08",3.75],["2024-09",3.5],["2024-10",3.25],["2024-11",3.25],["2024-12",3.0],["2025-01",3.0],["2025-02",2.75],["2025-03",2.5],["2025-04",2.25],["2025-05",2.25],["2025-06",2.0],["2025-07",2.0],["2025-08",2.0],["2025-09",2.0],["2025-10",2.0],["2025-11",2.0],["2025-12",2.0],["2026-01",2.0],["2026-02",2.0],["2026-03",2.0],["2026-04",2.0],["2026-05",2.0],["2026-06",2.25],["2026-07",2.25],["2026-08",2.25],["2026-09",2.5],["2026-10",2.5],["2026-11",2.5]]}};
-/* score history is a SAMPLE, like the current score */
+/* score history: SAMPLE yearly numbers until real scores arrive in data/pulse.json (then monthly, real) */
+let REAL = false, SC = null;
+const SC_CATS = ['Economic Growth', 'Financial Stability', 'International Trade', 'Investment Environment', 'Government and Fiscal Health', 'Industry and Competitiveness', 'Political Stability'];
+const sb = (st) => REAL ? '' : `<span class="badge"${st || ''}>SAMPLE</span>`;
 const SCORE_HIST = {
   '458': [[2016,64],[2017,67],[2018,66],[2019,66],[2020,52],[2021,58],[2022,66],[2023,63],[2024,66],[2025,67],[2026,68]],
   '276': [[2016,70],[2017,72],[2018,70],[2019,67],[2020,58],[2021,63],[2022,60],[2023,59],[2024,60],[2025,61],[2026,64]]
 };
 /* each country keeps one colour in every chart (validated for the dark panel) */
-const CCOL = {'458':'#3987e5', '276':'#d95926'};
+const CCOL = {'458':'#3987e5', '276':'#d95926', '678':'#199e70', '690':'#c98500', '480':'#a66bd9', '174':'#d4458a', '462':'#2fb5c4'};
 const SURF = '#0f1729';
 
 /* ---------- flags & icons (drawn as SVG) ---------- */
@@ -559,6 +748,14 @@ const FLAGS = {
   '458': w => { let s = ''; for (let i = 0; i < 14; i++) s += `<rect y="${i}" width="28" height="1" fill="${i%2 ? '#fff' : '#CC0001'}"/>`;
     return `<svg class="FLAGCLS" width="${w}" viewBox="0 0 28 14" role="img" aria-label="Flag of Malaysia">${s}<rect width="14" height="8" fill="#010066"/><circle cx="5.6" cy="4" r="3.1" fill="#FC0"/><circle cx="6.4" cy="4" r="2.55" fill="#010066"/><polygon points="${starPts(10.2,4,14,2.5,1.05)}" fill="#FC0"/></svg>`; }
 };
+const star = (cx, cy, r) => Array.from({length:10}, (_, i) => { const a = Math.PI / 5 * i - Math.PI / 2, q = i % 2 ? r * .4 : r; return (cx + q * Math.cos(a)).toFixed(3) + ',' + (cy + q * Math.sin(a)).toFixed(3); }).join(' ');
+Object.assign(FLAGS, {
+  '480': w => `<svg class="FLAGCLS" width="${w}" viewBox="0 0 6 4" role="img" aria-label="Flag of Mauritius"><rect width="6" height="1" fill="#EA2839"/><rect y="1" width="6" height="1" fill="#1A206D"/><rect y="2" width="6" height="1" fill="#FFD500"/><rect y="3" width="6" height="1" fill="#00A551"/></svg>`,
+  '690': w => `<svg class="FLAGCLS" width="${w}" viewBox="0 0 6 3" role="img" aria-label="Flag of Seychelles"><polygon points="0,3 0,0 2,0" fill="#003F87"/><polygon points="0,3 2,0 4,0" fill="#FCD856"/><polygon points="0,3 4,0 6,0 6,1" fill="#D62828"/><polygon points="0,3 6,1 6,2" fill="#fff"/><polygon points="0,3 6,2 6,3" fill="#007A3D"/></svg>`,
+  '678': w => `<svg class="FLAGCLS" width="${w}" viewBox="0 0 12 6" role="img" aria-label="Flag of São Tomé and Príncipe"><rect width="12" height="6" fill="#12AD2B"/><rect y="1.5" width="12" height="3" fill="#FFCE00"/><polygon points="0,0 4,3 0,6" fill="#D21034"/><polygon points="${star(6.4, 3, 1)}" fill="#000"/><polygon points="${star(9.4, 3, 1)}" fill="#000"/></svg>`,
+  '174': w => `<svg class="FLAGCLS" width="${w}" viewBox="0 0 5 3" role="img" aria-label="Flag of Comoros"><rect width="5" height=".75" fill="#FFC61E"/><rect y=".75" width="5" height=".75" fill="#fff"/><rect y="1.5" width="5" height=".75" fill="#CE1126"/><rect y="2.25" width="5" height=".75" fill="#3A75C4"/><polygon points="0,0 2.1,1.5 0,3" fill="#3D8E33"/><circle cx=".8" cy="1.5" r=".55" fill="#fff"/><circle cx=".97" cy="1.5" r=".48" fill="#3D8E33"/>${[1.05, 1.35, 1.65, 1.95].map(y => `<circle cx="1.12" cy="${y}" r=".07" fill="#fff"/>`).join('')}</svg>`,
+  '462': w => `<svg class="FLAGCLS" width="${w}" viewBox="0 0 3 2" role="img" aria-label="Flag of the Maldives"><rect width="3" height="2" fill="#D21034"/><rect x=".5" y=".5" width="2" height="1" fill="#007E3A"/><circle cx="1.6" cy="1" r=".38" fill="#fff"/><circle cx="1.74" cy="1" r=".34" fill="#007E3A"/></svg>`
+});
 const flag = (id, w, cls) => FLAGS[id] ? FLAGS[id](w).replace('FLAGCLS', cls || 'flag') : '';
 const ICO = {
   'Economic Growth': '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
@@ -566,7 +763,8 @@ const ICO = {
   'International Trade': '<path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/>',
   'Investment Environment': '<path d="M4 21V10l5-3v14M9 21V4l7 4v13M16 21v-8l4 2v6"/><path d="M2 21h20"/>',
   'Government & Fiscal': '<path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/>',
-  'Industry & Competitiveness': '<path d="M3 21V11l5 3V11l5 3V7h3l1 7 4 0v7z"/><path d="M2 21h20"/>'
+  'Industry & Competitiveness': '<path d="M3 21V11l5 3V11l5 3V7h3l1 7 4 0v7z"/><path d="M2 21h20"/>',
+  'Political Stability': '<path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M19 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/>'
 };
 const icon = (name, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICO[name] || ''}</svg>`;
 /* a simple skyline silhouette for the panel banner */
@@ -594,7 +792,7 @@ function lineChart(host, o){
   svg.append('g').selectAll('line').data(yt).join('line').attr('x1', m.l).attr('x2', W-m.r).attr('y1', y).attr('y2', y)
     .attr('stroke', d => (d === 0 && o.zero) ? 'rgba(242,245,250,.42)' : 'rgba(163,177,198,.13)');
   svg.append('g').selectAll('text').data(yt).join('text').attr('class', 'ax').attr('x', m.l-6).attr('y', d => y(d)+3.5).attr('text-anchor', 'end').text(o.tick || (d => d));
-  svg.append('g').selectAll('text').data(x.ticks(W < 360 ? 4 : 5)).join('text').attr('class', 'ax').attr('x', x).attr('y', H-7).attr('text-anchor', 'middle').text(d3.timeFormat('%Y'));
+  svg.append('g').selectAll('text').data(x.ticks(W < 360 ? 4 : 5)).join('text').attr('class', 'ax').attr('x', x).attr('y', H-7).attr('text-anchor', 'middle').text(d3.timeFormat(o.xfmt || '%Y'));
   (o.notes || []).forEach(n => {
     const nx = x(n.x);
     svg.append('line').attr('x1', nx).attr('x2', nx).attr('y1', m.t-2).attr('y2', H-m.b).attr('stroke', 'rgba(163,177,198,.45)').attr('stroke-dasharray', '3 3');
@@ -646,11 +844,20 @@ const other = id => Object.keys(DATA).find(k => k !== id);
 /* chart blocks: return HTML with a placeholder, then draw() after it is in the page */
 function scoreBlock(id){
   const s = SCORE_HIST[id];
+  if (REAL) return `<div class="chart"><div class="ct"><b>Score over time</b></div>
+    <p class="cs">Overall score each month since ${s[0][2]}. Colours match the globe.</p>
+    <div class="plot" data-chart="score"></div>${tableHTML(['Year', 'Score (Dec, or latest)'], yearEnds(s).reverse())}</div>`;
   return `<div class="chart"><div class="ct"><b>Score over time</b><span class="badge">SAMPLE</span></div>
     <p class="cs">Overall score each year, 2016–2026. Dots use the same colours as the globe. Sample numbers until the scoring method is approved.</p>
     <div class="plot" data-chart="score"></div>${tableHTML(['Year', 'Score'], s.slice().reverse().map(([yr, v]) => [yr, v]))}</div>`;
 }
+function yearEnds(s){ const m = {}; s.forEach(([d, v]) => { m[d.getFullYear()] = v; }); return Object.entries(m).map(([y, v]) => [y, Math.round(v)]); }
 function drawScore(el, id){
+  if (REAL){
+    lineChart(el, {h:170, y:[0,100], fmt: v => Math.round(v) + ' / 100', aria: `${DATA[id].name} overall score by month`, notes:[{x: new Date(2020,0,1), text:'COVID-19'}],
+      series:[{name:'Score', color: CCOL[id] || '#3987e5', width:2, data: SCORE_HIST[id]}]});
+    return;
+  }
   lineChart(el, {h:170, y:[0,100], fmt: v => v + ' / 100', aria: `${DATA[id].name} sample score by year, 2016 to 2026`,
     notes:[{x: new Date(2020,0,1), text:'COVID-19'}],
     band: (svg, x, y, m) => { const g = svg.append('defs').append('linearGradient').attr('id', 'sg'+id).attr('x1', 0).attr('x2', 0).attr('y1', 1).attr('y2', 0);
@@ -674,6 +881,7 @@ function addCmp(id, k){
   const used = L.map(x => x.c); CMP[id] = L.concat([{id:k, c: CSLOTS.find(c => !used.includes(c))}]);
 }
 function growthBlock(id, big){
+  if (!HIST[id]) return '';
   const L = cmpList(id), ids = [id].concat(L.map(x => x.id));
   const chips = L.map(x => `<span class="cchip"><i style="background:${x.c}"></i>${DATA[x.id].name}<button type="button" class="cx" data-rm="${x.id}" aria-label="Stop comparing with ${DATA[x.id].name}">×</button></span>`).join('');
   const addBtn = L.length < MAXCMP ? (cmpOpen
@@ -727,6 +935,7 @@ function wireCompare(id){
   draw(); inp.focus({preventScroll: true});
 }
 function stabilityBlock(id){
+  if (!HIST[id]) return '';
   return `<div class="chart"><div class="ct"><b>Prices and interest rates</b></div>
     <p class="cs">Inflation (how fast prices are rising, % on a year earlier) and the central bank’s policy rate, monthly since 2016.</p>
     <div class="lgd"><span><i style="background:${MAIN}"></i>Inflation</span><span><i class="dash"></i>Policy rate</span></div>
@@ -740,6 +949,7 @@ function drawStability(el, id){
             {name:'Policy rate', short:'Rate', color:'#A3B1C6', dash:'5 4', step:true, width:1.8, data: HIST[id].rate.map(([p, v]) => [pd(p), v, mlab(p)])}]});
 }
 function unempBlock(id){
+  if (!HIST[id]) return '';
   return `<div class="chart"><div class="ct"><b>Unemployment over time</b></div>
     <p class="cs">Share of people who want a job but don’t have one, monthly, seasonally adjusted. This smooths out regular seasonal swings, so it can differ by about 0.1 point from the headline figure on the indicator card.</p>
     <div class="plot" data-chart="une"></div>
@@ -777,6 +987,7 @@ const canvas = document.getElementById('globe');
 const ctx = canvas.getContext('2d');
 const projection = d3.geoOrthographic().clipAngle(90).precision(0.4);
 const path = d3.geoPath(projection, ctx);
+const HITPATH = d3.geoPath(projection);
 const graticule = d3.geoGraticule10();
 let W, H, R0, zoom = 1, features = [], hovered = null, selected = null;
 let rotation = [-60, -15, 0], spinning = true, lastInteract = 0;
@@ -810,8 +1021,8 @@ function draw(){
   // countries
   for (const f of features){
     ctx.beginPath(); path(f);
-    const d = DATA[f.id];
-    ctx.fillStyle = d ? scale(d.score) : NAVY;
+    const d = DATA[f.id], v = d ? scoreOf(d) : null;
+    ctx.fillStyle = v != null ? scale(v) : NAVY;
     ctx.fill();
     ctx.strokeStyle = BORDER; ctx.lineWidth = 0.5; ctx.stroke();
   }
@@ -831,7 +1042,23 @@ function featureAt(x, y){
   const [cx, cy] = projection.translate();
   if (Math.hypot(x - cx, y - cy) > projection.scale()) return null;
   for (const f of features) if (d3.geoContains(f, ll)) return f;
-  return null;
+  // small islands: a forgiving click zone around the drawn shape (at least ~14px), so tiny atolls are easy to hit
+  const PAD = 14; let best = null, bd = Infinity;
+  for (const f of features){
+    if (!f.properties.small || !DATA[f.id]) continue;
+    const c = d3.geoCentroid(f);
+    if (d3.geoDistance(c, projection.invert([cx, cy])) > Math.PI / 2) continue;     // on the far side of the globe
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    for (const poly of polys){                                   // each island separately, so zones stay tight
+      const [[x0, y0], [x1, y1]] = HITPATH.bounds({type:'Polygon', coordinates: poly});
+      if (!isFinite(x0)) continue;
+      if (x >= x0 - PAD && x <= x1 + PAD && y >= y0 - PAD && y <= y1 + PAD){
+        const d = Math.hypot(x - (x0 + x1) / 2, y - (y0 + y1) / 2);
+        if (d < bd){ bd = d; best = f; }
+      }
+    }
+  }
+  return best;
 }
 
 /* ---------- interaction ---------- */
@@ -893,7 +1120,10 @@ d3.timer(() => {
 const tip = document.getElementById('tip');
 function showTip(f, x, y){
   const d = DATA[f.id];
-  tip.innerHTML = d ? `<b>${d.name}</b>Score ${d.score} <span class="badge">SAMPLE</span> · click for details` : `<b>${esc(f.properties.name)}</b><span style="color:#A3B1C6">NO DATA</span>`;
+  const v = d ? scoreOf(d) : null;
+  tip.innerHTML = !d ? `<b>${esc(f.properties.name)}</b><span style="color:#A3B1C6">NO DATA</span>`
+    : v == null ? `<b>${d.name}</b><span style="color:#A3B1C6">Not enough data for ${FILTERS[filt + 1]}</span>`
+    : `<b>${d.name}</b>${filt < 0 ? 'Score' : FILTERS[filt + 1] + ' score'} ${v} ${sb()} · click for details`;
   tip.style.display = 'block';
   const tw = tip.offsetWidth;
   tip.style.left = Math.min(x + 14, W - tw - 8) + 'px'; tip.style.top = (y + 16) + 'px';
@@ -923,8 +1153,36 @@ function flyToPoint([lon, lat], zTo){
 }
 const panel = document.getElementById('panel'), pbody = document.getElementById('pbody');
 let mode = 'simple', area = null;
+
+/* ---------- globe filter: Overall score or one of the six categories (one at a time) ---------- */
+const FILTERS = ['Overall score', 'Economic growth', 'Financial stability', 'International trade', 'Investment environment', 'Government & fiscal', 'Industry & competitiveness', 'Political stability'];
+let filt = -1;                                   // -1 = Overall score; 0–5 = index into each country's cats
+function scoreOf(d){ if (filt < 0) return d.score; const c = d.cats && d.cats[filt]; return c && c[1] != null ? c[1] : null; }
+(function initFilter(){
+  const btn = document.getElementById('fbtn'), menu = document.getElementById('fmenu');
+  const tick = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  menu.innerHTML = FILTERS.map((n, i) => `${i === 1 ? '<li class="sep" role="separator"></li>' : ''}<li role="none"><button type="button" role="menuitemradio" data-k="${i - 1}" aria-checked="${i === 0}"><span class="box">${tick}</span>${n}</button></li>`).join('');
+  const open = o => { menu.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); if (o) menu.querySelector('[aria-checked="true"]').focus(); };
+  btn.onclick = e => { e.stopPropagation(); open(!menu.classList.contains('open')); };
+  menu.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filt = +b.dataset.k;                                           // ticking one unticks the other (one at a time)
+    menu.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b));
+    document.getElementById('fcur').textContent = FILTERS[filt + 1];
+    document.getElementById('legtitle').textContent = filt < 0 ? 'Economic score' : FILTERS[filt + 1] + ' score';
+    open(false); btn.focus(); draw(); if (typeof renderQuick === 'function') renderQuick();
+    if (selected && DATA[selected.id]){ area = filt >= 0 ? filt : null; renderPanel(); panel.scrollTop = 0; }
+  };
+  menu.onkeydown = e => {
+    const items = [...menu.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown'){ e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === 'ArrowUp'){ e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    if (e.key === 'Escape'){ open(false); btn.focus(); }
+  };
+  document.addEventListener('click', e => { if (!e.target.closest('#filter')) open(false); });
+})();
 function select(f, fly){
-  selected = f; area = null; if (fly) flyTo(f); draw(); renderPanel(); panel.classList.add('open');
+  selected = f; area = (filt >= 0 && DATA[f.id]) ? filt : null; if (fly) flyTo(f); draw(); renderPanel(); panel.classList.add('open');
   if (location.hash.slice(1) !== slug(f.properties.name)) history.replaceState(null, '', '#' + slug(f.properties.name));
 }
 function closePanel(){ panel.classList.remove('open'); selected = null; draw(); history.replaceState(null, '', location.pathname + location.search); }
@@ -954,24 +1212,23 @@ function renderPanel(){
         <circle cx="39" cy="39" r="32" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/>
         <circle cx="39" cy="39" r="32" fill="none" stroke="${ring}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(2*Math.PI*32*d.score/100).toFixed(1)} 999" transform="rotate(-90 39 39)"/>
       </svg>
-      <div><div style="display:flex;align-items:center;gap:8px"><span class="num">${d.score}</span><span class="badge">SAMPLE</span></div>
-      <p>Overall economic score out of 100. A sample for now; the real score will come from the six areas below once the method is approved.</p></div>
+      <div><div style="display:flex;align-items:center;gap:8px"><span class="num">${d.score}</span>${sb()}</div>
+      <p>${REAL ? 'Overall score out of 100: the average of the seven areas below, from checked official data.' : 'Overall economic score out of 100. A sample for now; the real score will come from the seven areas below once the method is approved.'}</p></div>
     </div>
     ${scoreBlock(f.id)}
-    <h3>Growth over time · real data</h3>
-    ${growthBlock(f.id)}
+    ${HIST[f.id] ? '<h3>Growth over time · real data</h3>' + growthBlock(f.id) : ''}
     <div class="toggle" role="group" aria-label="Explanation level" style="margin-top:18px">
       <button type="button" data-m="simple" aria-pressed="${mode==='simple'}">Simple</button>
       <button type="button" data-m="advanced" aria-pressed="${mode==='advanced'}">Advanced</button>
     </div>
-    <h3>Six areas <span class="badge" style="margin-left:6px">SAMPLE</span> <span style="text-transform:none;letter-spacing:0;font-weight:400">· tap one for news</span></h3>
-    <div class="cats">${d.cats.map(([n,s], k) => `<button type="button" class="cat" data-k="${k}"><div><span class="nm">${icon(n, 16)}${n}</span><b>${s}</b></div><div class="track"><div class="fill" style="width:${s}%;background:${scale(s)}"></div></div><span class="more">${(AREAS[f.id][n] && AREAS[f.id][n].news.length) ? AREAS[f.id][n].news.length + ' news · ' : ''}What it means →</span></button>`).join('')}</div>
+    <h3>Seven areas ${sb(' style="margin-left:6px"')} <span style="text-transform:none;letter-spacing:0;font-weight:400">· tap one for news</span></h3>
+    <div class="cats">${d.cats.map(([n,s], k) => `<button type="button" class="cat" data-k="${k}"><div><span class="nm">${icon(n, 16)}${n}</span><b>${s != null ? s : '–'}</b></div><div class="track"><div class="fill" style="width:${s || 0}%;background:${s != null ? scale(s) : 'transparent'}"></div></div><span class="more">${(AREAS[f.id][n] && AREAS[f.id][n].news.length) ? AREAS[f.id][n].news.length + ' news · ' : ''}Details →</span></button>`).join('')}</div>
     <h3>Key indicators · real data</h3>
     ${d.inds.map(i => `<div class="ind">
         <div class="row top"><span class="name">${i.n}</span>${spark(f.id, i.n)}<span class="val">${i.v}</span></div>
         <div class="row"><span class="chg" style="color:${TONE[i.t]}">${i.c}</span><span class="meta">${i.p}</span></div>
         ${i.upd ? `<div class="row"><span class="upd">Updated ${fmtDay(i.upd)}</span><span class="tags">${indTags(i)}</span></div>` : ''}
-        <div class="expl">${mode==='simple' ? i.e : '<span style="font-family:IBM Plex Mono,monospace;font-size:12px;color:#A3B1C6">'+i.a+'</span>'}</div>
+        <div class="expl">${mode==='simple' ? i.e : '<span style="font-size:12px;color:#A3B1C6">'+i.a+'</span>'}</div>
         ${newsDrop(f.id, i.n)}
       </div>`).join('')}
     ${d.notes.map(n => `<div class="note">${n}</div>`).join('')}
@@ -988,14 +1245,16 @@ function renderArea(f, d){
   pbody.innerHTML = `
     <button type="button" class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${d.name}</button>
     <div class="ahead"><span class="aico">${icon(name, 24)}</span><h1 style="font-size:26px">${name}</h1></div>
-    <div style="display:flex;align-items:center;gap:8px;margin:6px 0 16px"><span style="font-family:IBM Plex Mono,monospace;font-size:28px;font-weight:600;color:${scale(score)}">${score}</span><span class="badge">SAMPLE</span></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0 16px"><span style="font-size:28px;font-weight:600;color:${score != null ? scale(score) : '#A3B1C6'}">${score != null ? score : 'Not enough data'}</span>${sb()}</div>
     <h3>What this area means</h3>
     <p class="about">${AREA_ABOUT[name]}</p>
     <h3>What the data says · real data</h3>
     ${name === 'Economic Growth' ? growthBlock(f.id, true) : name === 'Financial Stability' ? stabilityBlock(f.id) + unempBlock(f.id) : ''}
     ${a.data.map(([k, v]) => `<div class="dline"><span>${k}</span><b>${v}</b></div>`).join('')}
-    <h3>Recent news</h3>
-    ${a.news.length ? a.news.map(n => `<article class="news">
+    ${!a.data.length && !(HIST[f.id] && (name === 'Economic Growth' || name === 'Financial Stability')) ? '<p class="nonews">No official figures are published for this area yet.</p>' : ''}
+    ${name === 'Political Stability' ? `<p class="src" style="margin-top:4px">World Bank Worldwide Governance Indicators (2025 revision), CC BY 4.0. Scores are 0–100 and based on surveys and expert assessments, updated once a year.</p>` + electionBlock(f.id) : ''}
+    ${name === 'Political Stability' ? '' : '<h3>Recent news</h3>'}
+    ${name === 'Political Stability' ? '' : a.news.length ? a.news.map(n => `<article class="news">
         <div class="meta">${n.src} · ${n.date}</div>
         <h4>${n.h}</h4>
         <p>${n.sum}</p>
@@ -1053,6 +1312,13 @@ fetch('data/pulse.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).t
     });
   }
   for (const id in j.hist) HIST[id] = j.hist[id];
+  for (const id in (j.extra || {})){
+    const d = DATA[id], x = j.extra[id]; if (!d) continue;
+    d.inds = x.cards.map(c => ({n:c.n, v:c.v, p:c.p, c:c.c, t:c.t, e:c.e, a:c.a, label:c.label}));
+    AREAS[id] = {};
+    (SC_CATS || []).forEach((cn, k) => { AREAS[id][d.cats[k][0]] = {data: x.areas[cn] || [], news: []}; });
+  }
+  if (j.scores && j.scores.countries) applyScores(j.scores);
   // area pages: swap in each listed figure (matched by its label without the period)
   for (const id in (j.areas || {})){
     const A = AREAS[id]; if (!A) continue;
@@ -1063,24 +1329,163 @@ fetch('data/pulse.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).t
   if (selected) renderPanel();
 }).catch(() => {});
 
+/* ---------- news layer (NEWS-01): data/news.json, refreshed weekly; never feeds scores ---------- */
+fetch('data/news.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j) return; NEWS = j;
+  for (const id in j.countries){
+    const d = DATA[id], a = j.countries[id].areas || {}; if (!d) continue;
+    AREAS[id] = AREAS[id] || {};
+    SC_CATS.forEach((cn, k) => { if (!a[cn]) return; const nm = d.cats[k][0];
+      AREAS[id][nm] = AREAS[id][nm] || {data: [], news: []};
+      AREAS[id][nm].news = a[cn].concat(AREAS[id][nm].news || []); });
+  }
+  if (typeof renderQuick === 'function') renderQuick();
+  if (selected) renderPanel();
+}).catch(() => {});
+
+/* ---------- real scores (SCORE-1.0) ---------- */
+function applyScores(sc){
+  REAL = true; SC = sc;
+  for (const id in sc.countries){
+    const d = DATA[id], c = sc.countries[id]; if (!d) continue;
+    const r = v => v == null ? null : Math.round(v);
+    d.score = r(c.overall);
+    d.cats = d.cats.map(([n], k) => [n, r(c.cats[k])]);
+    SCORE_HIST[id] = c.hist.filter(h => h[1] != null).map(h => [new Date(+h[0].slice(0, 4), +h[0].slice(5) - 1, 1), h[1], fmtMonth(h[0])]);
+  }
+  const lb = document.getElementById('legbadge'); if (lb) lb.style.display = 'none';
+  const ln = document.getElementById('legnote'); if (ln) ln.textContent = `Pulse covers ${Object.keys(sc.countries).length} countries so far. Scores are out of 100, from checked official data, and update when new figures are released. Small islands are drawn a little larger than life so you can see them.`;
+  if (features.length) draw();
+  if (typeof renderQuick === 'function') renderQuick();
+  if (document.body.classList.contains('view-charts')) renderCharts();
+}
+function fmtMonth(m){ return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m.slice(5) - 1] + ' ' + m.slice(0, 4); }
+
+/* ---------- Charts page: countries ranked like stocks (CHARTS-01) ----------
+   Today = ranked by current score. Other tabs = ranked by growth since then: points gained, where points gained
+   inside the 40-70 band count 1.2x (countries becoming more dependable). Drops are weighted the same way. */
+const PERIODS = [['today','Today',0],['3m','3M',3],['6m','6M',6],['1y','1Y',12],['5y','5Y',60],['10y','10Y',120],['all','All time',null]];
+let cfilt = -1, cper = 'today', copen = null;
+function boosted(a, b){
+  const lo = Math.min(a, b), hi = Math.max(a, b), ov = (x, y) => Math.max(0, Math.min(hi, y) - Math.max(lo, x));
+  const g = ov(0, 40) + 1.2 * ov(40, 70) + ov(70, 100); return b >= a ? g : -g;
+}
+function cseries(id, k){                       // [month, value] for overall (k=-1) or category k
+  const c = SC && SC.countries[id]; if (!c) return [];
+  return c.hist.map(h => [h[0], h[k + 2]]).filter(h => h[1] != null);
+}
+function monthsBack(m, n){ const y = +m.slice(0, 4), mo = +m.slice(5) - 1 - n; const d = new Date(y, mo, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function crow(id){
+  const s = cseries(id, cfilt); if (!s.length) return {id, s, now:null};
+  const last = s[s.length - 1], P = PERIODS.find(p => p[0] === cper);
+  let base = null, win;
+  if (cper === 'today'){ const b = s.filter(h => h[0] <= monthsBack(last[0], 1)).pop(); base = b || null; win = s.filter(h => h[0] > monthsBack(last[0], 12)); }
+  else if (P[2] == null){ base = s[0]; win = s; }
+  else { const from = monthsBack(last[0], P[2]); base = s.find(h => h[0] === from) || (s[0][0] <= from ? s.filter(h => h[0] <= from).pop() : null); win = s.filter(h => h[0] >= from); }
+  const ch = base ? last[1] - base[1] : null;
+  return {id, s, win, now:last[1], nowm:last[0], base, ch, rank: cper === 'today' ? last[1] : (base ? boosted(base[1], last[1]) : null)};
+}
+function spk(win, col){
+  if (!win || win.length < 2) return '';
+  const W = 120, H = 34, v = win.map(h => h[1]), mn = Math.min(...v), mx = Math.max(...v), r = (mx - mn) || 1;
+  const pts = v.map((y, i) => `${(i / (v.length - 1) * W).toFixed(1)},${(H - 3 - (y - mn) / r * (H - 6)).toFixed(1)}`).join(' ');
+  return `<svg class="spk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+const sign = (v, d = 1) => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(d);
+function renderCharts(){
+  const ids = Object.keys(DATA), meas = FILTERS[cfilt + 1], P = PERIODS.find(p => p[0] === cper);
+  document.getElementById('cfcur').textContent = meas;
+  document.querySelectorAll('#ptabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === cper));
+  if (!REAL){ document.getElementById('crank').innerHTML = '<li class="nonews" style="padding:16px 0">Scores are loading…</li>'; return; }
+  const rows = ids.map(crow).sort((a, b) => (b.rank == null) - (a.rank == null) || (b.rank - a.rank) || a.id.localeCompare(b.id));
+  const up = v => v == null ? 'var(--muted)' : v > 0.05 ? '#3FBF7F' : v < -0.05 ? '#F06A5B' : 'var(--muted)';
+  document.getElementById('crank').innerHTML = rows.map((r, i) => {
+    const d = DATA[r.id], col = CCOL[r.id] || '#3987e5';
+    const since = cper === 'today' ? 'vs last month' : r.base ? 'since ' + fmtMonth(r.base[0]) : 'not enough history';
+    return `<li class="crow2${copen === r.id ? ' open' : ''}" data-id="${r.id}">
+      <button type="button" aria-expanded="${copen === r.id}"><span class="rk">${r.rank != null ? i + 1 : '–'}</span>
+        <span class="nm">${flag(r.id, 26, 'cflag').replace('role="img"', 'aria-hidden="true"')}${d.name}</span>
+        ${spk(r.win, col) || '<span></span>'}<span class="gap"></span>
+        <span class="sc" style="color:${r.now != null ? scale(r.now) : 'var(--muted)'}">${r.now != null ? Math.round(r.now) : '–'}</span>
+        <span class="ch" style="color:${up(r.ch)}">${r.ch != null ? sign(r.ch) + ' pts' : '–'}<small>${since}</small></span>
+        <svg class="chev2" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="cdet">${copen === r.id ? cdetail(r) : ''}</div></li>`;
+  }).join('');
+  document.querySelectorAll('#crank .crow2 > button').forEach(b => b.onclick = () => { const id = b.parentNode.dataset.id; copen = copen === id ? null : id; renderCharts(); });
+  document.getElementById('cnote').innerHTML = `Scores are out of 100 (Pulse method SCORE-1.0). ${cper === 'today' ? 'Ranked by current score.' : 'Ranked by points gained since the start of the period. Points gained between 40 and 70 count 1.2×, because climbing through the middle shows a country becoming more dependable; drops through that band count the same way. The figure shown is the plain change in points.'} Countries are added as Pulse covers more of the world.`;
+  if (copen) drawCdetail(rows.find(r => r.id === copen));
+}
+function cdetail(r){
+  const d = DATA[r.id], id = r.id, P = PERIODS.find(p => p[0] === cper);
+  const back = cper === 'today' ? 12 : P[2];
+  const cats = d.cats.map(([n], k) => { const s = cseries(id, k); if (!s.length) return [n, '–', '–'];
+    const last = s[s.length - 1], from = back == null ? s[0] : (s.filter(h => h[0] <= monthsBack(last[0], back)).pop());
+    return [n, Math.round(last[1]), from ? sign(last[1] - from[1]) : '–']; });
+  const g = (AREAS[id] || {})['Economic Growth'], inv = (AREAS[id] || {})['Investment Environment'];
+  const cards = d.inds.filter(i => ['GDP growth', 'Unemployment', 'Inflation'].includes(i.n));
+  return `<h3>${FILTERS[cfilt + 1]} · full history</h3><div class="chart"><div class="plot" id="cdplot"></div></div>
+    <h3>All seven areas · change ${cper === 'today' ? 'over 1 year' : back == null ? 'over all available history' : 'over ' + P[1]}</h3>
+    <table class="ctab"><tbody>${cats.map(([n, v, c]) => `<tr><td>${n}</td><td>${v}</td><td>${c}</td></tr>`).join('')}</tbody></table>
+    <h3>Growth indicators · real data</h3>
+    ${cards.map(i => `<div class="dline"><span>${i.n}, ${i.p}</span><b>${i.v}</b></div>`).join('')}
+    ${(g ? g.data : []).concat(inv ? inv.data : []).filter(([k]) => !cards.some(i => k.startsWith(i.n + ','))).map(([k, v]) => `<div class="dline"><span>${k}</span><b>${v}</b></div>`).join('')}
+    <button type="button" class="golink" data-go="${id}">Open ${d.name} on the globe →</button>`;
+}
+function drawCdetail(r){
+  if (!r) return; const el = document.getElementById('cdplot'); if (!el) return;
+  lineChart(el, {h: 180, y:[0,100], fmt: v => Math.round(v) + ' / 100', aria: `${DATA[r.id].name} ${FILTERS[cfilt + 1]} by month`, notes:[{x: new Date(2020,0,1), text:'COVID-19'}],
+    series:[{name: DATA[r.id].name, color: CCOL[r.id] || '#3987e5', width: 2.2, data: r.s.map(h => [new Date(+h[0].slice(0, 4), +h[0].slice(5) - 1, 1), h[1], fmtMonth(h[0])])}]});
+  document.querySelectorAll('.golink').forEach(b => b.onclick = () => { const f = features.find(x => x.id === b.dataset.go); setView('global'); if (f) select(f, true); });
+}
+(function initCharts(){
+  document.getElementById('ptabs').innerHTML = PERIODS.map(([k, l]) => `<button type="button" role="tab" data-p="${k}" aria-selected="${k === cper}">${l}</button>`).join('');
+  document.getElementById('ptabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; cper = b.dataset.p; renderCharts(); };
+  const btn = document.getElementById('cfbtn'), menu = document.getElementById('cfmenu');
+  const tick = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  menu.innerHTML = FILTERS.map((n, i) => `${i === 1 ? '<li class="sep" role="separator"></li>' : ''}<li role="none"><button type="button" role="menuitemradio" data-k="${i - 1}" aria-checked="${i === 0}"><span class="box">${tick}</span>${n}</button></li>`).join('');
+  const open = o => { menu.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); if (o) menu.querySelector('[aria-checked="true"]').focus(); };
+  btn.onclick = e => { e.stopPropagation(); open(!menu.classList.contains('open')); };
+  menu.onclick = e => { const b = e.target.closest('button'); if (!b) return; cfilt = +b.dataset.k;
+    menu.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); open(false); btn.focus(); renderCharts(); };
+  menu.onkeydown = e => { const items = [...menu.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown'){ e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === 'ArrowUp'){ e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    if (e.key === 'Escape'){ open(false); btn.focus(); } };
+  document.addEventListener('click', e => { if (!e.target.closest('#cfilter')) open(false); });
+  document.querySelectorAll('.views button').forEach(b => b.onclick = () => setView(b.dataset.view));
+})();
+function setView(v){
+  document.body.classList.toggle('view-charts', v === 'charts');
+  document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false'));
+  if (v === 'charts'){ if (panel.classList.contains('open')) closePanel(); history.replaceState(null, '', '#charts'); document.getElementById('charts').scrollTop = 0; renderCharts(); }
+  else if (location.hash === '#charts') history.replaceState(null, '', location.pathname + location.search);
+}
+if (location.hash === '#charts') setView('charts');
+let crt; window.addEventListener('resize', () => { clearTimeout(crt); crt = setTimeout(() => { if (document.body.classList.contains('view-charts')) renderCharts(); }, 200); });
+
 // world.json: Natural Earth 1:110m country outlines (public domain), via world-atlas, converted to GeoJSON
+function paintChip(b){                            // quick-country chips follow the selected filter
+  const id = b.dataset.id, v = scoreOf(DATA[id]);
+  b.innerHTML = `<i style="background:${v != null ? scale(v) : NAVY}">${v != null ? v : '–'}</i>${flag(id, 22, 'cflag').replace('role="img"', 'aria-hidden="true"')}${DATA[id].name}${electionSoon(id) ? '<span class="esoon">Election soon</span>' : ''}`;
+  b.setAttribute('aria-label', `${DATA[id].name}, ${REAL ? '' : 'sample '}${filt < 0 ? 'score' : FILTERS[filt + 1] + ' score'} ${v != null ? v : 'not available'}. Show details`);
+}
+function renderQuick(){ document.querySelectorAll('#quick .chip[data-id]').forEach(paintChip); }
 fetch('world.json').then(r => r.json()).then(world => {
   features = world.features;
+  /* fallback: if an island is missing from world.json, show a round marker (COUNTRIES-02). Real enlarged outlines live in world.json. */
+  [['678', 'São Tomé and Príncipe', [6.6, 0.3]], ['690', 'Seychelles', [55.5, -4.6]], ['480', 'Mauritius', [57.55, -20.25]],
+   ['174', 'Comoros', [43.6, -11.85]], ['462', 'Maldives', [73.4, 3.6]]].forEach(([id, name, c]) => {
+    if (features.some(x => x.id === id)) return;
+    features.push({type:'Feature', id, properties:{name, small:true, marker:true}, geometry: d3.geoCircle().center(c).radius(1.1)()});
+  });
   const quick = document.getElementById('quick');
   Object.keys(DATA).forEach(id => {
     const f = features.find(x => x.id === id); if (!f) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
-    b.innerHTML = `<i style="background:${scale(DATA[id].score)}">${DATA[id].score}</i>${flag(id, 22, 'cflag').replace('role="img"', 'aria-hidden="true"')}${DATA[id].name}`;
-    b.setAttribute('aria-label', `${DATA[id].name}, sample score ${DATA[id].score}. Show details`);
+    b.dataset.id = id; paintChip(b);
     b.onclick = () => { noteInteract(); select(f, true); };
     quick.appendChild(b);
   });
-  const lab = document.createElement('small'); lab.textContent = 'Regions'; lab.style.marginTop = '6px'; quick.appendChild(lab);
-  const pac = document.createElement('button'); pac.type = 'button'; pac.className = 'chip';
-  pac.innerHTML = '<i style="background:#1E3A66;border:1px solid #3B5A8C"></i>Pacific Islands';
-  pac.setAttribute('aria-label', 'Spin to the Pacific Islands');
-  pac.onclick = () => { noteInteract(); if (panel.classList.contains('open')) closePanel(); flyToPoint([172, -12], 2.4); };
-  quick.appendChild(pac);
   resize();
   const h = location.hash.slice(1);
   if (h){ const f = features.find(x => slug(x.properties.name) === h); if (f) select(f, true); }
