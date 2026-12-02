@@ -51,7 +51,9 @@
   .tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;background:rgba(163,177,198,.15);color:var(--muted)}
   .tag.has{background:rgba(71,205,137,.18);color:#75E0A7}
 
-  .quick{position:fixed;left:16px;top:68px;display:flex;flex-direction:column;gap:8px;z-index:4}
+  .quick{position:fixed;left:16px;top:68px;display:flex;flex-direction:column;gap:6px;z-index:4;max-height:calc(100vh - 300px);overflow-y:auto;padding-right:6px;scrollbar-width:thin}
+  .quick .chip{min-height:38px;padding:5px 12px 5px 6px;font-size:13px;flex:none}
+  .quick .chip i{width:28px;height:28px;font-size:12px}
   .quick small{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
   .chip{display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:rgba(12,20,38,.8);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;min-height:44px;cursor:pointer}
   .chip:hover{border-color:var(--blue)}
@@ -59,7 +61,9 @@
 
   .legend{position:fixed;left:16px;bottom:16px;background:rgba(12,20,38,.82);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;width:280px}
   .legend h2{margin:0 0 10px;font-size:13px;font-weight:600}
-  .bar{height:10px;border-radius:99px;background:linear-gradient(90deg,#D92D20,#F79009,#FDE272,#47CD89,#079455)}
+  .bar{height:10px;border-radius:99px;background:linear-gradient(90deg,#4A0808 0%,#8E1414 20%,#D2361F 32%,#F08A24 45%,#F4CF4C 57%,#B8DB61 67%,#6BC466 76%,#2FA354 85%,#188241 92%,#0A4E25 100%)}
+  .oodl{font-size:11px;font-weight:600;color:#C9D2E0;letter-spacing:0;white-space:nowrap}
+  .stripe{background:repeating-linear-gradient(135deg,#3A4558 0 4px,#8D99AD 4px 6px)!important}
   .ticks{display:flex;justify-content:space-between;font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--muted);margin-top:5px}
   .nodata{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
   .nodata i{width:16px;height:16px;border-radius:4px;background:var(--navy);border:1px solid #3B5A8C}
@@ -110,7 +114,7 @@
   .crow2 .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .crow2 .nm svg{flex:none}
   .crow2{border-bottom:1px solid var(--line)}
-  .crow2 > button{width:100%;display:grid;grid-template-columns:34px 210px 120px 1fr 70px 110px 18px;align-items:center;gap:12px;font:inherit;color:var(--ink);background:none;border:0;padding:14px 6px;cursor:pointer;text-align:left}
+  .crow2 > button{width:100%;display:grid;grid-template-columns:34px 200px 120px 48px 150px 1fr 88px 120px 18px;align-items:center;gap:12px;font:inherit;color:var(--ink);background:none;border:0;padding:14px 6px;cursor:pointer;text-align:left}
   .crow2 > button:hover{background:rgba(79,125,255,.08)}
   .crow2 .rk{font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;color:var(--muted);font-size:15px}
   .crow2 .nm{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px}
@@ -125,9 +129,13 @@
   .ctab{width:100%;border-collapse:collapse;font-size:14px}
   .ctab td{padding:8px 4px;border-bottom:1px solid rgba(163,177,198,.12)}
   .ctab td:nth-child(n+2){text-align:right;font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace}
+  .shp{display:block}
+  .fx{font-size:12.5px;line-height:1.3;color:var(--muted);white-space:nowrap}
+  .fx b{display:block;font-size:14px;color:var(--ink);font-weight:600}
+  .fxsel{font:inherit;font-size:13px;color:var(--ink);background:rgba(12,20,38,.85);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:38px}
   .cnote{color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:14px}
   .golink{font:inherit;font-size:13.5px;font-weight:600;color:#9DB7FF;background:none;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;margin-top:16px}
-  @media (max-width:640px){ .crow2 > button{grid-template-columns:26px 1fr 64px 84px 14px} .crow2 .spk,.crow2 .gap{display:none} .brand span{display:none} }
+  @media (max-width:640px){ .crow2 > button{grid-template-columns:26px 1fr 64px 84px 14px} .crow2 .spk,.crow2 .gap,.crow2 .shp,.crow2 .fx{display:none} .brand span{display:none} }
   .cats .cat:last-child:nth-child(odd){grid-column:1/-1}
   .elec{border:1px solid rgba(163,177,198,.25);border-radius:10px;padding:12px 14px;margin:8px 0}
   .elec b{display:block;margin-bottom:4px}.elec p{margin:0 0 6px;color:#A3B1C6;font-size:13.5px;line-height:1.5}.elec a{font-size:13px;font-weight:600;color:#9DB7FF}
@@ -251,7 +259,7 @@
     .brand span{display:none}
     .search{width:100%}
     .find{width:100%}
-    .quick{top:auto;bottom:150px;left:14px;flex-direction:row;flex-wrap:wrap}
+    .quick{top:auto;bottom:150px;left:14px;right:14px;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;max-height:none}
     .quick small{display:none}
     .legend{left:14px;right:14px;bottom:14px;width:auto;padding:10px 12px}
     .legend p{display:none}
@@ -312,6 +320,7 @@
         <ul class="fmenu" id="cfmenu" role="menu" aria-label="Rank countries by"></ul>
       </div>
       <div class="ptabs" id="ptabs" role="tablist" aria-label="Time period"></div>
+      <label class="fx" style="display:flex;align-items:center;gap:8px">Rates in <select class="fxsel" id="fxsel" aria-label="Show exchange rates in"></select></label>
     </div>
     <ol class="crank" id="crank"></ol>
     <p class="cnote" id="cnote"></p>
@@ -411,6 +420,63 @@ Object.assign(DATA, {
     src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'
   },
 });
+/* ---------- G20 countries (COUNTRIES-03): World Bank data for now; national sources later ---------- */
+Object.assign(DATA, {
+  '032': {name:"Argentina", score:null, annual:true, sub:"South America · Argentine peso (ARS)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '036': {name:"Australia", score:null, annual:true, sub:"Oceania · Australian dollar (AUD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '076': {name:"Brazil", score:null, annual:true, sub:"South America · Brazilian real (BRL)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '124': {name:"Canada", score:null, annual:true, sub:"North America · Canadian dollar (CAD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '156': {name:"China", score:null, annual:true, sub:"East Asia · yuan (CNY)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '250': {name:"France", score:null, annual:true, sub:"Western Europe · euro (EUR)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '356': {name:"India", score:null, annual:true, sub:"South Asia · Indian rupee (INR)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '360': {name:"Indonesia", score:null, annual:true, sub:"South-East Asia · rupiah (IDR)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '380': {name:"Italy", score:null, annual:true, sub:"Southern Europe · euro (EUR)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '392': {name:"Japan", score:null, annual:true, sub:"East Asia · yen (JPY)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '484': {name:"Mexico", score:null, annual:true, sub:"North America · Mexican peso (MXN)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '643': {name:"Russia", score:null, annual:true, sub:"Eastern Europe and North Asia · rouble (RUB)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '682': {name:"Saudi Arabia", score:null, annual:true, sub:"Middle East · Saudi riyal (SAR)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '710': {name:"South Africa", score:null, annual:true, sub:"Southern Africa · rand (ZAR)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '410': {name:"South Korea", score:null, annual:true, sub:"East Asia · won (KRW)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '792': {name:"Türkiye", score:null, annual:true, sub:"Europe and Western Asia · Turkish lira (TRY)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '826': {name:"United Kingdom", score:null, annual:true, sub:"Western Europe · pound sterling (GBP)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '840': {name:"United States", score:null, annual:true, sub:"North America · US dollar (USD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+});
 /* ---------- the seven areas: what they mean, what the data says, recent news (summaries in Pulse's own words) ---------- */
 const AREA_ABOUT = {
   'Economic Growth': 'How fast the economy is producing more goods and services. When growth is strong, businesses usually hire and incomes rise. When it slows or turns negative, jobs and profits come under pressure.',
@@ -421,7 +487,7 @@ const AREA_ABOUT = {
   'Industry & Competitiveness': 'How productive and cost-competitive the country’s industries are: output per hour worked, labour costs and manufacturing strength. This decides whether local firms can win against foreign rivals.',
   'Political Stability': 'How steady and dependable the political system is: the risk of unrest or unconstitutional change, whether laws and contracts are enforced, how much corruption there is, and how well government works. The score uses World Bank governance data only. Elections and political news are shown below but never change the score, and Pulse doesn’t take sides.'
 };
-const AREAS = {'678':{}, '690':{}, '480':{}, '174':{}, '462':{},
+const AREAS = {'678':{}, '690':{}, '480':{}, '174':{}, '462':{},'032':{}, '036':{}, '076':{}, '124':{}, '156':{}, '250':{}, '356':{}, '360':{}, '380':{}, '392':{}, '484':{}, '643':{}, '682':{}, '710':{}, '410':{}, '792':{}, '826':{}, '840':{}, 
   '458': {
     'Economic Growth': {
       data: [['GDP growth, Q3 2026', '5.5%'], ['GDP growth, a year earlier', '5.3%'], ['Industrial production vs a year ago', '+6.3%']],
@@ -738,7 +804,7 @@ const SCORE_HIST = {
   '276': [[2016,70],[2017,72],[2018,70],[2019,67],[2020,58],[2021,63],[2022,60],[2023,59],[2024,60],[2025,61],[2026,64]]
 };
 /* each country keeps one colour in every chart (validated for the dark panel) */
-const CCOL = {'458':'#3987e5', '276':'#d95926', '678':'#199e70', '690':'#c98500', '480':'#a66bd9', '174':'#d4458a', '462':'#2fb5c4'};
+const CCOL = {'458':'#3987e5', '276':'#d95926', '678':'#199e70', '690':'#c98500', '480':'#a66bd9', '174':'#d4458a', '462':'#2fb5c4', '032':'#7a9e2a', '036':'#e0735b', '076':'#5b6ee0', '124':'#b5852f', '156':'#3fa37a', '250':'#c2569b', '356':'#4ba3c7', '360':'#9c7a3c', '380':'#6a8fd6', '392':'#d1664a', '484':'#5aa55a', '643':'#b0628a', '682':'#3c9ab0', '710':'#a88a2e', '410':'#7d6ad6', '792':'#d08a3a', '826':'#4fae8f', '840':'#c25b5b'};
 const SURF = '#0f1729';
 
 /* ---------- flags & icons (drawn as SVG) ---------- */
@@ -756,7 +822,11 @@ Object.assign(FLAGS, {
   '174': w => `<svg class="FLAGCLS" width="${w}" viewBox="0 0 5 3" role="img" aria-label="Flag of Comoros"><rect width="5" height=".75" fill="#FFC61E"/><rect y=".75" width="5" height=".75" fill="#fff"/><rect y="1.5" width="5" height=".75" fill="#CE1126"/><rect y="2.25" width="5" height=".75" fill="#3A75C4"/><polygon points="0,0 2.1,1.5 0,3" fill="#3D8E33"/><circle cx=".8" cy="1.5" r=".55" fill="#fff"/><circle cx=".97" cy="1.5" r=".48" fill="#3D8E33"/>${[1.05, 1.35, 1.65, 1.95].map(y => `<circle cx="1.12" cy="${y}" r=".07" fill="#fff"/>`).join('')}</svg>`,
   '462': w => `<svg class="FLAGCLS" width="${w}" viewBox="0 0 3 2" role="img" aria-label="Flag of the Maldives"><rect width="3" height="2" fill="#D21034"/><rect x=".5" y=".5" width="2" height="1" fill="#007E3A"/><circle cx="1.6" cy="1" r=".38" fill="#fff"/><circle cx="1.74" cy="1" r=".34" fill="#007E3A"/></svg>`
 });
-const flag = (id, w, cls) => FLAGS[id] ? FLAGS[id](w).replace('FLAGCLS', cls || 'flag') : '';
+/* flags: flag-icons by Panayiotis Lipiridis (MIT licence), loaded from flags.json; hand-drawn ones above are the fallback */
+let FLAGIMG = {};
+const flag = (id, w, cls) => FLAGIMG[id]
+  ? `<img class="${cls || 'flag'}" src="${FLAGIMG[id]}" width="${w}" height="${Math.round(w * .75)}" alt="Flag of ${DATA[id] ? DATA[id].name : ''}" role="img">`
+  : (FLAGS[id] ? FLAGS[id](w).replace('FLAGCLS', cls || 'flag') : '');
 const ICO = {
   'Economic Growth': '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   'Financial Stability': '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
@@ -799,6 +869,7 @@ function lineChart(host, o){
     svg.append('text').attr('class', 'ann').attr('x', nx+5).attr('y', m.t+(n.dy || 6)).text(n.text);
   });
   if (o.band) o.band(svg, x, y, m, W, H);
+  const markLater = [];
   const ends = [];
   o.series.forEach(s => {
     const line = d3.line().x(d => x(d[0])).y(d => y(d[1])).curve(s.step ? d3.curveStepAfter : d3.curveMonotoneX);
@@ -809,6 +880,12 @@ function lineChart(host, o){
     const L = s.data[s.data.length-1];
     if (!s.dots) svg.append('circle').attr('cx', x(L[0])).attr('cy', y(L[1])).attr('r', 4).attr('fill', s.color).attr('stroke', SURF).attr('stroke-width', 2);
     if (labelled) ends.push({s, y: y(L[1]), x: x(L[0])});
+  });
+  (o.marks || []).forEach(k => {                         // e.g. where the selected period starts
+    const mx = x(k.x), my = y(k.y);
+    svg.append('circle').attr('cx', mx).attr('cy', my).attr('r', 6).attr('fill', SURF).attr('stroke', k.color || '#F2F5FA').attr('stroke-width', 2.5);
+    svg.append('text').attr('class', 'ann').attr('x', Math.min(mx + 9, W - m.r - 4)).attr('y', my > m.t + 24 ? my - 10 : my + 18)
+      .attr('text-anchor', mx > W - 120 ? 'end' : 'start').text(k.label);
   });
   ends.sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i-1].y < 13) ends[i].y = ends[i-1].y + 13;
@@ -861,7 +938,7 @@ function drawScore(el, id){
   lineChart(el, {h:170, y:[0,100], fmt: v => v + ' / 100', aria: `${DATA[id].name} sample score by year, 2016 to 2026`,
     notes:[{x: new Date(2020,0,1), text:'COVID-19'}],
     band: (svg, x, y, m) => { const g = svg.append('defs').append('linearGradient').attr('id', 'sg'+id).attr('x1', 0).attr('x2', 0).attr('y1', 1).attr('y2', 0);
-      [0,25,50,75,100].forEach(v => g.append('stop').attr('offset', v + '%').attr('stop-color', scale(v)));
+      SC_STOPS.forEach(([v, c]) => g.append('stop').attr('offset', v + '%').attr('stop-color', c));
       svg.append('rect').attr('x', 3).attr('y', y(100)).attr('width', 3).attr('height', y(0)-y(100)).attr('rx', 1.5).attr('fill', `url(#sg${id})`); },
     series:[{name:'Score', color:'rgba(201,211,226,.7)', width:2, dots: v => scale(v), data: SCORE_HIST[id].map(([yr, v]) => [new Date(yr,0,1), v, String(yr)])}]});
 }
@@ -979,7 +1056,17 @@ function spark(id, n){
 
 const TONE = {good:'#75E0A7', bad:'#FDA29B', flat:'#A3B1C6'};
 const NAVY = '#1E3A66', OCEAN_IN = '#0D1A35', OCEAN_OUT = '#070E20', BORDER = 'rgba(120,150,200,.35)';
-const scale = d3.scaleLinear().domain([0,25,50,75,100]).range(['#D92D20','#F79009','#FDE272','#47CD89','#079455']).clamp(true);
+/* score colours (James 1 Dec): dark red at 20 and below, dark green from 85, still deepening to 100 (90 lighter than 100) */
+const SC_STOPS = [[0,'#4A0808'],[20,'#8E1414'],[32,'#D2361F'],[45,'#F08A24'],[57,'#F4CF4C'],[67,'#B8DB61'],[76,'#6BC466'],[85,'#2FA354'],[92,'#188241'],[100,'#0A4E25']];
+const scale = d3.scaleLinear().domain(SC_STOPS.map(x => x[0])).range(SC_STOPS.map(x => x[1])).clamp(true);
+const inkOn = v => d3.hsl(scale(v)).l < 0.45 ? '#FFFFFF' : '#06111F';                  // text on a score colour
+const scaleText = v => { const c = d3.hsl(scale(v)); c.l = Math.max(c.l, 0.58); return c.formatHex(); };   // score-coloured text on the dark page
+let STRIPE = null;                                                                       // "out of date" fill (James 1 Dec)
+function stripe(){ if (STRIPE) return STRIPE; const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d');
+  g.fillStyle = '#3A4558'; g.fillRect(0, 0, 8, 8); g.strokeStyle = '#8D99AD'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(-2, 10); g.lineTo(10, -2); g.moveTo(-2, 2); g.lineTo(2, -2); g.moveTo(6, 10); g.lineTo(10, 6); g.stroke();
+  return (STRIPE = ctx.createPattern(c, 'repeat')); }
+const staleOf = d => filt >= 0 && d && d.stale ? d.stale[filt] || null : null;
 
 /* ---------- globe ---------- */
 const stage = document.getElementById('stage');
@@ -1025,7 +1112,7 @@ function draw(){
     if (HITPATH.area(f) > DISC * (f.properties.small ? 0.05 : 0.5)) continue;
     ctx.beginPath(); path(f);
     const d = DATA[f.id], v = d ? scoreOf(d) : null;
-    ctx.fillStyle = v != null ? scale(v) : NAVY;
+    ctx.fillStyle = v != null ? scale(v) : staleOf(d) ? stripe() : NAVY;
     ctx.fill();
     ctx.strokeStyle = BORDER; ctx.lineWidth = 0.5; ctx.stroke();
   }
@@ -1125,6 +1212,7 @@ function showTip(f, x, y){
   const d = DATA[f.id];
   const v = d ? scoreOf(d) : null;
   tip.innerHTML = !d ? `<b>${esc(f.properties.name)}</b><span style="color:#A3B1C6">NO DATA</span>`
+    : v == null && staleOf(d) ? `<b>${d.name}</b><span style="color:#C9D2E0">${FILTERS[filt + 1]}: out of date</span><span style="color:#A3B1C6">Last score ${Math.round(staleOf(d).score)}, in ${fmtMonth(staleOf(d).until)}. Newer figures haven’t been published, so it isn’t counted now.</span>`
     : v == null ? `<b>${d.name}</b><span style="color:#A3B1C6">Not enough data for ${FILTERS[filt + 1]}</span>`
     : `<b>${d.name}</b>${filt < 0 ? 'Score' : FILTERS[filt + 1] + ' score'} ${v} ${sb()} · click for details`;
   tip.style.display = 'block';
@@ -1202,7 +1290,7 @@ function renderPanel(){
     return;
   }
   if (area !== null){ renderArea(f, d); return; }
-  const ring = scale(d.score);
+  const ring = scaleText(d.score);
   pbody.innerHTML = `
     <div class="hero" style="background:linear-gradient(135deg, ${CCOL[f.id]}38, rgba(255,255,255,.03) 70%)">
       <svg class="skyline" viewBox="0 0 240 120" aria-hidden="true" fill="#F2F5FA">${SKY[f.id] || ''}</svg>
@@ -1225,7 +1313,7 @@ function renderPanel(){
       <button type="button" data-m="advanced" aria-pressed="${mode==='advanced'}">Advanced</button>
     </div>
     <h3>Seven areas ${sb(' style="margin-left:6px"')} <span style="text-transform:none;letter-spacing:0;font-weight:400">· tap one for news</span></h3>
-    <div class="cats">${d.cats.map(([n,s], k) => `<button type="button" class="cat" data-k="${k}"><div><span class="nm">${icon(n, 16)}${n}</span><b>${s != null ? s : '–'}</b></div><div class="track"><div class="fill" style="width:${s || 0}%;background:${s != null ? scale(s) : 'transparent'}"></div></div><span class="more">${(AREAS[f.id][n] && AREAS[f.id][n].news.length) ? AREAS[f.id][n].news.length + ' news · ' : ''}Details →</span></button>`).join('')}</div>
+    <div class="cats">${d.cats.map(([n,s], k) => `<button type="button" class="cat" data-k="${k}"><div><span class="nm">${icon(n, 16)}${n}</span><b>${s != null ? s : (d.stale && d.stale[k]) ? '<small class="oodl">Out of date</small>' : '–'}</b></div><div class="track${s == null && d.stale && d.stale[k] ? ' stripe' : ''}"><div class="fill" style="width:${s || 0}%;background:${s != null ? scale(s) : 'transparent'}"></div></div><span class="more">${(AREAS[f.id][n] && AREAS[f.id][n].news.length) ? AREAS[f.id][n].news.length + ' news · ' : ''}Details →</span></button>`).join('')}</div>
     <h3>Key indicators · real data</h3>
     ${d.inds.map(i => `<div class="ind">
         <div class="row top"><span class="name">${i.n}</span>${spark(f.id, i.n)}<span class="val">${i.v}</span></div>
@@ -1248,7 +1336,7 @@ function renderArea(f, d){
   pbody.innerHTML = `
     <button type="button" class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${d.name}</button>
     <div class="ahead"><span class="aico">${icon(name, 24)}</span><h1 style="font-size:26px">${name}</h1></div>
-    <div style="display:flex;align-items:center;gap:8px;margin:6px 0 16px"><span style="font-size:28px;font-weight:600;color:${score != null ? scale(score) : '#A3B1C6'}">${score != null ? score : 'Not enough data'}</span>${sb()}</div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0 16px"><span style="font-size:28px;font-weight:600;color:${score != null ? scaleText(score) : '#A3B1C6'}">${score != null ? score : 'Not enough data'}</span>${sb()}</div>
     <h3>What this area means</h3>
     <p class="about">${AREA_ABOUT[name]}</p>
     <h3>What the data says · real data</h3>
@@ -1321,7 +1409,7 @@ fetch('data/pulse.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).t
     AREAS[id] = {};
     (SC_CATS || []).forEach((cn, k) => { AREAS[id][d.cats[k][0]] = {data: x.areas[cn] || [], news: []}; });
   }
-  if (j.scores && j.scores.countries) applyScores(j.scores);
+  if (j.scores && j.scores.countries){ j.scores.fx = j.fx || null; applyScores(j.scores); }
   // area pages: swap in each listed figure (matched by its label without the period)
   for (const id in (j.areas || {})){
     const A = AREAS[id]; if (!A) continue;
@@ -1330,6 +1418,13 @@ fetch('data/pulse.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).t
       A[name].data = A[name].data.map(([l, v]) => m[l.replace(/, (Q[1-4] \d{4}|[A-Z][a-z]{2} \d{4}|\d{4})$/, '')] || [l, v]);
   }
   if (selected) renderPanel();
+}).catch(() => {});
+
+fetch('flags.json').then(r => r.ok ? r.json() : {}).then(j => {
+  FLAGIMG = j || {};
+  renderQuick();
+  if (selected) renderPanel();
+  if (document.body.classList.contains('view-charts')) renderCharts();
 }).catch(() => {});
 
 /* ---------- news layer (NEWS-01): data/news.json, refreshed weekly; never feeds scores ---------- */
@@ -1354,6 +1449,7 @@ function applyScores(sc){
     const r = v => v == null ? null : Math.round(v);
     d.score = r(c.overall);
     d.cats = d.cats.map(([n], k) => [n, r(c.cats[k])]);
+    d.stale = c.stale || {};
     SCORE_HIST[id] = c.hist.filter(h => h[1] != null).map(h => [new Date(+h[0].slice(0, 4), +h[0].slice(5) - 1, 1), h[1], fmtMonth(h[0])]);
   }
   const lb = document.getElementById('legbadge'); if (lb) lb.style.display = 'none';
@@ -1386,7 +1482,51 @@ function crow(id){
   else if (P[2] == null){ base = s[0]; win = s; }
   else { const from = monthsBack(last[0], P[2]); base = s.find(h => h[0] === from) || (s[0][0] <= from ? s.filter(h => h[0] <= from).pop() : null); win = s.filter(h => h[0] >= from); }
   const ch = base ? last[1] - base[1] : null;
+  const latest = SC.countries[id].hist[SC.countries[id].hist.length - 1][0];
+  if (last[0] !== latest) return {id, s, win, now:last[1], base:null, ch:null, rank:null, stale:true};   // figures out of date: shown, not ranked
   return {id, s, win, now:last[1], nowm:last[0], base, ch, rank: cper === 'today' ? last[1] : (base ? boosted(base[1], last[1]) : null)};
+}
+/* ---------- Charts extras: country shape, currency and exchange rate (FX-02) ---------- */
+const CUR = {'458':'MYR','276':'EUR','678':'STN','690':'SCR','480':'MUR','174':'KMF','462':'MVR','032':'ARS','036':'AUD','076':'BRL','124':'CAD','156':'CNY',
+  '250':'EUR','356':'INR','360':'IDR','380':'EUR','392':'JPY','484':'MXN','643':'RUB','682':'SAR','710':'ZAR','410':'KRW','792':'TRY','826':'GBP','840':'USD'};
+const SHAPES = {};
+function shapeSVG(id, fill){
+  if (!SHAPES[id]){
+    const f = features.find(x => x.id === id); if (!f) return '<span></span>';
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    const big = polys.reduce((a, p) => d3.geoArea({type:'Polygon', coordinates:p}) > d3.geoArea({type:'Polygon', coordinates:a}) ? p : a);
+    const c0 = d3.geoCentroid({type:'Polygon', coordinates:big});
+    // keep the main landmass and anything near it; far-away territories would shrink the shape to a dot
+    const keep = polys.filter(p => d3.geoDistance(d3.geoCentroid({type:'Polygon', coordinates:p}), c0) < 0.2);
+    const g = {type:'MultiPolygon', coordinates: keep}, pr = d3.geoAzimuthalEqualArea().rotate([-c0[0], -c0[1]]).fitExtent([[2, 2], [44, 32]], g);
+    SHAPES[id] = d3.geoPath(pr)(g);
+  }
+  return `<svg class="shp" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><path d="${SHAPES[id]}" fill="${fill}" stroke="rgba(255,255,255,.35)" stroke-width=".6"/></svg>`;
+}
+const curSym = c => { try { return new Intl.NumberFormat('en', {style:'currency', currency:c, currencyDisplay:'narrowSymbol'}).formatToParts(1).find(p => p.type === 'currency').value; } catch (e) { return c; } };
+function eurPer(c){                                   // units of currency c per 1 euro
+  const fx = SC && SC.fx; if (!fx) return null;
+  if (c === 'EUR') return 1;
+  if (fx.rates[c]) return fx.rates[c];
+  const p = fx.pegs[c]; if (!p) return null;
+  return p.per === 'EUR' ? p.rate : (fx.rates[p.per] ? fx.rates[p.per] * p.rate : null);
+}
+const REGION_CUR = {US:'USD',GB:'GBP',JP:'JPY',CA:'CAD',AU:'AUD',CH:'CHF',CN:'CNY',IN:'INR',ID:'IDR',KR:'KRW',MX:'MXN',BR:'BRL',ZA:'ZAR',TR:'TRY',MY:'MYR',SG:'SGD',
+  NZ:'NZD',HK:'HKD',TH:'THB',PH:'PHP',SE:'SEK',NO:'NOK',DK:'DKK',PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',IL:'ILS',IS:'ISK',
+  DE:'EUR',FR:'EUR',IT:'EUR',ES:'EUR',NL:'EUR',BE:'EUR',AT:'EUR',IE:'EUR',PT:'EUR',FI:'EUR',GR:'EUR',SK:'EUR',SI:'EUR',LU:'EUR',EE:'EUR',LV:'EUR',LT:'EUR',MT:'EUR',CY:'EUR',HR:'EUR'};
+let USERCUR = null;
+function userCur(){
+  if (USERCUR) return USERCUR;
+  let c = null; try { c = localStorage.getItem('pulseCur'); } catch (e) {}
+  if (!c){ const reg = (navigator.languages || [navigator.language || 'en-US']).map(l => (l.split('-')[1] || '').toUpperCase()).find(r => REGION_CUR[r]); c = REGION_CUR[reg] || 'USD'; }
+  return (USERCUR = eurPer(c) ? c : 'USD');
+}
+function fxCell(id){
+  const loc = CUR[id], me = userCur(), a = eurPer(loc), b = eurPer(me), sym = curSym(loc);
+  if (loc === me) return `<span class="fx"><b>${sym} ${loc}</b>your currency</span>`;
+  if (!a || !b) return `<span class="fx"><b>${sym} ${loc}</b>rate coming soon</span>`;
+  const x = a / b, n = x >= 1000 ? x.toLocaleString('en', {maximumFractionDigits:0}) : x.toLocaleString('en', {maximumSignificantDigits:4});
+  return `<span class="fx" title="${SC.fx.pegs[loc] ? 'Officially ' + SC.fx.pegs[loc].note : 'ECB reference rate, ' + SC.fx.date}"><b>${sym} ${loc}</b>${curSym(me)}1 = ${sym}${n}</span>`;
 }
 function spk(win, col){
   if (!win || win.length < 2) return '';
@@ -1400,22 +1540,29 @@ function renderCharts(){
   document.getElementById('cfcur').textContent = meas;
   document.querySelectorAll('#ptabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === cper));
   if (!REAL){ document.getElementById('crank').innerHTML = '<li class="nonews" style="padding:16px 0">Scores are loading…</li>'; return; }
-  const rows = ids.map(crow).sort((a, b) => (b.rank == null) - (a.rank == null) || (b.rank - a.rank) || a.id.localeCompare(b.id));
+  const rows = ids.map(crow).sort((a, b) => (a.rank == null) - (b.rank == null) || (b.rank - a.rank) || a.id.localeCompare(b.id));   // unranked (out of date / no history) last
   const up = v => v == null ? 'var(--muted)' : v > 0.05 ? '#3FBF7F' : v < -0.05 ? '#F06A5B' : 'var(--muted)';
   document.getElementById('crank').innerHTML = rows.map((r, i) => {
     const d = DATA[r.id], col = CCOL[r.id] || '#3987e5';
-    const since = cper === 'today' ? 'vs last month' : r.base ? 'since ' + fmtMonth(r.base[0]) : 'not enough history';
+    const since = r.stale ? 'newer figures not published' : cper === 'today' ? 'vs last month' : r.base ? 'since ' + fmtMonth(r.base[0]) : 'not enough history';
     return `<li class="crow2${copen === r.id ? ' open' : ''}" data-id="${r.id}">
       <button type="button" aria-expanded="${copen === r.id}"><span class="rk">${r.rank != null ? i + 1 : '–'}</span>
         <span class="nm">${flag(r.id, 26, 'cflag').replace('role="img"', 'aria-hidden="true"')}${d.name}</span>
-        ${spk(r.win, col) || '<span></span>'}<span class="gap"></span>
-        <span class="sc" style="color:${r.now != null ? scale(r.now) : 'var(--muted)'}">${r.now != null ? Math.round(r.now) : '–'}</span>
+        ${spk(r.win, col) || '<span></span>'}${shapeSVG(r.id, r.now != null && !r.stale ? scale(r.now) : '#5B6A82')}${fxCell(r.id)}<span class="gap"></span>
+        <span class="sc" style="color:${r.now != null && !r.stale ? scaleText(r.now) : 'var(--muted)'}">${r.stale ? '<small class="oodl">Out of date</small>' : r.now != null ? Math.round(r.now) : '–'}</span>
         <span class="ch" style="color:${up(r.ch)}">${r.ch != null ? sign(r.ch) + ' pts' : '–'}<small>${since}</small></span>
         <svg class="chev2" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="cdet">${copen === r.id ? cdetail(r) : ''}</div></li>`;
   }).join('');
   document.querySelectorAll('#crank .crow2 > button').forEach(b => b.onclick = () => { const id = b.parentNode.dataset.id; copen = copen === id ? null : id; renderCharts(); });
-  document.getElementById('cnote').innerHTML = `Scores are out of 100 (Pulse method SCORE-1.0). ${cper === 'today' ? 'Ranked by current score.' : 'Ranked by points gained since the start of the period. Points gained between 40 and 70 count 1.2×, because climbing through the middle shows a country becoming more dependable; drops through that band count the same way. The figure shown is the plain change in points.'} Countries are added as Pulse covers more of the world.`;
+  const fxs = document.getElementById('fxsel');
+  if (fxs && SC.fx && !fxs.options.length){
+    const cs = ['EUR'].concat(Object.keys(SC.fx.rates)).sort();
+    fxs.innerHTML = cs.map(c => `<option value="${c}">${c} ${curSym(c)}</option>`).join('');
+    fxs.onchange = () => { USERCUR = fxs.value; try { localStorage.setItem('pulseCur', fxs.value); } catch (e) {} renderCharts(); };
+  }
+  if (fxs) fxs.value = userCur();
+  document.getElementById('cnote').innerHTML = `${SC.fx && SC.fx.date ? `Exchange rates: ECB euro reference rates of ${SC.fx.date} (Source: ECB statistics); cross rates calculated by Pulse; Saudi riyal, Comorian franc and São Tomé dobra at their official fixed rates. For information only. ` : ''}Scores are out of 100 (Pulse method SCORE-1.0). ${cper === 'today' ? 'Ranked by current score.' : 'Ranked by points gained since the start of the period. Points gained between 40 and 70 count 1.2×, because climbing through the middle shows a country becoming more dependable; drops through that band count the same way. The figure shown is the plain change in points.'} Countries are added as Pulse covers more of the world.`;
   if (copen) drawCdetail(rows.find(r => r.id === copen));
 }
 function cdetail(r){
@@ -1437,6 +1584,7 @@ function cdetail(r){
 function drawCdetail(r){
   if (!r) return; const el = document.getElementById('cdplot'); if (!el) return;
   lineChart(el, {h: 180, y:[0,100], fmt: v => Math.round(v) + ' / 100', aria: `${DATA[r.id].name} ${FILTERS[cfilt + 1]} by month`, notes:[{x: new Date(2020,0,1), text:'COVID-19'}],
+    marks: (cper !== 'today' && r.base) ? [{x: new Date(+r.base[0].slice(0, 4), +r.base[0].slice(5) - 1, 1), y: r.base[1], color: CCOL[r.id], label: `${PERIODS.find(p => p[0] === cper)[1]} starts · ${fmtMonth(r.base[0])}`}] : [],
     series:[{name: DATA[r.id].name, color: CCOL[r.id] || '#3987e5', width: 2.2, data: r.s.map(h => [new Date(+h[0].slice(0, 4), +h[0].slice(5) - 1, 1), h[1], fmtMonth(h[0])])}]});
   document.querySelectorAll('.golink').forEach(b => b.onclick = () => { const f = features.find(x => x.id === b.dataset.go); setView('global'); if (f) select(f, true); });
 }
@@ -1469,7 +1617,8 @@ let crt; window.addEventListener('resize', () => { clearTimeout(crt); crt = setT
 // world.json: Natural Earth 1:110m country outlines (public domain), via world-atlas, converted to GeoJSON
 function paintChip(b){                            // quick-country chips follow the selected filter
   const id = b.dataset.id, v = scoreOf(DATA[id]);
-  b.innerHTML = `<i style="background:${v != null ? scale(v) : NAVY}">${v != null ? v : '–'}</i>${flag(id, 22, 'cflag').replace('role="img"', 'aria-hidden="true"')}${DATA[id].name}${electionSoon(id) ? '<span class="esoon">Election soon</span>' : ''}`;
+  const st = v == null ? staleOf(DATA[id]) : null;
+  b.innerHTML = `<i class="${st ? 'stripe' : ''}" style="background:${v != null ? scale(v) : NAVY};color:${v != null ? inkOn(v) : '#E6ECF5'}" title="${st ? 'Out of date' : ''}">${v != null ? v : st ? '' : '–'}</i>${flag(id, 22, 'cflag').replace('role="img"', 'aria-hidden="true"')}${DATA[id].name}${electionSoon(id) ? '<span class="esoon">Election soon</span>' : ''}`;
   b.setAttribute('aria-label', `${DATA[id].name}, ${REAL ? '' : 'sample '}${filt < 0 ? 'score' : FILTERS[filt + 1] + ' score'} ${v != null ? v : 'not available'}. Show details`);
 }
 function renderQuick(){ document.querySelectorAll('#quick .chip[data-id]').forEach(paintChip); }
@@ -1482,7 +1631,7 @@ fetch('world.json').then(r => r.json()).then(world => {
     features.push({type:'Feature', id, properties:{name, small:true, marker:true}, geometry: d3.geoCircle().center(c).radius(1.1)()});
   });
   const quick = document.getElementById('quick');
-  Object.keys(DATA).forEach(id => {
+  Object.keys(DATA).sort((a, b) => DATA[a].name.localeCompare(DATA[b].name)).forEach(id => {
     const f = features.find(x => x.id === id); if (!f) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
     b.dataset.id = id; paintChip(b);
