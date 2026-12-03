@@ -153,6 +153,24 @@
   .news .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
   .news h4{margin:0 0 8px;font-size:15.5px;line-height:1.35}
   .news p{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:#C9D3E2}
+  /* SIGNALS-01: what it could mean, who could benefit / feel pressure, company exposure */
+  .impact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+  .impact div{border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;color:#DCE3EE}
+  .impact .ben{background:rgba(63,191,127,.10);border:1px solid rgba(63,191,127,.28)}
+  .impact .pre{background:rgba(240,160,70,.10);border:1px solid rgba(240,160,70,.30)}
+  .impact b{display:block;font-size:10.5px;letter-spacing:.06em;margin-bottom:4px}
+  .impact .ben b{color:#7FE0AE} .impact .pre b{color:#F5BD7A}
+  .impact ul{margin:0;padding-left:16px} .impact li{margin:1px 0}
+  .cos{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .cos span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:#C9D7F0;cursor:help}
+  .sig{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:rgba(255,255,255,.02)}
+  .sig .fact{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .sig .fact i{font-style:normal;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:#A3B1C6}
+  .sig p{font-size:13px;line-height:1.5;color:#C9D7F0;margin:0 0 8px}
+  .expo{border-top:1px solid var(--line);padding:10px 0;font-size:13px;line-height:1.5}
+  .expo b{color:var(--ink)} .expo small{color:#A3B1C6;display:block;font-size:11.5px}
+  .expo a{font-size:12px;color:#9DB7FF}
+  .nia{font-size:11.5px;color:#A3B1C6;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin:6px 0 12px;line-height:1.5}
   .news .means{background:rgba(79,125,255,.10);border-left:0;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.55;color:#DCE3EE;margin:0 0 10px}
   .news .means span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:#9DB7FF;margin-bottom:4px}
   .news a{font-size:13px;font-weight:600;color:#9DB7FF}
@@ -476,6 +494,57 @@ Object.assign(DATA, {
   '840': {name:"United States", score:null, annual:true, sub:"North America · US dollar (USD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
     notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
     src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '028': {name:"Antigua and Barbuda", score:null, annual:true, sub:"Caribbean · East Caribbean dollar (XCD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '044': {name:"Bahamas", score:null, annual:true, sub:"Caribbean · Bahamian dollar (BSD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '052': {name:"Barbados", score:null, annual:true, sub:"Caribbean · Barbados dollar (BBD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '192': {name:"Cuba", score:null, annual:true, sub:"Caribbean · Cuban peso (CUP)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '212': {name:"Dominica", score:null, annual:true, sub:"Caribbean · East Caribbean dollar (XCD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '214': {name:"Dominican Republic", score:null, annual:true, sub:"Caribbean · Dominican peso (DOP)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '308': {name:"Grenada", score:null, annual:true, sub:"Caribbean · East Caribbean dollar (XCD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '332': {name:"Haiti", score:null, annual:true, sub:"Caribbean · Haitian gourde (HTG)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '388': {name:"Jamaica", score:null, annual:true, sub:"Caribbean · Jamaican dollar (JMD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '659': {name:"Saint Kitts and Nevis", score:null, annual:true, sub:"Caribbean · East Caribbean dollar (XCD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '662': {name:"Saint Lucia", score:null, annual:true, sub:"Caribbean · East Caribbean dollar (XCD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '670': {name:"Saint Vincent and the Grenadines", score:null, annual:true, sub:"Caribbean · East Caribbean dollar (XCD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '780': {name:"Trinidad and Tobago", score:null, annual:true, sub:"Caribbean · Trinidad and Tobago dollar (TTD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '084': {name:"Belize", score:null, annual:true, sub:"Central America · Belize dollar (BZD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '328': {name:"Guyana", score:null, annual:true, sub:"South America · Guyanese dollar (GYD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '740': {name:"Suriname", score:null, annual:true, sub:"South America · Surinamese dollar (SRD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
+  '222': {name:"El Salvador", score:null, annual:true, sub:"Central America · US dollar (USD)", cats:[['Economic Growth',null],['Financial Stability',null],['International Trade',null],['Investment Environment',null],['Government & Fiscal',null],['Industry & Competitiveness',null],['Political Stability',null]], inds:[],
+    notes:['Figures are yearly, from the World Bank, so this country’s scores update about once a year. Its own statistics office and central bank will be added later for monthly figures.','Government figures cover the central government only.','Total investment (private + government) stands in for private investment, and output per worker (a World Bank estimate) for industry productivity.'],
+    src:'World Bank, World Development Indicators and Worldwide Governance Indicators (CC BY 4.0). Calculations by Pulse.'},
 });
 /* ---------- the seven areas: what they mean, what the data says, recent news (summaries in Pulse's own words) ---------- */
 const AREA_ABOUT = {
@@ -487,7 +556,7 @@ const AREA_ABOUT = {
   'Industry & Competitiveness': 'How productive and cost-competitive the country’s industries are: output per hour worked, labour costs and manufacturing strength. This decides whether local firms can win against foreign rivals.',
   'Political Stability': 'How steady and dependable the political system is: the risk of unrest or unconstitutional change, whether laws and contracts are enforced, how much corruption there is, and how well government works. The score uses World Bank governance data only. Elections and political news are shown below but never change the score, and Pulse doesn’t take sides.'
 };
-const AREAS = {'678':{}, '690':{}, '480':{}, '174':{}, '462':{},'032':{}, '036':{}, '076':{}, '124':{}, '156':{}, '250':{}, '356':{}, '360':{}, '380':{}, '392':{}, '484':{}, '643':{}, '682':{}, '710':{}, '410':{}, '792':{}, '826':{}, '840':{}, 
+const AREAS = {'678':{}, '690':{}, '480':{}, '174':{}, '462':{},'032':{}, '036':{}, '076':{}, '124':{}, '156':{}, '250':{}, '356':{}, '360':{}, '380':{}, '392':{}, '484':{}, '643':{}, '682':{}, '710':{}, '410':{}, '792':{}, '826':{}, '840':{}, '028':{}, '044':{}, '052':{}, '192':{}, '212':{}, '214':{}, '308':{}, '332':{}, '388':{}, '659':{}, '662':{}, '670':{}, '780':{}, '084':{}, '328':{}, '740':{}, '222':{}, 
   '458': {
     'Economic Growth': {
       data: [['GDP growth, Q3 2026', '5.5%'], ['GDP growth, a year earlier', '5.3%'], ['Industrial production vs a year ago', '+6.3%']],
@@ -624,10 +693,46 @@ function electionSoon(id){
   const now = new Date();
   return (n.elections || []).find(e => e.national && e.date && new Date(e.date) >= now && (new Date(e.date) - now) / 864e5 <= 90) || null;
 }
-function newsCard(n, label){
+/* SIGNALS-01 (James, 2 Dec): every note says what a change could mean and who could benefit or feel pressure.
+   Types of business, plus named companies only from the sourced exposure list. Never advice to buy, sell or invest. */
+const NIA = 'For information only, not investment advice. Pulse never tells anyone to buy, sell or invest. Company names show businesses that, according to their own public reports, operate in or sell to this country.';
+const catSite = c => (c || '').replace('Government and Fiscal Health', 'Government & Fiscal').replace('Industry and Competitiveness', 'Industry & Competitiveness');
+function expoOf(id){ return (NEWS && NEWS.countries[id] && NEWS.countries[id].exposure) || []; }
+function impactHTML(ben, pre){
+  ben = ben || []; pre = pre || [];
+  if (!ben.length && !pre.length) return '';
+  return `<div class="impact">${ben.length ? `<div class="ben"><b>COULD BENEFIT</b><ul>${ben.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '<div></div>'}${pre.length ? `<div class="pre"><b>COULD FEEL PRESSURE</b><ul>${pre.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '<div></div>'}</div>`;
+}
+function coChips(id, names){
+  if (!names || !names.length) return '';
+  const ex = expoOf(id);
+  const chips = names.map(nm => { const e = ex.find(x => x.name === nm); return e ? `<span title="${esc(e.what)} (${esc(e.src)})">${esc(nm)}</span>` : ''; }).join('');
+  return chips ? `<div class="cos" aria-label="Companies with business here">${chips}</div>` : '';
+}
+function newsCard(n, label, id){
   return `<article class="news"><div class="meta">${n.src} · ${n.date}</div><h4>${n.h}</h4><p>${n.sum}</p>
     ${n.means ? `<div class="means"><span>${label}</span>${n.means}</div>` : ''}
+    ${impactHTML(n.benefit, n.pressure)}${coChips(id, n.companies)}
     ${n.url ? `<a href="${n.url}" target="_blank" rel="noopener noreferrer">Read the source ↗</a>` : ''}</article>`;
+}
+function sigCard(x){
+  return `<div class="sig"><div class="fact">${esc(x.fact)}${x.note ? `<i>${x.note}</i>` : ''}<i>${catSite(x.cat)}</i></div><p>${esc(x.means)}</p>${impactHTML(x.benefit, x.pressure)}</div>`;
+}
+function sigsOf(id){ return (LIVE && LIVE.signals && LIVE.signals[id]) || []; }
+function tally(lists){
+  const m = new Map(); lists.flat().forEach(x => m.set(x, (m.get(x) || 0) + 1));
+  return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(e => e[0]);
+}
+function impactSection(id){
+  const sg = sigsOf(id), nw = NEWS && NEWS.countries[id] ? [].concat(NEWS.countries[id].political || [], ...Object.values(NEWS.countries[id].areas || {})) : [];
+  const ex = expoOf(id);
+  if (!sg.length && !nw.some(n => n.benefit || n.pressure) && !ex.length) return '';
+  const ben = tally(sg.map(x => x.benefit).concat(nw.map(n => n.benefit || []))), pre = tally(sg.map(x => x.pressure).concat(nw.map(n => n.pressure || [])));
+  // James, 2 Dec: keep the notes themselves, but no "What it could mean" heading or intro paragraph
+  return `${sg.slice(0, 4).map(sigCard).join('')}
+    ${sg.length > 4 ? `<p class="nonews">${sg.length - 4} more change${sg.length - 4 === 1 ? '' : 's'} in the seven areas below.</p>` : ''}
+    ${ex.length ? `<h3>Companies with business here</h3>${ex.map(e => `<div class="expo"><b>${esc(e.name)}</b> · ${esc(e.sector || '')}<br>${esc(e.what)}<small>${(e.cats || []).map(catSite).join(' · ')}${e.checked ? ' · checked ' + esc(e.checked) : ''} · <a href="${e.url}" target="_blank" rel="noopener noreferrer">${esc(e.src)} ↗</a></small></div>`).join('')}` : ''}
+    <div class="nia">${NIA}</div>`;
 }
 function electionBlock(id){
   const n = NEWS && NEWS.countries[id];
@@ -638,7 +743,7 @@ function electionBlock(id){
       ${soon ? `<div class="ealert" role="status"><b>Major election in ${days} day${days === 1 ? '' : 's'}</b>${soon.name}, ${new Date(soon.date).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'})}<small>Shown automatically because a national election is less than 90 days away. It never changes the score.</small></div>` : ''}
       ${(n.elections || []).map(e => `<div class="elec"><b>${e.name}${e.national ? '' : ' <span class="tag info">State / local</span>'}</b><p>${e.detail}</p>${e.url ? `<a href="${e.url}" target="_blank" rel="noopener noreferrer">${e.body} ↗</a>` : `<p style="margin:0">${e.body}</p>`}</div>`).join('')}
       <h3>Political news</h3>
-      ${(n.political || []).length ? n.political.map(x => newsCard(x, 'BUSINESS NOTE · NEUTRAL')).join('') : '<p class="nonews">No major political news recently.</p>'}
+      ${(n.political || []).length ? n.political.map(x => newsCard(x, 'BUSINESS NOTE · NEUTRAL', id)).join('') : '<p class="nonews">No major political news recently.</p>'}
       <p class="src">${NEWS.policy} Updated ${fmtDay(NEWS.updated)}.</p>`;
   }
   const e = ELECTIONS[id];
@@ -779,8 +884,23 @@ const IND_NEWS = {
   }
 };
 const newsOpen = new Set();   /* which dropdowns are open, so they stay open when the panel redraws */
+/* SAFETY-01 (James, 3 Dec): murder rate as a key indicator, display only (never scored). UNODC via World Bank, CC BY 4.0 */
+function safetyCard(id){
+  const x = LIVE && LIVE.safety && LIVE.safety[id];
+  if (!x) return '';
+  const ch = x.five != null ? x.v - x.five : (x.prev != null ? x.v - x.prev : null);
+  const base = x.five != null ? `from ${x.five} in ${x.five_year}` : (x.prev != null ? `from ${x.prev} in ${x.prev_year}` : '');
+  const tone = ch == null ? 'flat' : ch < -0.05 ? 'good' : ch > 0.05 ? 'bad' : 'flat';
+  return `<div class="ind">
+    <div class="row top"><span class="name">Murder rate</span><span class="val">${x.v}</span></div>
+    <div class="row"><span class="chg" style="color:${TONE[tone]}">${base}</span><span class="meta">${x.year} · per 100,000 people</span></div>
+    <div class="expl">${mode === 'simple' ? 'Intentional homicides per 100,000 people. Affects tourism, insurance and security costs, and where companies choose to set up. Shown for information; not part of the score.' : '<span style="font-size:12px;color:#A3B1C6">Intentional homicides per 100,000 people · UNODC via World Bank WDI VC.IHR.PSRC.P5 · CC BY 4.0 · not scored</span>'}</div>
+    ${newsDrop(id, 'Murder rate')}
+  </div>`;
+}
+const indKey = n => / per /.test(n) ? 'Exchange rate' : n;   // "US dollars per euro" etc. share the news key "Exchange rate"
 function newsDrop(id, n){
-  const L = (IND_NEWS[id] || {})[n] || []; if (!L.length) return '';
+  const L = (IND_NEWS[id] || {})[n] || (IND_NEWS[id] || {})[indKey(n)] || []; if (!L.length) return '';
   const key = id + '|' + n;
   return `<details class="inews" data-key="${esc(key)}"${newsOpen.has(key) ? ' open' : ''}>
     <summary><span>Recent news</span><span class="cnt">${L.length}</span><span class="lat">latest ${L[0].date}</span>
@@ -790,6 +910,7 @@ function newsDrop(id, n){
       <h4>${x.h}</h4>
       <p>${x.sum}</p>
       <div class="means"><span>WHAT IT COULD MEAN · PULSE’S READING</span>${x.means}</div>
+      ${impactHTML(x.benefit, x.pressure)}${coChips(id, x.companies)}
       <a href="${x.url}" target="_blank" rel="noopener noreferrer">Read the source ↗</a></article>`).join('')}</div></details>`;
 }
 
@@ -804,7 +925,7 @@ const SCORE_HIST = {
   '276': [[2016,70],[2017,72],[2018,70],[2019,67],[2020,58],[2021,63],[2022,60],[2023,59],[2024,60],[2025,61],[2026,64]]
 };
 /* each country keeps one colour in every chart (validated for the dark panel) */
-const CCOL = {'458':'#3987e5', '276':'#d95926', '678':'#199e70', '690':'#c98500', '480':'#a66bd9', '174':'#d4458a', '462':'#2fb5c4', '032':'#7a9e2a', '036':'#e0735b', '076':'#5b6ee0', '124':'#b5852f', '156':'#3fa37a', '250':'#c2569b', '356':'#4ba3c7', '360':'#9c7a3c', '380':'#6a8fd6', '392':'#d1664a', '484':'#5aa55a', '643':'#b0628a', '682':'#3c9ab0', '710':'#a88a2e', '410':'#7d6ad6', '792':'#d08a3a', '826':'#4fae8f', '840':'#c25b5b'};
+const CCOL = {'458':'#3987e5', '276':'#d95926', '678':'#199e70', '690':'#c98500', '480':'#a66bd9', '174':'#d4458a', '462':'#2fb5c4', '032':'#7a9e2a', '036':'#e0735b', '076':'#5b6ee0', '124':'#b5852f', '156':'#3fa37a', '250':'#c2569b', '356':'#4ba3c7', '360':'#9c7a3c', '380':'#6a8fd6', '392':'#d1664a', '484':'#5aa55a', '643':'#b0628a', '682':'#3c9ab0', '710':'#a88a2e', '410':'#7d6ad6', '792':'#d08a3a', '826':'#4fae8f', '840':'#c25b5b', '028':'#8a6fd1', '044':'#2aa198', '052':'#d9822b', '192':'#c74b50', '212':'#4f9d4f', '214':'#4a78c2', '308':'#b9a036', '332':'#3d8fb8', '388':'#3faa5a', '659':'#c06090', '662':'#42b0d0', '670':'#91a83a', '780':'#d0583c', '084':'#5d7fd8', '328':'#b78a3a', '740':'#3c9e86', '222':'#3b6fd6'};
 const SURF = '#0f1729';
 
 /* ---------- flags & icons (drawn as SVG) ---------- */
@@ -921,6 +1042,7 @@ const other = id => Object.keys(DATA).find(k => k !== id);
 /* chart blocks: return HTML with a placeholder, then draw() after it is in the page */
 function scoreBlock(id){
   const s = SCORE_HIST[id];
+  if (!s || !s.length) return '';                       // scores not loaded yet (e.g. opened from a link)
   if (REAL) return `<div class="chart"><div class="ct"><b>Score over time</b></div>
     <p class="cs">Overall score each month since ${s[0][2]}. Colours match the globe.</p>
     <div class="plot" data-chart="score"></div>${tableHTML(['Year', 'Score (Dec, or latest)'], yearEnds(s).reverse())}</div>`;
@@ -1307,6 +1429,7 @@ function renderPanel(){
       <p>${REAL ? 'Overall score out of 100: the average of the seven areas below, from checked official data.' : 'Overall economic score out of 100. A sample for now; the real score will come from the seven areas below once the method is approved.'}</p></div>
     </div>
     ${scoreBlock(f.id)}
+    ${impactSection(f.id)}
     ${HIST[f.id] ? '<h3>Growth over time · real data</h3>' + growthBlock(f.id) : ''}
     <div class="toggle" role="group" aria-label="Explanation level" style="margin-top:18px">
       <button type="button" data-m="simple" aria-pressed="${mode==='simple'}">Simple</button>
@@ -1322,6 +1445,7 @@ function renderPanel(){
         <div class="expl">${mode==='simple' ? i.e : '<span style="font-size:12px;color:#A3B1C6">'+i.a+'</span>'}</div>
         ${newsDrop(f.id, i.n)}
       </div>`).join('')}
+    ${safetyCard(f.id)}
     ${d.notes.map(n => `<div class="note">${n}</div>`).join('')}
     <div class="src">Sources: ${d.src} ${LIVE ? 'Key figures update automatically when publishers release new data (last check ' + fmtDay(LIVE.generated_at.slice(0,10)) + ').' : 'Data as of 19 Nov 2026.'} Indicator news checked 18 Nov 2026: summarised in Pulse’s own words with a link to the original. "What it could mean" is Pulse’s interpretation, not fact or advice, and never feeds into the score.</div>`;
   pbody.querySelectorAll('details.inews').forEach(el => el.addEventListener('toggle', () => { el.open ? newsOpen.add(el.dataset.key) : newsOpen.delete(el.dataset.key); }));
@@ -1339,19 +1463,17 @@ function renderArea(f, d){
     <div style="display:flex;align-items:center;gap:8px;margin:6px 0 16px"><span style="font-size:28px;font-weight:600;color:${score != null ? scaleText(score) : '#A3B1C6'}">${score != null ? score : 'Not enough data'}</span>${sb()}</div>
     <h3>What this area means</h3>
     <p class="about">${AREA_ABOUT[name]}</p>
+    ${(() => { const sg = sigsOf(f.id).filter(x => catSite(x.cat) === name); const hasNews = name === 'Political Stability' ? !!(NEWS && NEWS.countries[f.id] && (NEWS.countries[f.id].political || []).length) : a.news.length > 0;
+      const rd = (LIVE && LIVE.readings && LIVE.readings[f.id] || {}); const r = Object.values(rd).find(x => catSite(x.cat) === name);
+      if (!sg.length && !hasNews && r) return '<h3>What the latest data could mean</h3><p class="about" style="margin-top:0">No recent news for this area, so this is Pulse’s reading of its latest data.</p>' + sigCard(r) + `<div class="nia">${NIA}</div>`;
+      return sg.length ? '<h3>Big changes · what they could mean</h3>' + sg.map(sigCard).join('') + `<div class="nia">${NIA}</div>` : ''; })()}
     <h3>What the data says · real data</h3>
     ${name === 'Economic Growth' ? growthBlock(f.id, true) : name === 'Financial Stability' ? stabilityBlock(f.id) + unempBlock(f.id) : ''}
     ${a.data.map(([k, v]) => `<div class="dline"><span>${k}</span><b>${v}</b></div>`).join('')}
     ${!a.data.length && !(HIST[f.id] && (name === 'Economic Growth' || name === 'Financial Stability')) ? '<p class="nonews">No official figures are published for this area yet.</p>' : ''}
     ${name === 'Political Stability' ? `<p class="src" style="margin-top:4px">World Bank Worldwide Governance Indicators (2025 revision), CC BY 4.0. Scores are 0–100 and based on surveys and expert assessments, updated once a year.</p>` + electionBlock(f.id) : ''}
     ${name === 'Political Stability' ? '' : '<h3>Recent news</h3>'}
-    ${name === 'Political Stability' ? '' : a.news.length ? a.news.map(n => `<article class="news">
-        <div class="meta">${n.src} · ${n.date}</div>
-        <h4>${n.h}</h4>
-        <p>${n.sum}</p>
-        <div class="means"><span>WHAT IT COULD MEAN · PULSE’S READING</span>${n.means}</div>
-        <a href="${n.url}" target="_blank" rel="noopener noreferrer">Read the source ↗</a>
-      </article>`).join('') : '<p class="nonews">No major news on this area recently. Pulse will add it here when something happens.</p>'}
+    ${name === 'Political Stability' ? '' : a.news.length ? a.news.map(n => newsCard(n, 'WHAT IT COULD MEAN · PULSE’S READING', f.id)).join('') : '<p class="nonews">No major news on this area recently. Pulse will add it here when something happens.</p>'}
     <div class="src">News is summarised in Pulse’s own words with a link to the original. "What it could mean" is Pulse’s interpretation, not fact or advice, and never feeds into the score. ${LIVE ? 'Key figures update automatically when publishers release new data (last check ' + fmtDay(LIVE.generated_at.slice(0,10)) + ').' : 'Data as of 19 Nov 2026.'}</div>`;
   document.getElementById('back').onclick = () => { area = null; renderPanel(); panel.scrollTop = 0; };
   drawCharts(f.id, true);
@@ -1436,6 +1558,9 @@ fetch('data/news.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).th
     SC_CATS.forEach((cn, k) => { if (!a[cn]) return; const nm = d.cats[k][0];
       AREAS[id][nm] = AREAS[id][nm] || {data: [], news: []};
       AREAS[id][nm].news = a[cn].concat(AREAS[id][nm].news || []); });
+    const ii = j.countries[id].indicators || {};            // key-indicator news (James, 2 Dec)
+    IND_NEWS[id] = IND_NEWS[id] || {};
+    for (const k in ii) if (ii[k] && ii[k].length) IND_NEWS[id][k] = ii[k].concat(IND_NEWS[id][k] || []);
   }
   if (typeof renderQuick === 'function') renderQuick();
   if (selected) renderPanel();
@@ -1488,8 +1613,10 @@ function crow(id){
 }
 /* ---------- Charts extras: country shape, currency and exchange rate (FX-02) ---------- */
 const CUR = {'458':'MYR','276':'EUR','678':'STN','690':'SCR','480':'MUR','174':'KMF','462':'MVR','032':'ARS','036':'AUD','076':'BRL','124':'CAD','156':'CNY',
-  '250':'EUR','356':'INR','360':'IDR','380':'EUR','392':'JPY','484':'MXN','643':'RUB','682':'SAR','710':'ZAR','410':'KRW','792':'TRY','826':'GBP','840':'USD'};
+  '250':'EUR','356':'INR','360':'IDR','380':'EUR','392':'JPY','484':'MXN','643':'RUB','682':'SAR','710':'ZAR','410':'KRW','792':'TRY','826':'GBP','840':'USD',
+  '028':'XCD','044':'BSD','052':'BBD','192':'CUP','212':'XCD','214':'DOP','308':'XCD','332':'HTG','388':'JMD','659':'XCD','662':'XCD','670':'XCD','780':'TTD','084':'BZD','328':'GYD','740':'SRD','222':'USD'};
 const SHAPES = {};
+const SHORT = {'028':'Antigua & Barbuda', '659':'St Kitts & Nevis', '662':'St Lucia', '670':'St Vincent & Gren.', '780':'Trinidad & Tobago', '214':'Dominican Rep.', '678':'São Tomé & Príncipe'};   // Charts rows only
 function shapeSVG(id, fill){
   if (!SHAPES[id]){
     const f = features.find(x => x.id === id); if (!f) return '<span></span>';
@@ -1503,7 +1630,8 @@ function shapeSVG(id, fill){
   }
   return `<svg class="shp" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><path d="${SHAPES[id]}" fill="${fill}" stroke="rgba(255,255,255,.35)" stroke-width=".6"/></svg>`;
 }
-const curSym = c => { try { return new Intl.NumberFormat('en', {style:'currency', currency:c, currencyDisplay:'narrowSymbol'}).formatToParts(1).find(p => p.type === 'currency').value; } catch (e) { return c; } };
+const SYM_FIX = {AUD:'A$',CAD:'C$',MXN:'Mex$',ARS:'AR$',XCD:'EC$',BSD:'B$',BBD:'Bds$',JMD:'J$',TTD:'TT$',BZD:'BZ$',GYD:'G$',SRD:'Sr$',DOP:'RD$',CUP:'₱',HTG:'G'};   // dollar-named currencies: avoid a bare "$"
+const curSym = c => { if (SYM_FIX[c]) return SYM_FIX[c]; try { return new Intl.NumberFormat('en', {style:'currency', currency:c, currencyDisplay:'narrowSymbol'}).formatToParts(1).find(p => p.type === 'currency').value; } catch (e) { return c; } };
 function eurPer(c){                                   // units of currency c per 1 euro
   const fx = SC && SC.fx; if (!fx) return null;
   if (c === 'EUR') return 1;
@@ -1511,7 +1639,7 @@ function eurPer(c){                                   // units of currency c per
   const p = fx.pegs[c]; if (!p) return null;
   return p.per === 'EUR' ? p.rate : (fx.rates[p.per] ? fx.rates[p.per] * p.rate : null);
 }
-const REGION_CUR = {US:'USD',GB:'GBP',JP:'JPY',CA:'CAD',AU:'AUD',CH:'CHF',CN:'CNY',IN:'INR',ID:'IDR',KR:'KRW',MX:'MXN',BR:'BRL',ZA:'ZAR',TR:'TRY',MY:'MYR',SG:'SGD',
+const REGION_CUR = {US:'USD',SV:'USD',AG:'XCD',DM:'XCD',GD:'XCD',KN:'XCD',LC:'XCD',VC:'XCD',BS:'BSD',BB:'BBD',BZ:'BZD',SA:'SAR',GB:'GBP',JP:'JPY',CA:'CAD',AU:'AUD',CH:'CHF',CN:'CNY',IN:'INR',ID:'IDR',KR:'KRW',MX:'MXN',BR:'BRL',ZA:'ZAR',TR:'TRY',MY:'MYR',SG:'SGD',
   NZ:'NZD',HK:'HKD',TH:'THB',PH:'PHP',SE:'SEK',NO:'NOK',DK:'DKK',PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',IL:'ILS',IS:'ISK',
   DE:'EUR',FR:'EUR',IT:'EUR',ES:'EUR',NL:'EUR',BE:'EUR',AT:'EUR',IE:'EUR',PT:'EUR',FI:'EUR',GR:'EUR',SK:'EUR',SI:'EUR',LU:'EUR',EE:'EUR',LV:'EUR',LT:'EUR',MT:'EUR',CY:'EUR',HR:'EUR'};
 let USERCUR = null;
@@ -1523,10 +1651,10 @@ function userCur(){
 }
 function fxCell(id){
   const loc = CUR[id], me = userCur(), a = eurPer(loc), b = eurPer(me), sym = curSym(loc);
-  if (loc === me) return `<span class="fx"><b>${sym} ${loc}</b>your currency</span>`;
-  if (!a || !b) return `<span class="fx"><b>${sym} ${loc}</b>rate coming soon</span>`;
+  if (loc === me) return `<span class="fx"><b>${sym === loc ? loc : sym + ' ' + loc}</b>your currency</span>`;
+  if (!a || !b) return `<span class="fx"><b>${sym === loc ? loc : sym + ' ' + loc}</b>rate coming soon</span>`;
   const x = a / b, n = x >= 1000 ? x.toLocaleString('en', {maximumFractionDigits:0}) : x.toLocaleString('en', {maximumSignificantDigits:4});
-  return `<span class="fx" title="${SC.fx.pegs[loc] ? 'Officially ' + SC.fx.pegs[loc].note : 'ECB reference rate, ' + SC.fx.date}"><b>${sym} ${loc}</b>${curSym(me)}1 = ${sym}${n}</span>`;
+  return `<span class="fx" title="${SC.fx.pegs[loc] ? 'Officially ' + SC.fx.pegs[loc].note : 'ECB reference rate, ' + SC.fx.date}"><b>${sym === loc ? loc : sym + ' ' + loc}</b>${curSym(me)}1 = ${sym}${n}</span>`;
 }
 function spk(win, col){
   if (!win || win.length < 2) return '';
@@ -1547,7 +1675,7 @@ function renderCharts(){
     const since = r.stale ? 'newer figures not published' : cper === 'today' ? 'vs last month' : r.base ? 'since ' + fmtMonth(r.base[0]) : 'not enough history';
     return `<li class="crow2${copen === r.id ? ' open' : ''}" data-id="${r.id}">
       <button type="button" aria-expanded="${copen === r.id}"><span class="rk">${r.rank != null ? i + 1 : '–'}</span>
-        <span class="nm">${flag(r.id, 26, 'cflag').replace('role="img"', 'aria-hidden="true"')}${d.name}</span>
+        <span class="nm" title="${d.name}">${flag(r.id, 26, 'cflag').replace('role="img"', 'aria-hidden="true"')}${SHORT[r.id] || d.name}</span>
         ${spk(r.win, col) || '<span></span>'}${shapeSVG(r.id, r.now != null && !r.stale ? scale(r.now) : '#5B6A82')}${fxCell(r.id)}<span class="gap"></span>
         <span class="sc" style="color:${r.now != null && !r.stale ? scaleText(r.now) : 'var(--muted)'}">${r.stale ? '<small class="oodl">Out of date</small>' : r.now != null ? Math.round(r.now) : '–'}</span>
         <span class="ch" style="color:${up(r.ch)}">${r.ch != null ? sign(r.ch) + ' pts' : '–'}<small>${since}</small></span>
@@ -1562,7 +1690,7 @@ function renderCharts(){
     fxs.onchange = () => { USERCUR = fxs.value; try { localStorage.setItem('pulseCur', fxs.value); } catch (e) {} renderCharts(); };
   }
   if (fxs) fxs.value = userCur();
-  document.getElementById('cnote').innerHTML = `${SC.fx && SC.fx.date ? `Exchange rates: ECB euro reference rates of ${SC.fx.date} (Source: ECB statistics); cross rates calculated by Pulse; Saudi riyal, Comorian franc and São Tomé dobra at their official fixed rates. For information only. ` : ''}Scores are out of 100 (Pulse method SCORE-1.0). ${cper === 'today' ? 'Ranked by current score.' : 'Ranked by points gained since the start of the period. Points gained between 40 and 70 count 1.2×, because climbing through the middle shows a country becoming more dependable; drops through that band count the same way. The figure shown is the plain change in points.'} Countries are added as Pulse covers more of the world.`;
+  document.getElementById('cnote').innerHTML = `${SC.fx && SC.fx.date ? `Exchange rates: ECB euro reference rates of ${SC.fx.date} (Source: ECB statistics); cross rates calculated by Pulse; currencies fixed by law (Saudi riyal, Comorian franc, São Tomé dobra, East Caribbean, Bahamian, Barbados and Belize dollars) at their official fixed rates. For information only. ` : ''}Scores are out of 100 (Pulse method SCORE-1.0). ${cper === 'today' ? 'Ranked by current score.' : 'Ranked by points gained since the start of the period. Points gained between 40 and 70 count 1.2×, because climbing through the middle shows a country becoming more dependable; drops through that band count the same way. The figure shown is the plain change in points.'} Countries are added as Pulse covers more of the world.`;
   if (copen) drawCdetail(rows.find(r => r.id === copen));
 }
 function cdetail(r){
