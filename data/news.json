@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-06",
  "policy": "News is summarised in Pulse's own words with a link to the source. Every party and candidate is described the same way, using what they themselves said or did. Business notes describe practical effects only and never judge politicians. News never changes any score. Election alerts appear automatically when a national election or referendum is less than 90 days away. \"What it could mean\" notes name types of business that could benefit or feel pressure, and companies only where their own public reports or reliable news show business in that country. This is information, not investment advice: Pulse never tells anyone to buy, sell or invest.",
  "countries": {
   "458": {
@@ -25,14 +25,6 @@
    ],
    "political": [
     {
-     "h": "Barisan Nasional keeps control of Melaka in the state election",
-     "date": "16 Nov 2026",
-     "src": "The Vibes",
-     "url": "https://www.thevibes.com/articles/news/129611/phs-melaka-gains-point-to-need-for-wider-political-cooperation-says-amirudin",
-     "sum": "In the 14 November Melaka state election, Barisan Nasional won 21 of the 28 seats, Pakatan Harapan four and Perikatan Nasional three. At the federal level, Pakatan Harapan and Barisan Nasional govern together while competing in state elections.",
-     "means": "A state result: federal policy and the national budget don't change. The date of the next general election has not been announced."
-    },
-    {
      "h": "Anwar says no cabinet reshuffle needed after Loke's resignation",
      "date": "16 Nov 2026",
      "src": "Bernama",
@@ -51,6 +43,14 @@
       "Government contractors",
       "Healthcare suppliers"
      ]
+    },
+    {
+     "h": "PKR sits out Sarawak state election; Anwar and DAP give differing views",
+     "date": "26 Nov 2026",
+     "src": "The Vibes",
+     "url": "https://www.thevibes.com/articles/news/130017/anwar-pkrs-decision-to-sit-out-sarawak-polls-is-cooperation-not-submission",
+     "sum": "PKR said it would not field candidates in the 12 December Sarawak election, citing its cooperation with GPS in the unity government. Anwar called this \"cooperation, not submission\"; Sarawak DAP chairman Chong Chieng Jen said Sarawak needs a stronger opposition to hold GPS accountable.",
+     "means": "A state election: federal policy and the national budget are not changed by this decision."
     }
    ],
    "areas": {
@@ -182,7 +182,7 @@
      "what": "Employs more than 16,000 people in Malaysia (Melaka since 1973, Kulim since 2006) and is building what it says will be the world's largest silicon-carbide power-chip fab in Kulim.",
      "src": "MIDA / Infineon, 8 Aug 2024",
      "url": "https://www.mida.gov.my/mida-news/pm-opens-first-phase-of-infineons-worlds-largest-200-mm-sic-power-semiconductor-plant/",
-     "checked": "2 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Intel",
@@ -194,7 +194,7 @@
      "what": "Announced plans to spend RM30 billion or more over about a decade to expand its facilities in Penang and Kulim, creating about 4,000 Intel jobs.",
      "src": "MIDA, 16 Dec 2021",
      "url": "https://www.mida.gov.my/?p=76320",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Google",
@@ -206,7 +206,7 @@
      "what": "Broke ground on a US$2 billion investment including its first Malaysian data centre and cloud region at Elmina Business Park, Selangor, estimated to support 26,500 jobs by 2030.",
      "src": "Google, 1 Oct 2024",
      "url": "https://blog.google/intl/en-my/company-news/inside-google/2024_10_google-breaks-ground-on-us2-billion/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ],
    "indicators": {
@@ -602,7 +602,7 @@
      "what": "Builds the Model Y at Grünheide near Berlin, its only European car plant, with about 11,500 staff in 2026 and capacity of more than 375,000 cars a year.",
      "src": "Electrek, 23 Apr 2026",
      "url": "https://electrek.co/2026/04/23/tesla-giga-berlin-production-increase-still-below-capacity/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "ESMC (TSMC, Bosch, Infineon, NXP joint venture)",
@@ -614,7 +614,7 @@
      "what": "Is building a chip fab in Dresden that topped out in September 2026, with about 2,000 workers on site and first production equipment due in the second half of 2027.",
      "src": "Focus Taiwan, 15 Sep 2026",
      "url": "https://focustaiwan.tw/business/202609150007",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ],
    "indicators": {
@@ -884,7 +884,7 @@
      "what": "Petrobras holds a 75% operated stake in offshore Block 3, with Oranto (15%) and the national petroleum agency (10%), after a deal first announced in April 2026.",
      "src": "Offshore Magazine, 10 Jul 2026",
      "url": "https://www.offshore-mag.com/business-briefs/company-news/news/55390197/petrobras-petrobras-confirms-entry-to-block-3-offshore-sao-tome-and-principe",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Pestana Hotel Group",
@@ -895,7 +895,7 @@
      "what": "Pestana lists three hotels in the country: Pestana São Tomé, Pestana Equador on Ilhéu das Rolas and Miramar São Tomé.",
      "src": "Pestana website",
      "url": "https://www.pestana.com/en/hotels/sao-tome",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Trafigura",
@@ -907,7 +907,7 @@
      "what": "According to the finance minister, Trafigura won all three state fuel-import tenders under the current government, and its latest cargo was worth about €15–16 million.",
      "src": "The Rio Times, 9 Nov 2026",
      "url": "https://www.riotimesonline.com/sao-tome-trafigura-fuel-direct-award-2026/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -1151,7 +1151,7 @@
      "what": "Thai Union holds 60% of the Indian Ocean Tuna cannery in Victoria, which employs about 1,800 people, produces 1.5-2 million cans a day and accounts for 95% of Seychelles' manufacturing exports.",
      "src": "EU Delegation (EEAS), 11 Oct 2024",
      "url": "https://www.eeas.europa.eu/delegations/mauritius/trade-success-no23-seychelles-epa-key-driver-investment-tuna-industry-enabling-growth-and-employment_en",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -1420,7 +1420,7 @@
      "what": "Club Med operates three properties in Mauritius: La Pointe aux Canonniers, La Plantation d'Albion and The Albion Villas.",
      "src": "Club Med website, Dec 2026",
      "url": "https://www.clubmed.us/d/asia-indian-ocean/mauritius",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -1640,7 +1640,7 @@
      "what": "Axian's subsidiary Yas Comoros secured a €25 million IFC loan in June 2025 to expand mobile and fixed broadband, including 5G and fibre, after repaying a €13 million 2019 IFC loan.",
      "src": "Axian Telecom / IFC press release, 20 Jun 2025",
      "url": "https://www.axian-telecom.com/cirdowee/2025/06/Yas-Comoros_IFC_PressRelease_June20.2025_final.pdf",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Masdar",
@@ -1652,7 +1652,7 @@
      "what": "Masdar built three solar plants totalling about 20 MW with 16 MWh of battery storage on Grande Comore, Anjouan and Mohéli, inaugurated in September 2026.",
      "src": "Abu Dhabi Fund for Development, 6 Sep 2026",
      "url": "https://www.adfd.ae/en/media-center/news/comoros-inaugurates-uae-financed-solar-plants",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -1868,7 +1868,7 @@
      "what": "Marriott operates resorts in the Maldives under at least five brands (Ritz-Carlton, St. Regis, W, JW Marriott and Sheraton) and has a Bulgari resort slated for 2027.",
      "src": "Hotelier Maldives, 27 Jun 2026; Skift, 15 Oct 2026",
      "url": "https://skift.com/?p=843982",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -2122,7 +2122,7 @@
      "what": "Operates Guyana’s offshore Stabroek block with a 45% share; five production vessels were running by November 2026, giving Guyana capacity of about 1.1 million barrels a day.",
      "src": "ExxonMobil news release, 16 Nov 2026",
      "url": "https://corporate.exxonmobil.com/news/news-releases/2026/1116-exxonmobil-starts-production-at-uaru",
-     "checked": "2 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Chevron",
@@ -2134,7 +2134,7 @@
      "what": "Holds the 30% Stabroek block share it gained by buying Hess in July 2025.",
      "src": "Fortune, 22 Sep 2025",
      "url": "https://fortune.com/2025/09/22/exxon-chevron-hess-guyana-hammerhead-oil/",
-     "checked": "2 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "CNOOC",
@@ -2146,7 +2146,7 @@
      "what": "Co-venturer in the Stabroek block through CNOOC Petroleum Guyana Limited.",
      "src": "ExxonMobil news release, 12 Nov 2025",
      "url": "https://corporate.exxonmobil.com/locations/guyana/news-releases/11122025-daily-oil-production-hits-900000-barrels-in-guyanas-stabroek-block",
-     "checked": "2 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "MODEC",
@@ -2157,7 +2157,7 @@
      "what": "Supplied the Errea Wittu FPSO for the Uaru project, its first vessel in Guyana, which can store 2 million barrels and is expected to reach 250,000 barrels a day in Q1 2027.",
      "src": "World Oil, 16 Nov 2026",
      "url": "https://www.worldoil.com/news/2026/11/16/exxonmobil-starts-uaru-production-lifting-guyana-capacity-to-1-1-mmbpd/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ],
    "indicators": {
@@ -2560,7 +2560,7 @@
      "what": "Trinidad and Tobago’s largest gas supplier to the domestic market; owns 45% of the Atlantic LNG plant and agreed in August 2026 to take full control of the Calypso deep-water gas project.",
      "src": "bp press release, 6 Aug 2026",
      "url": "https://www.bp.com/press-and-publications/press-releases/bp-to-acquire-woodsides-70-interest-in-calypso-project",
-     "checked": "2 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Shell",
@@ -2572,7 +2572,7 @@
      "what": "Owns 45% of the Atlantic LNG plant at Point Fortin, matching bp’s share.",
      "src": "Journal of Petroleum Technology, Aug 2026",
      "url": "https://jpt.spe.org/bp-to-acquire-woodsides-calypso-stake-in-trinidad-and-tobago",
-     "checked": "2 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ],
    "indicators": {
@@ -2927,7 +2927,7 @@
      "what": "Jamaican food and financial-services group; Jamaica accounted for about 58% of its revenue in 2024, and Hurricane Melissa (Oct 2025) temporarily closed one of its meat plants.",
      "src": "GraceKennedy Annual Report 2024; Gleaner, 6 Mar 2026",
      "url": "https://gracekennedy.com/wp-content/uploads/2025/04/GK_AnnualReport_2024.pdf",
-     "checked": "2 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Century Aluminum",
@@ -2939,7 +2939,7 @@
      "what": "Owns 55% of and manages the Jamalco alumina refinery and bauxite operations in Clarendon (government holds 45%); Jamalco's estimated nine-month 2026 loss was US$36.2 million.",
      "src": "Jamaica Observer, 18 Nov 2026",
      "url": "https://www.jamaicaobserver.com/2026/11/18/jamalco-loss-shrinks-due-us10-million-insurance-payment/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Sandals Resorts International",
@@ -2951,7 +2951,7 @@
      "what": "Operates eight resorts in Jamaica and is spending about US$200 million to rebuild three of them after Hurricane Melissa, with Sandals South Coast reopening in November 2026.",
      "src": "Rio Times, 19 Jun 2026; Caribbean Journal, 3 Nov 2026",
      "url": "https://www.riotimesonline.com/jamaica-tourism-recovery-growth-sandals-200-million-melissa-2026/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Iberostar Group",
@@ -2962,7 +2962,7 @@
      "what": "Runs the 295-suite adults-only JOIA Rose Hall in Montego Bay, scheduled to reopen on 1 December 2026 after renovation.",
      "src": "Caribbean Journal, 3 Nov 2026",
      "url": "https://www.caribjournal.com/2026/11/03/jamaica-winter-travel-flights-resorts/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ],
    "indicators": {
@@ -3061,12 +3061,12 @@
    "elections": [
     {
      "name": "General election",
-     "date": null,
+     "date": "2026-05-12",
      "national": true,
-     "status": "not announced",
-     "detail": "No date announced. The last general election was held on 12 May 2026, and Parliament's term runs up to five years, so the next one is not due until around 2031.",
-     "body": "Parliamentary Registration Department",
-     "url": "https://elections.gov.bs"
+     "status": "held",
+     "detail": "The general election was held on 12 May 2026, as announced in the Prime Minister's statement on dissolving Parliament. The next general election is not due until around 2031, and no date has been announced.",
+     "body": "Office of the Prime Minister / Parliamentary Registration Department",
+     "url": "https://opm.gov.bs/statement-by-prime-minister-the-hon-philip-edward-davis-on-the-dissolution-of-parliament-and-the-2026-general-election/"
     }
    ],
    "political": [
@@ -3206,7 +3206,7 @@
      "what": "Runs the Perfect Day at CocoCay private island destination and, since December 2025, Royal Beach Club Paradise Island in Nassau.",
      "src": "Royal Caribbean, private destinations page",
      "url": "https://www.royalcaribbean.com/royal-private-destinations",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Carnival Corporation",
@@ -3218,7 +3218,7 @@
      "what": "Opened its Celebration Key cruise destination on Grand Bahama in 2025.",
      "src": "Fox Business",
      "url": "https://www.foxbusiness.com/lifestyle/carnival-cruise-lines-new-exclusive-destination-opens",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "MSC Cruises",
@@ -3230,7 +3230,7 @@
      "what": "Plans to spend nearly US$1.5 billion in The Bahamas, including a US$450 million upgrade of the Freeport cruise port, a beach club on 20 acres of the Grand Lucayan site, and a pier extension at its Ocean Cay island, with the projects expected to create more than 1,000 jobs.",
      "src": "TravelHost via AOL, 10 Apr 2026",
      "url": "https://www.aol.com/lifestyle/msc-cruises-build-bahamas-beach-001844013.html",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ],
    "indicators": {
@@ -3292,7 +3292,7 @@
      "date": null,
      "national": true,
      "status": "due Oct 2027",
-     "detail": "The Electoral Code sets the national general election for the fourth Sunday of October of the year mandates end; no official calendar or date announced yet. Whether primaries (PASO) are held depends on a reform before Congress.",
+     "detail": "The Electoral Code sets the national general election for the fourth Sunday of October of the year mandates end; no official calendar or date announced yet. The Senate approved on 26 November 2026 a bill suspending the PASO primaries for 2027; it awaits the Chamber of Deputies.",
      "body": "Cámara Nacional Electoral / Electoral Code",
      "url": "https://bcn.gob.ar/uploads/Codigo-Electoral-Nacional-Actualizado-nov-2024.pdf"
     },
@@ -3308,17 +3308,19 @@
    ],
    "political": [
     {
-     "h": "Senate committee backs suspending 2027 primaries",
-     "date": "19 Nov 2026",
-     "src": "Palabras del Derecho",
-     "url": "https://www.palabrasdelderecho.com.ar/articulo/7106/Reforma-electoral-el-Senado-dictamino-la-suspension-de-las-PASO",
-     "sum": "The Senate's Constitutional Affairs Committee approved a narrower electoral reform that would suspend the open primaries (PASO) only for 2027, add a 'clean record' bar on candidates with upheld convictions, and end the pre-election media blackout. The government had proposed abolishing the primaries permanently. A floor vote was planned for the following session; its result was not confirmed in our sources.",
-     "means": "If enacted, parties would choose 2027 candidates internally, which could shorten the campaign calendar and cut primary election costs.",
+     "h": "Senate approves electoral reform that suspends 2027 primaries",
+     "date": "26 Nov 2026",
+     "src": "Parlamentario",
+     "url": "https://www.parlamentario.com/2026/11/26/el-senado-aprobo-la-reforma-electoral-con-la-suspension-de-las-paso-para-2027/",
+     "sum": "The Senate voted 43 to 29 for an electoral reform that suspends the mandatory PASO primaries for the 2027 national elections and creates a Ficha Limpia rule barring candidates with confirmed convictions for intentional crimes. Governing-bloc, UCR and PRO senators backed it, citing cost and transparency; Peronist senators opposed it, citing concerns about judicial exclusion of candidates. The bill now goes to the Chamber of Deputies.",
+     "means": "If it becomes law, parties could choose 2027 candidates under their own charters, and electoral timetables could change for campaign-related suppliers and media.",
      "benefit": [
-      "Public budget (no primary election costs in 2027)"
+      "Political parties choosing candidates internally",
+      "Providers of electoral and digital-affiliation services"
      ],
      "pressure": [
-      "Advertising and media firms that earn from primary campaigns"
+      "Broadcasters relying on free electoral airtime rules",
+      "Smaller parties that used primaries to compete"
      ]
     },
     {
@@ -3569,7 +3571,7 @@
      "what": "Had a US$1.3 billion electric-car plant in Zárate approved under RIGI, with about 70% of output planned for export and about 6,200 jobs.",
      "src": "Buenos Aires Herald, 2 Oct 2026",
      "url": "https://buenosairesherald.com/politics/government-approves-key-energy-mining-and-automotive-rigi-projects",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Glencore",
@@ -3581,7 +3583,7 @@
      "what": "Had its US$4 billion Agua Rica copper project in Catamarca approved under RIGI, planned at about 200,000 tonnes of copper a year.",
      "src": "Buenos Aires Herald, 2 Oct 2026",
      "url": "https://buenosairesherald.com/politics/government-approves-key-energy-mining-and-automotive-rigi-projects",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Pluspetrol",
@@ -3593,7 +3595,7 @@
      "what": "Had a US$12.4 billion, 25-year Vaca Muerta oil and gas project with GyP approved under RIGI, with over 90% of output planned for export.",
      "src": "Buenos Aires Herald, 2 Oct 2026",
      "url": "https://buenosairesherald.com/politics/government-approves-key-energy-mining-and-automotive-rigi-projects",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "TotalEnergies",
@@ -3604,7 +3606,7 @@
      "what": "Announced nearly US$10 billion of projects in Argentina, including the US$1.5 billion Alberdi offshore gas project off Tierra del Fuego.",
      "src": "Buenos Aires Herald, 2 Oct 2026",
      "url": "https://buenosairesherald.com/politics/government-approves-key-energy-mining-and-automotive-rigi-projects",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -3934,7 +3936,7 @@
      "what": "Produced 256.9 million tonnes of iron ore (291.2 Mt on a 100% basis) from Western Australia Iron Ore in fiscal 2026.",
      "src": "Zacks, 16 Jul 2026",
      "url": "https://www.zacks.com/stock/news/2955023/bhp-reports-record-fy26-iron-ore-output-on-strong-waio-performance",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Rio Tinto",
@@ -3946,7 +3948,7 @@
      "what": "Produced 83.4 Mt of Pilbara iron ore in Q3 2026 and kept 2026 Pilbara sales guidance at 323-338 Mt (100% basis).",
      "src": "Rio Tinto, 14 Oct 2026",
      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-releases-third-quarter-2026-production-results",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Woodside",
@@ -3958,7 +3960,7 @@
      "what": "Reported Q3 2026 production of 46.2 MMboe, with its Scarborough LNG project in Western Australia 99% complete and first cargo targeted for Q4 2026.",
      "src": "World Oil, 21 Oct 2026",
      "url": "https://www.worldoil.com/news/2026/10/21/woodside-s-scarborough-hits-99-complete-first-lng-on-track-for-q4/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -4296,7 +4298,7 @@
      "what": "Stellantis announced R$14 billion for its Betim plant for 2025–2030; the plant produces about 700,000 vehicles a year and the group held 30.3% of the Brazilian market in Q1 2024.",
      "src": "Bloomberg Línea, 20 May 2024",
      "url": "https://www.bloomberglinea.com.br/negocios/de-motores-a-novos-modelos-stellantis-investira-r-14-bilhoes-em-fabrica-de-mg/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Banco Santander",
@@ -4307,7 +4309,7 @@
      "what": "Santander Group reported that its Brazilian unit earned €2.168 billion of attributable profit in 2025, including €579 million in the fourth quarter.",
      "src": "Bloomberg Línea, 3 Feb 2026",
      "url": "https://www.bloomberglinea.com.br/negocios/santander-brasil-tem-lucro-de-579-milhoes-no-quarto-trimestre-diz-matriz-espanhola/?outputType=amp",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -4671,7 +4673,7 @@
      "what": "Shell Canada holds a 40% stake in LNG Canada, whose $33 billion Phase 2 will double the Kitimat terminal's capacity to 28 million tonnes per year.",
      "src": "Prime Minister of Canada, 29 Sep 2026",
      "url": "https://www.pm.gc.ca/en/news/news-releases/2026/09/29/prime-minister-carney-welcomes-lng-canada-phase-2-second-largest?sfnsn=mo",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "PETRONAS",
@@ -4683,7 +4685,7 @@
      "what": "PETRONAS holds a 25% stake in LNG Canada, which approved a $33 billion Phase 2 expansion in September 2026.",
      "src": "Prime Minister of Canada, 29 Sep 2026",
      "url": "https://www.pm.gc.ca/en/news/news-releases/2026/09/29/prime-minister-carney-welcomes-lng-canada-phase-2-second-largest?sfnsn=mo",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Mitsubishi Corporation",
@@ -4695,7 +4697,7 @@
      "what": "Mitsubishi Corporation holds a 15% stake in LNG Canada, whose Phase 2 is expected to create more than 4,000 direct construction jobs.",
      "src": "Prime Minister of Canada, 29 Sep 2026",
      "url": "https://www.pm.gc.ca/en/news/news-releases/2026/09/29/prime-minister-carney-welcomes-lng-canada-phase-2-second-largest?sfnsn=mo",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Honda",
@@ -4707,7 +4709,7 @@
      "what": "Honda has built vehicles in Alliston, Ontario for 40 years and in May 2026 indefinitely suspended a planned $15 billion EV complex there, saying current production and employment were unaffected.",
      "src": "BNN Bloomberg, 14 May 2026",
      "url": "https://www.bnnbloomberg.ca/business/2026/05/14/honda-indefinitely-suspends-15b-ev-plant-development-in-ontario-as-company-turns-focus-to-hybrids/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -5050,7 +5052,7 @@
      "what": "Apple reported Greater China net sales of $82.4 billion in fiscal 2026 (year to 26 Sep 2026), up 28% and about 17% of its $478.8 billion total.",
      "src": "Apple Form 10-K, fiscal 2026",
      "url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Tesla",
@@ -5062,7 +5064,7 @@
      "what": "Tesla sold 67,829 China-made vehicles in October 2026 from its Shanghai factory, including exports, up 10.3% year on year according to CPCA data.",
      "src": "Grafa, 3 Nov 2026",
      "url": "https://grafa.com/en/news/united-states/tesla-china-made-ev-sales-rise-10-percent-october-2026",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Volkswagen Group",
@@ -5074,7 +5076,7 @@
      "what": "Volkswagen Group delivered 1,378,800 vehicles in China in January to September 2026, down 30.2% year on year and about 23% of its 6.01 million global deliveries.",
      "src": "Volkswagen Group press release, 12 Oct 2026",
      "url": "https://www.volkswagen-group.com/en/press-releases/volkswagen-group-delivers-6-million-vehicles-through-september-around-40-percent-of-the-order-book-in-europe-are-all-electric-models-20737",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -5480,7 +5482,7 @@
      "what": "TotalEnergies says it has about 35,000 staff at around 4,000 sites in France, 3 refineries, 2 biorefineries and 3,200 service stations, and expected to contribute over EUR 2 billion to French public finances for 2025.",
      "src": "TotalEnergies, 10 Feb 2026",
      "url": "https://totalenergies.com/node/28201",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Groupe ADP",
@@ -5491,7 +5493,7 @@
      "what": "The Paris airports operator presented a EUR 9.5 billion infrastructure plan at the November 2026 Choose France summit, financed largely through airline fees.",
      "src": "Euronews, 23 Nov 2026",
      "url": "https://www.euronews.com/2026/11/23/nearly-15-billion-in-new-investments-announced-at-all-french-choose-france-summit",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "RTE",
@@ -5503,7 +5505,7 @@
      "what": "France's electricity grid operator listed EUR 8 billion of investment at the November 2026 Choose France summit.",
      "src": "Euronews, 23 Nov 2026",
      "url": "https://www.euronews.com/2026/11/23/nearly-15-billion-in-new-investments-announced-at-all-french-choose-france-summit",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Elyse Energy",
@@ -5515,7 +5517,7 @@
      "what": "Elyse Energy presented a EUR 1.6 billion aviation biofuel plant in Pyrénées-Atlantiques at the November 2026 Choose France summit.",
      "src": "Euronews, 23 Nov 2026",
      "url": "https://www.euronews.com/2026/11/23/nearly-15-billion-in-new-investments-announced-at-all-french-choose-france-summit",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -5924,7 +5926,7 @@
      "what": "Its Indian subsidiary Maruti Suzuki sold a record 696,654 vehicles in July-September 2026, on revenue of Rs 53,356 crore, and holds a 40.8% domestic passenger-car share.",
      "src": "Business Today, 27 Oct 2026",
      "url": "https://www.businesstoday.in/markets/stocks/story/maruti-suzuki-q2-profit-falls-26-to-rs-2466-crore-revenue-rises-26-563972-2026-10-27",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Hindustan Unilever",
@@ -5936,7 +5938,7 @@
      "what": "Unilever's Indian listed unit reported Q2 FY27 turnover of Rs 18,071 crore and net profit of Rs 2,796 crore.",
      "src": "Goodreturns, 28 Oct 2026",
      "url": "https://www.goodreturns.in/news/hul-q2fy27-results-sales-growth-hits-14-quarter-high-margins-shrink-dividend-announced-1543541.html",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Apple",
@@ -5948,7 +5950,7 @@
      "what": "An estimated 55 million iPhones, about one in four made globally, were assembled in India in 2025 by contract manufacturers, per industry estimates.",
      "src": "Business Today, 13 Oct 2026",
      "url": "https://www.businesstoday.in/technology/news/story/india-assembles-1-in-4-iphones-but-how-much-of-the-products-real-value-does-it-capture-561326-2026-10-13",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -6314,7 +6316,7 @@
      "what": "Its Grasberg Block Cave mine in Papua averaged about 70,000 tonnes of ore per day in Q3 2026 as it recovers from a September 2025 mudslide, with 80% capacity targeted by mid-2027.",
      "src": "Canadian Mining Journal, 28 Oct 2026",
      "url": "https://www.canadianminingjournal.com/?p=1003791549",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Astra International",
@@ -6326,7 +6328,7 @@
      "what": "The Indonesian conglomerate reported nine-month 2026 revenue of Rp243.9 trillion and net profit of Rp21.6 trillion.",
      "src": "Indonesia Business Post, 29 Oct 2026",
      "url": "https://indonesiabusinesspost.com/7699/markets-and-finance/astra-international-s-nine-month-net-profit-falls-11-7-as-expenses-rise",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -6713,7 +6715,7 @@
      "what": "Stellantis built 340,745 vehicles in Italy in January-September 2026, up 28.3% year on year, at plants including Melfi, Mirafiori and Cassino.",
      "src": "Il Sole 24 Ore, 6 Oct 2026",
      "url": "https://en.ilsole24ore.com/art/stellantis-fim-and-cisl-283-per-cent-340745-vehicles-9-month-estimate-for-2026-around-450000-AJSWogaB",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Enel",
@@ -6725,7 +6727,7 @@
      "what": "Enel reported nine-month 2026 ordinary EBITDA of EUR 17.95 billion, up 4%, while margins in its integrated businesses fell especially in Italy due to lower customer prices and reduced hydro output.",
      "src": "Teleborsa, 12 Nov 2026",
      "url": "https://www.teleborsa.it/DettaglioNews/229_2026-11-12_TLB/Enel-ricavi-89-a-65-miliardi-ed-Ebitda-ordinario-4-nei-nove-mesi-in-calo-lItalia.html",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Eni",
@@ -6737,7 +6739,7 @@
      "what": "Eni signed a EUR 500 million EIB loan to convert part of its Sannazzaro de' Burgondi refinery near Pavia into a biorefinery of around 550,000 tonnes a year from 2028.",
      "src": "Eni, 1 Apr 2026",
      "url": "https://www.eni.com/en-IT/media/press-release/2026/04/eib-eni-sign-500-million-financing-for-biorefinery-sannazzaro-burgondi.html",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Silicon Box",
@@ -6749,20 +6751,29 @@
      "what": "Silicon Box's planned EUR 3.2 billion chip plant in Novara received Invitalia approval for EUR 1.3 billion of public support and is expected to employ 1,600 people.",
      "src": "Il Sole 24 Ore, 1 Oct 2026",
      "url": "https://en.ilsole24ore.com/art/silicon-box-invitalia-gives-the-go-ahead-for-a-32-billion-investment-in-novara-AJD7P9UB",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
   "392": {
    "elections": [
     {
-     "name": "Unified local elections (governors, assemblies, mayors)",
-     "date": null,
+     "name": "Unified local elections: prefectural governors and assemblies, designated-city mayors and assemblies",
+     "date": "2027-04-11",
      "national": false,
-     "status": "expected",
-     "detail": "No date confirmed on an official election site yet. A cabinet-approved special bill proposes 11 April 2027 (governors and prefectural assemblies) and 25 April 2027 (mayors and municipal assemblies), pending Diet enactment.",
+     "status": "scheduled",
+     "detail": "A special law passed by the House of Councillors on 11 November 2026 sets 11 April 2027 for governors and assemblies of prefectures and mayors and assemblies of designated cities. A government notice dated 18 November 2026 lists the same date.",
      "body": "Ministry of Internal Affairs and Communications",
-     "url": "https://www.soumu.go.jp"
+     "url": "https://www.soumu.go.jp/main_content/001101658.pdf"
+    },
+    {
+     "name": "Unified local elections: other cities, special wards, towns and villages",
+     "date": "2027-04-25",
+     "national": false,
+     "status": "scheduled",
+     "detail": "The same special law sets 25 April 2027 for mayors and assemblies of other cities, special wards, towns and villages whose terms expire between 1 March and 31 May 2027.",
+     "body": "Ministry of Internal Affairs and Communications",
+     "url": "https://www.soumu.go.jp/main_content/001101658.pdf"
     },
     {
      "name": "House of Councillors election (half of seats)",
@@ -7124,7 +7135,7 @@
      "what": "Apple reported Japan segment net sales of $30.9 billion in fiscal 2026 (year to 26 Sep 2026), up 8% and about 6% of its $478.8 billion total.",
      "src": "Apple Form 10-K, fiscal 2026",
      "url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "TSMC",
@@ -7136,7 +7147,7 @@
      "what": "TSMC's Japanese unit JASM operates a plant in Kumamoto and received approval in October 2026 for a second plant to make 3nm chips from December 2028, with planned capital spending of $10.8 billion and up to 645.15 billion yen in subsidies.",
      "src": "EE Times Japan, 19 Oct 2026",
      "url": "https://eetimes.itmedia.co.jp/ee/spv/2610/19/news041.html",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -7511,7 +7522,7 @@
      "what": "Walmart de México reported Mexico revenue of MXN 206.8 billion in Q3 2026, up 3.1%, and opened 39 stores in Mexico in the quarter.",
      "src": "Expansión, 27 Oct 2026",
      "url": "https://expansion.mx/empresas/2026/10/27/walmart-reporte-trimestral-ganancias-2026",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "General Motors",
@@ -7523,12 +7534,21 @@
      "what": "GM plans to assemble the Chevrolet Groove and Aveo at its Ramos Arizpe plant from 2027 as part of a US$1 billion Mexico investment, targeting 80,000 vehicles a year by 2030.",
      "src": "GMA News, 20 May 2026",
      "url": "https://www.gmanetwork.com/news/money/companies/988262/gm-to-start-assembling-chevrolet-groove-and-aveo-in-mexico-in-shift-away-from-china/story/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
   "643": {
    "elections": [
+    {
+     "name": "State Duma election",
+     "date": "2026-09-20",
+     "national": true,
+     "status": "held",
+     "detail": "Voting ran 18-20 September 2026. The Central Election Commission published final results: United Russia won 349 of 450 seats and turnout was reported at 59.8%.",
+     "body": "Central Election Commission of the Russian Federation (CEC)",
+     "url": "https://www.cikrf.ru"
+    },
     {
      "name": "Single voting day: regional and local elections 2027",
      "date": null,
@@ -7893,7 +7913,7 @@
      "what": "RBI's Russian subsidiaries held EUR 4.5 billion in client loans and EUR 10.1 billion in client funds at end-Q3 2026, and posted a EUR 37 million Q3 loss after a EUR 300 million reserve for possible penalties in Russia.",
      "src": "Interfax, 3 Nov 2026",
      "url": "https://www.interfax.ru/business/1126744",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Philip Morris International",
@@ -7905,7 +7925,7 @@
      "what": "PMI's Q1 2026 10-Q lists a 23% stake in TKM, its distributor in Russia, carried at $307 million at 31 March 2026, and names Russia among markets driving smoke-free shipment growth and among its main currency exposures.",
      "src": "Philip Morris International Form 10-Q, 24 Apr 2026",
      "url": "https://fortune.com/company-assets/1826/quartr/quarterly-report-10-q-c0495-2026-04-24-11-42-10.pdf",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -8282,7 +8302,7 @@
      "what": "Aramco reported Q3 2026 adjusted net income of $31.2 billion and declared a $21.9 billion base dividend, with Saudi production and exports routed partly via the East-West Pipeline.",
      "src": "Aramco, 3 Nov 2026",
      "url": "https://www.aramco.com/en/news-media/news/2026/aramco-announces-third-quarter-2026-results",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Lucid Group",
@@ -8294,7 +8314,7 @@
      "what": "Lucid is commissioning its AMP-2 factory in Saudi Arabia with inauguration expected in early 2027, and its anchor shareholder PIF expanded support that raised Lucid's liquidity by $1.75 billion in Q3 2026.",
      "src": "Lucid Group Q3 2026 results, 9 Nov 2026",
      "url": "https://finviz.com/news/419418/lucid-announces-third-quarter-2026-results-reduces-cash-consumption-by-30-transformation-on-track-liquidity-increased-by-175-billion",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Hyundai Motor Company",
@@ -8306,7 +8326,7 @@
      "what": "Hyundai owns 30% of a joint venture with PIF building a 50,000-vehicle-a-year plant in Saudi Arabia targeted to start in Q4 2026; Hyundai and Kia sold 149,604 vehicles in the kingdom in January-September 2025.",
      "src": "Arab News, 30 Oct 2025",
      "url": "https://www.arabnews.com/node/2620855/amp",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -8674,7 +8694,7 @@
      "what": "Is investing R11.2 billion in an ultra-high dense media separation project at the Sishen iron-ore mine in the Northern Cape, and its Envusa venture with EDF has connected 520 MW of renewable power in South Africa.",
      "src": "Mining Weekly, 30 Oct 2026",
      "url": "https://www.miningweekly.com/article/south-africa-remains-premier-mining-jurisdiction-says-anglo-which-is-investing-r11bn-2026-10-30",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Toyota Motor",
@@ -8686,7 +8706,7 @@
      "what": "Invested R10.4 billion at its Prospecton plant in eThekwini (Durban) to build the ninth-generation Hilux, including for export, with suppliers adding a further R2 billion.",
      "src": "SAnews, 16 Jul 2026",
      "url": "https://www.sanews.gov.za/south-africa/president-hails-toyotas-r10-4bn-hilux-investment",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Coca-Cola",
@@ -8697,7 +8717,7 @@
      "what": "The Coca-Cola system, including Coca-Cola Beverages South Africa and Coca-Cola Peninsula Beverages, pledged R17.6 billion of investment in South Africa by 2030, including expanded production.",
      "src": "eNCA, 2 Apr 2026",
      "url": "https://www.enca.com/business/coca-cola-pledges-r176bn-investment-sa",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -8933,6 +8953,22 @@
     ],
     "Inflation": [
      {
+      "h": "Consumer prices up 2.7% in November, with fuel prices the largest upward driver",
+      "date": "2 Dec 2026",
+      "src": "The Korea Times (Yonhap)",
+      "url": "https://www.koreatimes.co.kr/economy/20261202/consumer-prices-up-27-in-nov-remain-in-2-range-for-3rd-month",
+      "sum": "The Ministry of Data and Statistics reported annual consumer price inflation of 2.7% in November, down from 2.8% in October, with core inflation at 2.9%. The Ministry of Finance and Economy said its fuel price cap lowered the rate by 0.5 points.",
+      "means": "Petroleum and dining-out prices could keep household costs elevated while farm product prices eased. The fuel cap may be reducing measured inflation for fuel users.",
+      "benefit": [
+       "Households buying fresh produce",
+       "Consumers using capped fuel products"
+      ],
+      "pressure": [
+       "Restaurants and services firms facing cost pass-through",
+       "Diesel and gasoline users"
+      ]
+     },
+     {
       "h": "BOK sees inflation at 2.7% in 2026 and 2.4% in 2027",
       "date": "26 Nov 2026",
       "src": "The Korea Herald",
@@ -9015,7 +9051,7 @@
      "what": "Together with SK hynix pledged 800 trillion won (about $519 billion) for a new chip hub in Korea's southwest with two memory fabs from each company, and plans to expand HBM production in Cheonan and Onyang.",
      "src": "The Korea Times, 29 Jun 2026",
      "url": "https://www.koreatimes.co.kr/southkorea/20260629/samsung-sk-hynix-pledge-519-bil-for-southwestern-chip-hub",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "SK hynix",
@@ -9028,7 +9064,7 @@
      "what": "Is building two memory fabs in Korea's southwest chip hub under an 800 trillion won pledge shared with Samsung, and reported Q3 2026 operating profit of 83.33 trillion won, up 632.1% year on year.",
      "src": "The Korea Times, 29 Jun 2026; Asia News Network, 20 Nov 2026",
      "url": "https://www.koreatimes.co.kr/southkorea/20260629/samsung-sk-hynix-pledge-519-bil-for-southwestern-chip-hub",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -9219,6 +9255,22 @@
     ],
     "Inflation": [
      {
+      "h": "Annual inflation 30.08% in November; monthly rise 1.11%",
+      "date": "3 Dec 2026",
+      "src": "Hurriyet Daily News (TurkStat data)",
+      "url": "https://www.hurriyetdailynews.com/turkiyes-annual-inflation-at-30-08-percent-230113",
+      "sum": "TurkStat reported annual consumer inflation of 30.08% in November, up from 29.77% in October, while monthly inflation slowed to 1.11% from 2.58%. Finance Minister Mehmet Simsek said disinflation remains intact, citing easing rent and services pressures.",
+      "means": "A slower monthly rise could ease cost pressures on households, while annual inflation near 30% may keep pricing and wage costs high for firms.",
+      "benefit": [
+       "Tenants as rent inflation eases",
+       "Importers of fuel after monthly gasoline price falls"
+      ],
+      "pressure": [
+       "Households on fixed incomes",
+       "Firms with wage and input cost pass-through"
+      ]
+     },
+     {
       "h": "Annual inflation 29.77% in October; central bank raises forecasts",
       "date": "12 Nov 2026",
       "src": "Hürriyet Daily News",
@@ -9307,7 +9359,7 @@
      "what": "Owns Garanti BBVA, which reported consolidated net profit of TL 98.2 billion and total assets of TL 5.6 trillion for the first nine months of 2026.",
      "src": "BBVA press release, 28 Oct 2026",
      "url": "https://www.bbva.com/en/tr/economy-and-finance/garanti-bbva-reports-strong-results-for-the-first-nine-months-of-2026/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Ford Motor Company",
@@ -9319,7 +9371,7 @@
      "what": "Its joint venture Ford Otosan runs the Kocaeli campus (Gölcük and Yeniköy plants) with combined annual capacity of 612,000 vehicles at end-2025, the lead global production centre for the Transit and sole centre for Transit Custom models.",
      "src": "Ford Otosan investor page, accessed 3 Dec 2026",
      "url": "https://fordotosan.com.tr/en/investors/at-a-glance/plants",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -9622,7 +9674,7 @@
      "what": "Built 273,174 cars at its Sunderland plant in 2025 (Qashqai, Juke and electric Leaf) and is merging two lines into one three-shift line in 2026, with electric Juke and Qashqai planned from 2027.",
      "src": "Electrive, 6 May 2026",
      "url": "https://www.electrive.com/2026/05/06/nissan-to-consolidate-sunderland-production-on-one-line/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Tata Motors (Jaguar Land Rover)",
@@ -9634,7 +9686,7 @@
      "what": "Tata-owned JLR builds vehicles at Solihull and Halewood in England and in September 2026 announced about 4,000 global role cuts and a £1.7bn savings target.",
      "src": "Automotive Manufacturing Solutions, 8 Sep 2026",
      "url": "https://www.automotivemanufacturingsolutions.com/strategy/jlr-cuts-4000-jobs-to-fix-an-underloaded-plant-network/2732928",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -9768,6 +9820,22 @@
     ],
     "Industry and Competitiveness": [
      {
+      "h": "US employers cut 6,000 jobs in November as unemployment rate falls to 4.0%",
+      "date": "4 Dec 2026",
+      "src": "U.S. Bureau of Labor Statistics via StockAnalysis",
+      "url": "https://stockanalysis.com/news/us-jobs-report-november-2026/",
+      "sum": "The Bureau of Labor Statistics reported a net payroll decline of 6,000 in November, against a forecast gain of about 86,000, while the unemployment rate edged down from 4.1% to 4.0%. Average hourly earnings were up 3.0% on the year.",
+      "means": "Flat payrolls alongside a lower unemployment rate could signal slower hiring with a smaller labour force. Wage growth of 3.0% may influence consumer spending and pay costs for employers.",
+      "benefit": [
+       "Workers in sectors still hiring",
+       "Employers seeking to fill roles at moderate wage growth"
+      ],
+      "pressure": [
+       "Job seekers in slowing sectors",
+       "Businesses reliant on consumer demand"
+      ]
+     },
+     {
       "h": "Employers add 165,000 jobs in October; unemployment 4.1%",
       "date": "6 Nov 2026",
       "src": "Bureau of Labor Statistics",
@@ -9828,6 +9896,22 @@
     ],
     "Unemployment": [
      {
+      "h": "Unemployment rate at 4.0% in November; payrolls fall by 6,000",
+      "date": "4 Dec 2026",
+      "src": "U.S. Bureau of Labor Statistics via StockAnalysis",
+      "url": "https://stockanalysis.com/news/us-jobs-report-november-2026/",
+      "sum": "The Bureau of Labor Statistics reported a net payroll decline of 6,000 in November, against a forecast gain of about 86,000, while the unemployment rate edged down from 4.1% to 4.0%. Average hourly earnings were up 3.0% on the year.",
+      "means": "Flat payrolls alongside a lower unemployment rate could signal slower hiring with a smaller labour force. Wage growth of 3.0% may influence consumer spending and pay costs for employers.",
+      "benefit": [
+       "Workers in sectors still hiring",
+       "Employers seeking to fill roles at moderate wage growth"
+      ],
+      "pressure": [
+       "Job seekers in slowing sectors",
+       "Businesses reliant on consumer demand"
+      ]
+     },
+     {
       "h": "Unemployment rate at 4.1% in October",
       "date": "6 Nov 2026",
       "src": "Bureau of Labor Statistics",
@@ -9879,22 +9963,6 @@
       "pressure": [
        "Private security firms reliant on high-crime demand"
       ]
-     },
-     {
-      "h": "Council on Criminal Justice reports 18% drop in homicides in first half of 2026",
-      "date": "23 Jul 2026",
-      "src": "Council on Criminal Justice",
-      "url": "https://counciloncj.org/homicide-likely-reaching-a-new-historic-low-as-most-crime-rates-continue-to-decline-at-mid-year/",
-      "sum": "The CCJ's mid-year study of 13 offences in 36 cities found homicides fell 18% from the first half of 2025 and 51% from the 2022 peak, and said 2026 will likely set another historic low. CCJ president Adam Gelb said declines appear in cities with differing levels of federal enforcement activity, and the report cautions it does not show whether any specific policy succeeded.",
-      "means": "Continued declines could lower perceived risk for urban investment and events. Insurers and property owners may factor the trend into pricing over time.",
-      "benefit": [
-       "Urban hospitality and events businesses",
-       "Commercial property owners",
-       "Public transit operators"
-      ],
-      "pressure": [
-       "Security service providers"
-      ]
      }
     ]
    },
@@ -9909,7 +9977,7 @@
      "what": "Sold 2.93 million vehicles in North America in the year to March 2026 (up 8.5%) but reported a $1.9 billion North American operating loss, citing about 1.4 trillion yen of US tariff costs; it has plants in Kentucky and Indiana.",
      "src": "WardsAuto, on Toyota FY2026 results, 11 May 2026",
      "url": "https://www.wardsauto.com/news/us-tariffs-erase-all-of-toyotas-north-america-profits-in-fy2026/819825/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Diageo",
@@ -9920,7 +9988,7 @@
      "what": "Diageo calls North America its largest market; group reported net sales were $19.6 billion in fiscal 2026, when it reported weakness in North America.",
      "src": "Diageo Annual Report 2026, 18 Aug 2026",
      "url": "https://www.diageo.com/en/investors/results-reports-and-events/annual-report-2026",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -9952,21 +10020,6 @@
       "Real-estate developers selling to citizenship applicants",
       "Agents and service firms tied to the programme",
       "Public projects funded from programme revenue"
-     ]
-    },
-    {
-     "h": "Citizenship by Investment amendment bill adds audits and a longer residency rule",
-     "date": "17 Jul 2026",
-     "src": "IMI Daily",
-     "url": "https://imidaily.com/caribbean/antiguas-new-cip-bill-mandates-independent-audits-raises-residency-to-30-days/",
-     "sum": "The Citizenship by Investment (Amendment) Bill 2026, presented by Prime Minister Browne, requires annual independent financial audits and two-yearly operational audits of the Citizenship by Investment Unit. It raises the residency requirement for new citizens from 5 to 30 days (spread over five years) and adds six-monthly reporting to the regional regulator ECCIRA.",
-     "means": "Tighter rules could raise compliance costs for applicants and agents while the programme remains open, and may slow the flow of new applications.",
-     "benefit": [
-      "Audit and compliance service providers"
-     ],
-     "pressure": [
-      "Citizenship-by-investment agents",
-      "Applicants with limited time to spend in the country"
      ]
     }
    ],
@@ -10311,7 +10364,7 @@
      "what": "Massy's Barbados operations reported revenue of $764.4 million and net profit of $47.6 million for the year to 30 September 2025, making Barbados the group's second-largest revenue contributor.",
      "src": "Caribbean360, 2026 (Massy FY2025 results)",
      "url": "https://caribbean360.com/massy-books-47-6m-profit-in-barbados",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -10508,7 +10561,7 @@
      "what": "Holds interests in the Moa nickel-cobalt joint venture and the Energas power joint venture in Cuba; it suspended direct participation on 7 May 2026 after expanded US sanctions, and reported $123.5 million of cash held in Cuba at 30 Sep 2026.",
      "src": "Sherritt Q3 2026 results, 13 Nov 2026",
      "url": "https://investingnews.com/sherritt-reports-third-quarter-2026-results/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -10519,7 +10572,7 @@
      "date": "2026-12-16",
      "national": true,
      "status": "upcoming",
-     "detail": "Early general election for the 21 House of Assembly seats, called on 18 November 2026; Nomination Day was 30 November 2026. The Electoral Office has published nomination centres and the list of nominated candidates.",
+     "detail": "Early general election for the 21 House of Assembly seats, called on 18 November 2026 in the Prime Minister's address to the nation; Nomination Day was 30 November 2026 and polling day is 16 December 2026. News reports said the Dominica Labour Party incumbent in Cottage was returned unopposed after no other nomination was filed. The Electoral Office publishes candidate and nomination notices.",
      "body": "Electoral Office of Dominica (date announced by the Office of the Prime Minister)",
      "url": "https://pressroomopm.gov.dm/address-to-the-nation-prime-minister-hon-roosevelt-skerrit-november-18/"
     }
@@ -10708,7 +10761,7 @@
      "what": "Ormat reported that its 10 MW Dominica geothermal power plant reached commercial operation in July 2026; the plant supplied about 43% of the island's electricity in June 2026.",
      "src": "Ormat Q2 2026 results release, 5 Aug 2026; ThinkGeoEnergy, 6 Aug 2026",
      "url": "https://www.financialcontent.com/article/gnwcq-2026-8-5-ormat-technologies-reports-second-quarter-2026-financial-results",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -11063,7 +11116,7 @@
      "what": "Operates and owns 60% of the Pueblo Viejo gold mine, where a roughly US$2.6 billion expansion targets about 800,000 ounces a year (100% basis) and plant capacity of about 14 million tonnes a year.",
      "src": "Barrick Q3 2026 results, 9 Nov 2026; Mining Weekly, 9 Oct 2026",
      "url": "https://www.miningweekly.com/article/pueblo-viejo-life-of-mine-extension-project-dominican-republic-update-2026-10-09",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Newmont",
@@ -11075,7 +11128,7 @@
      "what": "Holds a 40% non-operated stake in Pueblo Viejo; its attributable share is about 74,000 ounces of gold a year.",
      "src": "Newmont operations page, Q2 2026",
      "url": "https://operations.newmont.com/latac/pueblo-viejo-dominican-republic",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "AES Corporation",
@@ -11087,7 +11140,7 @@
      "what": "Through AES Dominicana owns the AES Andrés gas-fired plant and LNG terminal at Boca Chica, the Eastern gas pipeline and the Los Mina plant, and holds a stake in Itabo; AES agreed in 2026 to be acquired by a GIP- and EQT-led consortium.",
      "src": "Diario Libre, 5 Mar 2026",
      "url": "https://diariolibre.com/economia/energia/2026/03/05/las-implicaciones-de-la-venta-de-aes/3457992",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -11381,7 +11434,7 @@
      "what": "Vietnam's Viettel Global holds 60% of Natcom, one of Haiti's two main mobile operators, which launched a 5G pilot in 2026 and runs the Natcash mobile wallet.",
      "src": "TeleGeography, 12 Jun 2026; Le Nouvelliste, 7 Sep 2026",
      "url": "https://resources.telegeography.com/viettel-global-eyes-new-market-dominican-republic",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -11663,7 +11716,7 @@
      "what": "Owns Belize Sugar Industries, which runs the country's two sugar mills; sugar earned BZ$113.7 million in 2025, 29% of Belize's domestic exports.",
      "src": "Rio Times, 22 Oct 2026",
      "url": "https://www.riotimesonline.com/belize-economy-key-players-2026/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Norwegian Cruise Line Holdings",
@@ -11675,7 +11728,7 @@
      "what": "Operates the Harvest Caye cruise port in southern Belize, which hosted 70 ship calls in January–July 2026, its highest for that period.",
      "src": "Norwegian Cruise Line website; Rio Times, 22 Oct 2026",
      "url": "https://www.ncl.com/harvest-caye",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -11986,7 +12039,7 @@
      "what": "Operator of the US$10.5 billion GranMorgu oil project in offshore Block 58 with a 40% share; the 220,000 barrel-a-day production vessel is due to start output in 2028, and the project had about 700 direct jobs by October 2026.",
      "src": "OilNOW, 5 Oct 2026",
      "url": "https://www.oilnow.gy/news/granmorgu-has-created-700-direct-jobs-targets-2-000-totalenergies-ceo",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "APA Corporation",
@@ -11998,7 +12051,7 @@
      "what": "Holds 40% of the GranMorgu project in Block 58, which was about 40% complete in July 2026 with first oil targeted for the first half of 2028.",
      "src": "OilNOW, 24 Jul 2026",
      "url": "https://oilnow.gy/news/suriname-project-40-complete-as-totalenergies-targets-first-half-2028-start-up",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "PETRONAS",
@@ -12011,7 +12064,7 @@
      "what": "Holds 80% of the KrakaWi gas development in Block 52 (about US$1.6 billion, roughly 1.5 million tonnes of LNG a year from mid-2030), after taking a final investment decision in November 2026.",
      "src": "PETRONAS media release, 26 Nov 2026; OilNOW, 27 Nov 2026",
      "url": "https://www.petronas.com/bm/node/1902",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Newmont",
@@ -12023,7 +12076,7 @@
      "what": "Owns 75% of the Merian gold mine (Staatsolie holds 25%), which had gold reserves of 4.5 million ounces at end-2025.",
      "src": "Newmont operations page",
      "url": "https://operations.newmont.com/latac/merian-suriname",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -12239,7 +12292,7 @@
      "what": "Brand behind the 120-room InterContinental Grenada Resort & Spa at La Sagesse, developed by Range Developments, which took reservations for stays from 4 November 2026.",
      "src": "Caribbean Journal, 10 Aug 2026",
      "url": "https://www.caribjournal.com/2026/08/10/grenada-intercontinental-resort-caribbean/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Republic Financial Holdings",
@@ -12250,7 +12303,7 @@
      "what": "Parent of Republic Bank (Grenada) Limited, which is listed on the Eastern Caribbean Securities Exchange and declared an interim dividend of EC$1.00 per share in May 2026.",
      "src": "Republic Bank (Grenada) dividend notice, 5 May 2026",
      "url": "https://www.ecseonline.com/wp-content/uploads/2026/05/RBGL-Payment-of-Interim-Dividend-May26.pdf",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -12508,7 +12561,7 @@
      "what": "Contracted to drill five geothermal wells at Hamilton, Nevis, for a planned 30 MW plant; the Nevis Island Administration had paid it about US$6 million by August 2026.",
      "src": "Nevis Island Administration, 26 Aug 2026",
      "url": "https://nia.gov.kn/?p=63233",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "P&O Cruises",
@@ -12520,7 +12573,7 @@
      "what": "Plans to begin homeport operations from Basseterre, St. Kitts, in 2027, after the island passed 1,002,282 cruise passengers in 2026.",
      "src": "Caribbean Journal, 28 Aug 2026",
      "url": "https://www.caribjournal.com/2026/08/28/st-kitts-cruises-port-million/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Four Seasons",
@@ -12532,7 +12585,7 @@
      "what": "Operates Four Seasons Resort Nevis, where 58 branded private residences priced from US$1.43 million were under construction in 2024.",
      "src": "Four Seasons press release (Journal des Palaces), 29 Jul 2024",
      "url": "https://www.journaldespalaces.com/pressrelease-71377-st-kitts-and-nevis-four-seasons-expands-portfolio-with-new-private-residences-in-nevis.html",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -12830,7 +12883,7 @@
      "what": "Signed a US$243 million contract on 20 October 2026 to redevelop Hewanorra International Airport over 39 months, with completion targeted for late 2029.",
      "src": "The Voice St. Lucia, 28 Oct 2026",
      "url": "https://thevoiceslu.com/2026/10/nh-awarded-hewanorra-airport-redevelopment-contract/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Sandals Resorts International",
@@ -12842,7 +12895,7 @@
      "what": "Operates three all-inclusive resorts in Saint Lucia (Sandals Regency La Toc, Sandals Halcyon Beach and Sandals Grande St. Lucian) and announced additional suites and villas at two of them.",
      "src": "Breaking Travel News, 20 Apr 2022",
      "url": "https://www.breakingtravelnews.com/news/article/sandals-unveils-expansion-plans-for-two-st.-lucia-resorts/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Hotel Chocolat",
@@ -12854,7 +12907,7 @@
      "what": "Has farmed cacao at Rabot Estate in Soufrière since restoring it in 2006 and runs a hotel there; the Prime Minister cited about 200 jobs at Hotel Chocolat in Soufrière in November 2026.",
      "src": "Hotel Chocolat Saint Lucia, Jun 2026; Saint Lucia Daily Post, 30 Nov 2026",
      "url": "https://saintlucia.hotelchocolat.com/celebrating-20-years-as-cacao-farmers/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -13147,7 +13200,7 @@
      "what": "Signed a 30-year concession on 26 October 2026 to develop and operate the St. Vincent Cruise Port in Kingstown, expected to start in Q1 2027; the port expects over 250,000 cruise passengers in 2026–27.",
      "src": "Cruise Industry News, 28 Oct 2026",
      "url": "https://cruiseindustrynews.com/cruise-news/2026/10/gph-secures-30-year-concession-for-st-vincent-cruise-port/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Sandals Resorts International",
@@ -13159,7 +13212,7 @@
      "what": "Opened Sandals Saint Vincent at Buccament Bay in March 2024 and in October 2025 signed for a planned US$500 million, roughly 500-room Beaches resort at Mt Wynne expected to employ nearly 2,000 people.",
      "src": "Caribbean National Weekly, 7 Oct 2025",
      "url": "https://www.caribbeannationalweekly.com/travel/sandals-to-begin-design-of-500m-beaches-resort-in-st-vincent-in-2026/",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   },
@@ -13559,7 +13612,7 @@
      "what": "Parent of Banco Agrícola, El Salvador's largest bank, with about 24.8% of loans and 25% of deposits; Banco Agrícola had US$5.1 billion in gross loans at end-September 2026.",
      "src": "Diario El Mundo, 26 Nov 2026",
      "url": "https://diario.elmundo.sv/economia/cartera-de-grupo-cibest-casa-matriz-de-bancoagricola-crece-9-7-a-septiembre",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "AES Corporation",
@@ -13571,7 +13624,7 @@
      "what": "Its four El Salvador distribution utilities serve about 1.6 million customers across 80% of the country, and it operates 16 solar and biogas plants (37.8 MW).",
      "src": "AES Corporation, El Salvador page",
      "url": "https://www.aes.com/sustainability-impact/people-communities/aes-el-salvador",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     },
     {
      "name": "Gildan Activewear (Hanesbrands)",
@@ -13583,7 +13636,7 @@
      "what": "Owns Hanesbrands since late 2025; Hanesbrands was El Salvador's largest exporter for a 13th year in 2025 (16.6% of industrial exports) with about 6,400 workers at four plants.",
      "src": "Diario El Mundo, 23 Jul 2026",
      "url": "https://diario.elmundo.sv/economia/desde-hace-13-anos-esta-es-la-empresa-de-mayores-exportaciones-de-el-salvador",
-     "checked": "3 Dec 2026"
+     "checked": "6 Dec 2026"
     }
    ]
   }
