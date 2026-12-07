@@ -55,6 +55,14 @@
   .quick .chip{min-height:38px;padding:5px 12px 5px 6px;font-size:13px;flex:none}
   .quick .chip i{width:28px;height:28px;font-size:12px}
   .quick small{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .wlbtn{display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:rgba(12,20,38,.8);border:1px solid var(--line);border-radius:999px;padding:5px 12px;min-height:38px;cursor:pointer;flex:none}
+  .wlbtn:hover{border-color:var(--blue)}.wlbtn[aria-pressed="true"]{background:#F2F5FA;color:#0B1220;border-color:#F2F5FA}
+  .wlbtn .n{font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-size:12px;opacity:.75}
+  .quick .wlempty{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;max-width:210px;padding:2px 4px;letter-spacing:0;text-transform:none}
+  .chip .wst{margin-left:auto;color:#F5C84C;font-size:13px;padding-left:4px}
+  .watchbtn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 10px;min-height:36px;cursor:pointer;margin-top:12px}
+  .watchbtn:hover{border-color:var(--blue)}.watchbtn[aria-pressed="true"]{background:rgba(245,200,76,.16);border-color:rgba(245,200,76,.55);color:#FBE3A0}
+  .watchbtn svg{flex:none}
   .chip{display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:rgba(12,20,38,.8);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;min-height:44px;cursor:pointer}
   .chip:hover{border-color:var(--blue)}
   .chip i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#06111f;font-weight:600}
@@ -90,7 +98,7 @@
   .toggle button{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:7px;padding:7px 12px;min-height:34px;cursor:pointer;background:transparent;color:var(--muted)}
   .toggle button[aria-pressed="true"]{background:#F2F5FA;color:#0B1220}
   h3{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:22px 0 10px}
-  .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   /* views: Global (globe) and Charts */
   .views{display:flex;gap:4px;background:rgba(12,20,38,.85);border:1px solid var(--line);border-radius:12px;padding:4px;margin-left:8px}
   .views button{font:inherit;font-size:14px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;min-height:36px}
@@ -198,6 +206,12 @@
   .sig .fact{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
   .sig .fact i{font-style:normal;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:#A3B1C6}
   .sig p{font-size:13px;line-height:1.5;color:#C9D7F0;margin:0 0 8px}
+  .conf{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:2px 9px 2px 8px;border-radius:999px;background:rgba(122,162,255,.12);border:1px solid rgba(122,162,255,.28);color:#C3D2F4;white-space:nowrap}
+  .conf .cd{display:inline-flex;gap:2px}.conf .cd b{width:6px;height:6px;border-radius:50%;background:rgba(195,210,244,.28)}.conf .cd b.on{background:#C3D2F4}
+  .sig .fact .conf{font-style:normal}
+  .confwhy{font-size:12.5px;color:var(--muted);line-height:1.45;margin:8px 0 0}
+  .confwhy a{color:#C3D2F4;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .abasis{font-size:12.5px;color:var(--muted);margin:-8px 0 14px}
   .expo{border-top:1px solid var(--line);padding:10px 0;font-size:13px;line-height:1.5}
   .expo b{color:var(--ink)} .expo small{color:#A3B1C6;display:block;font-size:11.5px}
   .expo a{font-size:12px;color:#9DB7FF}
@@ -249,7 +263,7 @@
   .hero .sub{margin:0}
   .hero svg.skyline{position:absolute;right:0;bottom:0;width:46%;height:auto;opacity:.13;pointer-events:none}
   .chip .cflag{width:22px;height:auto;border-radius:3px;margin-right:-2px}
-  .cat .nm{display:flex;align-items:center;gap:7px}
+  .cat .nm{display:flex;align-items:center;gap:7px;min-width:0;overflow-wrap:anywhere}
   .cat .nm svg{flex:0 0 auto;color:#9DB7FF}
   .ahead{display:flex;align-items:center;gap:12px;margin:2px 0 4px}
   .ahead .aico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(79,125,255,.14);color:#9DB7FF;flex:0 0 auto}
@@ -330,6 +344,7 @@
     aside{top:auto;bottom:0;height:78%;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}
   }
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 28 28%27%3E%3Crect width=%2728%27 height=%2728%27 rx=%277%27 fill=%27%234F7DFF%27/%3E%3Cpath d=%27M5 15h4l2.5-6 4 11 2.5-7H23%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 </head>
 <body>
 <div id="stage" aria-label="Interactive globe. Drag to spin, scroll to zoom, click a country for details." role="application"><canvas id="globe"></canvas></div>
@@ -394,6 +409,22 @@
         <li><b>Area score.</b> A weighted average of the indicators in that area. Core indicators count 3, major ones 2, supporting ones 1. Some indicators are shown but not scored, like the exchange rate or the murder rate, where higher isn't simply better or worse.</li>
         <li><b>Overall score.</b> The average of the seven areas, each counting equally. At least five areas need a score, otherwise Pulse shows "not enough data".</li>
       </ul>
+    </div></details>
+    <details id="conf-how"><summary>How sure Pulse is: confidence labels</summary><div>
+      <p>Confidence tells you how much to lean on a score or a signal. It never changes the score itself.</p>
+      <table>
+        <tr><th>Label</th><th>On a country score</th></tr>
+        <tr><td>High</td><td>All seven areas have enough data to be scored.</td></tr>
+        <tr><td>Medium</td><td>Six of seven areas are scored. The missing one is left out of the average.</td></tr>
+        <tr><td>Low</td><td>Five or fewer areas are scored. Treat it as a rough guide.</td></tr>
+      </table>
+      <table>
+        <tr><th>Label</th><th>On a signal (a change worth noting)</th></tr>
+        <tr><td>High</td><td>A big move, measured by a monthly or quarterly figure.</td></tr>
+        <tr><td>Medium</td><td>A big move, but measured by a yearly figure. Yearly figures are slower and can be revised later.</td></tr>
+        <tr><td>Low</td><td>A small move. It could be real, or just normal ups and downs.</td></tr>
+      </table>
+      <p>Most countries only have yearly figures from the World Bank, so most signals show Medium or Low. Once monthly data from national sources is added, Pulse will review which countries earn High.</p>
     </div></details>
     <details><summary>The seven areas and what counts most in each</summary><div>
       <table>
@@ -862,8 +893,33 @@ function newsCard(n, label, id){
     ${impactHTML(n.benefit, n.pressure)}${coChips(id, n.companies)}
     ${n.url ? `<a href="${n.url}" target="_blank" rel="noopener noreferrer">Read the source ↗</a>` : ''}</article>`;
 }
+/* ---------- confidence labels (CONF-01): how solid a score or signal is. Never changes a score. ---------- */
+const CONF_LV = {high:['High confidence',3], medium:['Medium confidence',2], low:['Low confidence',1]};
+function confTag(level, why){
+  const [t, n] = CONF_LV[level];
+  return `<span class="conf" title="${esc(why)}" aria-label="${esc(t + '. ' + why)}"><span class="cd" aria-hidden="true">${[1,2,3].map(i => '<b' + (i <= n ? ' class="on"' : '') + '></b>').join('')}</span>${t}</span>`;
+}
+function scoreConf(id){
+  const c = SC && SC.countries[id], d = DATA[id]; if (!c || !d) return null;
+  const scored = c.cats.filter(v => v != null).length, total = c.cats.length;
+  const inds = c.based_on.reduce((a, b) => a + (+b.split(' of ')[0]), 0);
+  const gaps = c.cats.map((v, k) => v == null ? d.cats[k][0] : null).filter(Boolean);
+  const stale = Object.keys(c.stale || {}).length;
+  const list = gaps.length > 1 ? gaps.slice(0, -1).join(', ') + ' and ' + gaps[gaps.length - 1] : (gaps[0] || '');
+  let level, why;
+  if (scored < 6){ level = 'low'; why = `Only ${scored} of ${total} areas have enough data (${list} ${gaps.length > 1 ? 'are' : 'is'} missing), so treat the score as a rough guide.`; }
+  else if (scored < total || stale){ level = 'medium'; why = `${scored} of ${total} areas are scored, from ${inds} indicators. ${list} ${gaps.length > 1 ? 'have' : 'has'} too little data, so it is left out of the average.`; }
+  else { level = 'high'; why = `All ${total} areas are scored, from ${inds} indicators. ${c.annual ? 'Mostly yearly figures, so the score moves slowly.' : 'A mix of monthly and yearly figures.'}`; }
+  return {level, why};
+}
+function sigConf(x){
+  const yearly = x.note === 'Yearly figure';
+  if (x.big && !yearly) return ['high', 'A big move, measured by a monthly or quarterly figure.'];
+  if (x.big) return ['medium', 'A big move, but measured by a yearly figure. Yearly figures are slower and can be revised.'];
+  return ['low', 'A small move. It could be real, or just normal ups and downs.'];
+}
 function sigCard(x){
-  return `<div class="sig"><div class="fact">${esc(x.fact)}${x.note ? `<i>${x.note}</i>` : ''}<i>${catSite(x.cat)}</i></div><p>${esc(x.means)}</p>${impactHTML(x.benefit, x.pressure)}</div>`;
+  return `<div class="sig"><div class="fact">${esc(x.fact)}${x.note ? `<i>${x.note}</i>` : ''}<i>${catSite(x.cat)}</i>${(() => { const [l, w] = sigConf(x); return confTag(l, w); })()}</div><p>${esc(x.means)}</p>${impactHTML(x.benefit, x.pressure)}</div>`;
 }
 function sigsOf(id){ return (LIVE && LIVE.signals && LIVE.signals[id]) || []; }
 function tally(lists){
@@ -1570,14 +1626,15 @@ function renderPanel(){
       ${flag(f.id, 64)}
       <h1>${d.name}</h1>
       <p class="sub">${d.sub}</p>
+      ${watchBtnHTML(f.id)}
     </div>
     <div class="scorebox">
       <svg width="78" height="78" viewBox="0 0 78 78" role="img" aria-label="Sample score ${d.score} out of 100">
         <circle cx="39" cy="39" r="32" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/>
         <circle cx="39" cy="39" r="32" fill="none" stroke="${ring}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(2*Math.PI*32*d.score/100).toFixed(1)} 999" transform="rotate(-90 39 39)"/>
       </svg>
-      <div><div style="display:flex;align-items:center;gap:8px"><span class="num">${d.score}</span>${sb()}</div>
-      <p>${REAL ? 'Overall score out of 100: the average of the seven areas below, from checked official data.' : 'Overall economic score out of 100. A sample for now; the real score will come from the seven areas below once the method is approved.'}</p></div>
+      <div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="num">${d.score}</span>${sb()}${(() => { const k = REAL && scoreConf(f.id); return k ? confTag(k.level, k.why) : ''; })()}</div>
+      <p>${REAL ? 'Overall score out of 100: the average of the seven areas below, from checked official data.' : 'Overall economic score out of 100. A sample for now; the real score will come from the seven areas below once the method is approved.'}</p>${(() => { const k = REAL && scoreConf(f.id); return k ? `<p class="confwhy">${esc(k.why)} <a id="confmore" role="button" tabindex="0">How confidence works</a></p>` : ''; })()}</div>
     </div>
     ${scoreBlock(f.id)}
     ${impactSection(f.id)}
@@ -1602,6 +1659,8 @@ function renderPanel(){
   pbody.querySelectorAll('details.inews').forEach(el => el.addEventListener('toggle', () => { el.open ? newsOpen.add(el.dataset.key) : newsOpen.delete(el.dataset.key); }));
   pbody.querySelectorAll('.toggle button').forEach(b => b.onclick = () => { const t = panel.scrollTop; mode = b.dataset.m; renderPanel(); panel.scrollTop = t; });
   pbody.querySelectorAll('.cat').forEach(b => b.onclick = () => { area = +b.dataset.k; renderPanel(); panel.scrollTop = 0; });
+  const wb = document.getElementById('watchbtn'); if (wb) wb.onclick = () => toggleWatch(wb.dataset.id);
+  const cm = document.getElementById('confmore'); if (cm){ const go = () => { setView('about'); const t = document.getElementById('conf-how'); if (t){ t.open = true; t.scrollIntoView(); } }; cm.onclick = go; cm.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }; }
   drawCharts(f.id);
 }
 
@@ -1612,6 +1671,7 @@ function renderArea(f, d){
     <button type="button" class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${d.name}</button>
     <div class="ahead"><span class="aico">${icon(name, 24)}</span><h1 style="font-size:26px">${name}</h1></div>
     <div style="display:flex;align-items:center;gap:8px;margin:6px 0 16px"><span style="font-size:28px;font-weight:600;color:${score != null ? scaleText(score) : '#A3B1C6'}">${score != null ? score : 'Not enough data'}</span>${sb()}</div>
+    ${(() => { const c = SC && SC.countries[f.id]; const b = c && c.based_on[area]; if (!b) return ''; const [h, t] = b.split(' of '); return +t ? `<p class="abasis">Based on ${h} of ${t} indicators${score == null ? '' : '.'}</p>` : '<p class="abasis">No indicators are available for this area yet.</p>'; })()}
     <h3>What this area means</h3>
     <p class="about">${AREA_ABOUT[name]}</p>
     ${(() => { const sg = sigsOf(f.id).filter(x => catSite(x.cat) === name); const hasNews = name === 'Political Stability' ? !!(NEWS && NEWS.countries[f.id] && (NEWS.countries[f.id].political || []).length) : a.news.length > 0;
@@ -1634,7 +1694,7 @@ function renderArea(f, d){
 /* ---------- search ---------- */
 const q = document.getElementById('q'), res = document.getElementById('res');
 let matches = [], active = -1;
-function slug(s){ return s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function slug(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 q.addEventListener('input', () => {
   const s = q.value.trim().toLowerCase();
   matches = s ? features.filter(f => f.properties.name.toLowerCase().includes(s)).sort((a, b) => (!!DATA[b.id] - !!DATA[a.id]) || a.properties.name.localeCompare(b.properties.name)).slice(0, 8) : [];
@@ -1907,11 +1967,45 @@ else if (location.hash === '#about') setView('about');
 let crt; window.addEventListener('resize', () => { clearTimeout(crt); crt = setTimeout(() => { if (document.body.classList.contains('view-charts')) renderCharts(); }, 200); });
 
 // world.json: Natural Earth 1:110m country outlines (public domain), via world-atlas, converted to GeoJSON
+/* ---------- watchlist (WATCH-01): kept in this browser only, nothing is sent anywhere ---------- */
+let WATCH = [], WATCH_ONLY = false;
+try { const w = JSON.parse(localStorage.getItem('pulse.watchlist') || '[]'); if (Array.isArray(w)) WATCH = w.filter(x => typeof x === 'string' && DATA[x]); } catch (e) {}
+const isWatched = id => WATCH.includes(id);
+function saveWatch(){ try { localStorage.setItem('pulse.watchlist', JSON.stringify(WATCH)); } catch (e) {} }
+function toggleWatch(id){
+  WATCH = isWatched(id) ? WATCH.filter(x => x !== id) : WATCH.concat(id);
+  saveWatch(); layoutQuick();
+  if (selected && selected.id === id){ const t = panel.scrollTop; renderPanel(); panel.scrollTop = t; const b = document.getElementById('watchbtn'); if (b) b.focus(); }
+}
+function watchBtnHTML(id){
+  const on = isWatched(id);
+  return `<button type="button" class="watchbtn" id="watchbtn" data-id="${id}" aria-pressed="${on}"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>${on ? 'On your watchlist' : 'Add to watchlist'}</button>`;
+}
+function layoutQuick(){
+  const quick = document.getElementById('quick'); if (!quick) return;
+  const chips = [...quick.querySelectorAll('.chip[data-id]')];
+  const name = id => DATA[id].name;
+  chips.sort((a, b) => (isWatched(b.dataset.id) - isWatched(a.dataset.id)) || name(a.dataset.id).localeCompare(name(b.dataset.id)));
+  let wl = document.getElementById('wlbtn');
+  if (!wl){
+    wl = document.createElement('button'); wl.type = 'button'; wl.className = 'wlbtn'; wl.id = 'wlbtn';
+    wl.onclick = () => { WATCH_ONLY = !WATCH_ONLY; layoutQuick(); };
+  }
+  let em = document.getElementById('wlempty');
+  if (!em){ em = document.createElement('span'); em.id = 'wlempty'; em.className = 'wlempty'; em.textContent = 'Nothing here yet. Open a country and tap “Add to watchlist”.'; }
+  wl.setAttribute('aria-pressed', WATCH_ONLY);
+  wl.innerHTML = `<span aria-hidden="true">★</span> Watchlist <span class="n">${WATCH.length}</span>`;
+  wl.setAttribute('aria-label', `Watchlist, ${WATCH.length} ${WATCH.length === 1 ? 'country' : 'countries'}. ${WATCH_ONLY ? 'Showing only your watchlist. Show all countries' : 'Show only your watchlist'}`);
+  quick.append(wl, ...chips, em);
+  chips.forEach(c => { c.style.display = WATCH_ONLY && !isWatched(c.dataset.id) ? 'none' : ''; paintChip(c); });
+  em.style.display = WATCH_ONLY && !WATCH.length ? '' : 'none';
+}
+function featFromHash(h){ return features.find(x => slug(x.properties.name) === h) || features.find(x => DATA[x.id] && slug(DATA[x.id].name) === h); }   // e.g. #united-states as well as #united-states-of-america
 function paintChip(b){                            // quick-country chips follow the selected filter
   const id = b.dataset.id, v = scoreOf(DATA[id]);
   const st = v == null ? staleOf(DATA[id]) : null;
-  b.innerHTML = `<i class="${st ? 'stripe' : ''}" style="background:${v != null ? scale(v) : NAVY};color:${v != null ? inkOn(v) : '#E6ECF5'}" title="${st ? 'Out of date' : ''}">${v != null ? v : st ? '' : '–'}</i>${flag(id, 22, 'cflag').replace('role="img"', 'aria-hidden="true"')}${DATA[id].name}${electionSoon(id) ? '<span class="esoon">Election soon</span>' : ''}`;
-  b.setAttribute('aria-label', `${DATA[id].name}, ${REAL ? '' : 'sample '}${filt < 0 ? 'score' : FILTERS[filt + 1] + ' score'} ${v != null ? v : 'not available'}. Show details`);
+  b.innerHTML = `<i class="${st ? 'stripe' : ''}" style="background:${v != null ? scale(v) : NAVY};color:${v != null ? inkOn(v) : '#E6ECF5'}" title="${st ? 'Out of date' : ''}">${v != null ? v : st ? '' : '–'}</i>${flag(id, 22, 'cflag').replace('role="img"', 'aria-hidden="true"')}${DATA[id].name}${electionSoon(id) ? '<span class="esoon">Election soon</span>' : ''}${isWatched(id) ? '<span class="wst" aria-hidden="true">★</span>' : ''}`;
+  b.setAttribute('aria-label', `${DATA[id].name}, ${REAL ? '' : 'sample '}${filt < 0 ? 'score' : FILTERS[filt + 1] + ' score'} ${v != null ? v : 'not available'}${isWatched(id) ? ', on your watchlist' : ''}. Show details`);
 }
 function renderQuick(){ document.querySelectorAll('#quick .chip[data-id]').forEach(paintChip); }
 fetch('world.json').then(r => r.json()).then(world => {
@@ -1930,12 +2024,13 @@ fetch('world.json').then(r => r.json()).then(world => {
     b.onclick = () => { noteInteract(); select(f, true); };
     quick.appendChild(b);
   });
+  layoutQuick();
   resize();
   const h = location.hash.slice(1);
-  if (h){ const f = features.find(x => slug(x.properties.name) === h); if (f) select(f, true); }
+  if (h){ const f = featFromHash(h); if (f) select(f, true); }
 });
 window.addEventListener('resize', resize);
-window.addEventListener('hashchange', () => { const h = location.hash.slice(1); const f = features.find(x => slug(x.properties.name) === h); if (f && f !== selected) select(f, true); });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); const f = featFromHash(h); if (f && f !== selected) select(f, true); });
 </script>
 </body>
 </html>
