@@ -80,7 +80,7 @@
 
   aside{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--panel);backdrop-filter:blur(10px);border-left:1px solid var(--line);z-index:7;transform:translateX(105%);transition:transform .35s ease;overflow-y:auto;padding:22px 24px 40px}
   aside.open{transform:none}
-  .close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+  .close{position:absolute;top:16px;right:16px;z-index:20;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:grid;place-items:center}
   aside h1{margin:4px 0 4px;font-size:30px;letter-spacing:-.02em;padding-right:48px}
   .sub{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.45}
   .scorebox{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
@@ -97,9 +97,40 @@
   .views button[aria-current="page"]{background:rgba(79,125,255,.22);color:var(--ink)}
   .views button:hover{color:var(--ink)}
   .charts{position:fixed;inset:0;z-index:6;background:var(--bg,#070d1c);overflow-y:auto;display:none}
-  body.view-charts .charts{display:block}
+  body.view-charts #charts{display:block}
   body.view-charts header{z-index:7;background:linear-gradient(var(--bg,#070d1c) 70%,transparent)}
   body.view-charts header .find{display:none}
+  .about-link{position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:600;color:var(--muted);background:rgba(12,20,38,.85);border:1px solid var(--line);border-radius:999px;padding:5px 11px;min-height:28px;cursor:pointer;z-index:2}
+  .about-link:hover{color:var(--ink);border-color:var(--blue)}
+  .about-link[aria-current="page"]{color:var(--ink);background:rgba(79,125,255,.22)}
+  header .find{margin-top:36px}
+  @media (max-width:720px){ header .find{margin-top:0} .about-link{top:22px;right:14px;width:34px;height:34px;padding:0;justify-content:center;border-radius:50%} .about-link .al{display:none} .about-link svg{width:16px;height:16px} }
+  body.view-about #about{display:block}
+  body.view-about header{z-index:7;background:linear-gradient(var(--bg,#070d1c) 70%,transparent)}
+  body.view-about header .find{display:none}
+  #about .cwrap{max-width:820px}
+  #about h2{font-size:19px;letter-spacing:-.01em;margin:34px 0 8px}
+  #about p,#about li{color:var(--muted);font-size:13.5px;line-height:1.65;margin:0 0 10px}
+  #about li{margin-bottom:6px}
+  #about ul{padding-left:20px;margin:0 0 10px}
+  #about b,#about strong{color:var(--ink)}
+  #about a{color:#8FB0FF}
+  #about .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0 4px}
+  #about .rules div{background:rgba(12,20,38,.6);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  #about .rules b{display:block;font-size:14px;margin-bottom:4px}
+  #about .rules span{font-size:12.5px;color:var(--muted);line-height:1.55}
+  #about details{border-top:1px solid var(--line);padding:2px 0}
+  #about details:last-of-type{border-bottom:1px solid var(--line)}
+  #about summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--ink);padding:12px 0;list-style:none}
+  #about summary::-webkit-details-marker{display:none}
+  #about summary::after{content:"+";float:right;color:var(--muted)}
+  #about details[open] summary::after{content:"–"}
+  #about details > div{padding:0 0 10px}
+  #about table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 12px}
+  #about th,#about td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+  #about th{color:var(--ink);font-weight:600}
+  #about td:first-child{color:var(--ink);white-space:nowrap}
+  @media (max-width:640px){#about td:first-child{white-space:normal}#about .cwrap{padding-top:140px}}
   .cwrap{max-width:980px;margin:0 auto;padding:96px 24px 60px}
   .cwrap h1{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}
   .cwrap .lead{color:var(--muted);margin:0 0 16px;font-size:13px;line-height:1.5}
@@ -170,6 +201,19 @@
   .expo{border-top:1px solid var(--line);padding:10px 0;font-size:13px;line-height:1.5}
   .expo b{color:var(--ink)} .expo small{color:#A3B1C6;display:block;font-size:11.5px}
   .expo a{font-size:12px;color:#9DB7FF}
+  .co{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:rgba(255,255,255,.02)}
+  .co summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+  .co summary::-webkit-details-marker{display:none}
+  .co-n{font-weight:600;color:var(--ink);font-size:14px} .co-s{font-size:12px;color:#A3B1C6}
+  .co-x{font-size:10.5px;letter-spacing:.05em;padding:1px 7px;border-radius:999px;margin-left:auto}
+  .co-x.d{background:rgba(110,160,255,.14);color:#AFC8FF} .co-x.i{background:rgba(255,255,255,.07);color:#C9D2DE}
+  .co-w{flex-basis:100%;font-size:12.5px;color:#C9D7F0;line-height:1.45}
+  .co[open] summary{border-bottom:1px solid var(--line)}
+  .co > p, .co > .impact, .co > small{margin-left:14px;margin-right:14px}
+  .co > p{font-size:13px;line-height:1.5;color:#DCE3EE;margin-top:10px}
+  .co .co-u{font-size:12px;color:#A3B1C6} .co > small{display:block;font-size:11.5px;color:#A3B1C6;margin-bottom:12px}
+  .co > small a{color:#9DB7FF}
+  .co-g{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#A3B1C6;margin:14px 0 8px} .co-g span{text-transform:none;letter-spacing:0}
   .nia{font-size:11.5px;color:#A3B1C6;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin:6px 0 12px;line-height:1.5}
   .news .means{background:rgba(79,125,255,.10);border-left:0;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.55;color:#DCE3EE;margin:0 0 10px}
   .news .means span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:#9DB7FF;margin-bottom:4px}
@@ -281,7 +325,7 @@
     .quick small{display:none}
     .legend{left:14px;right:14px;bottom:14px;width:auto;padding:10px 12px}
     .legend p{display:none}
-    .controls{right:14px;bottom:auto;top:130px}
+    .controls{right:14px;bottom:auto;top:184px}
     .hint{display:none}
     aside{top:auto;bottom:0;height:78%;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}
   }
@@ -313,6 +357,9 @@
     <ul class="fmenu" id="fmenu" role="menu" aria-label="Show on the globe"></ul>
   </div>
   </div>
+  <button type="button" class="about-link" id="aboutlink" aria-current="false" aria-label="Sources and methods" title="Where the data comes from and how scores work">
+    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="al">Sources &amp; methods</span>
+  </button>
 </header>
 
 <div class="quick" id="quick" aria-label="Countries with data"></div>
@@ -323,6 +370,90 @@
   <div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
   <div class="nodata"><i aria-hidden="true"></i>No data</div>
   <p id="legnote">Germany and Malaysia are the first countries Pulse covers. Their scores are samples until the scoring method is approved. The indicator figures inside are real.</p>
+</section>
+
+<section class="charts" id="about" aria-label="Sources and methods">
+  <div class="cwrap"><h1>Sources &amp; methods</h1>
+    <p class="lead">Where Pulse's numbers come from, how the scores are worked out, and the rules Pulse follows. Short version: official data, the same yardstick for every country, and no advice.</p>
+
+    <div class="rules" aria-label="Pulse's rules">
+      <div><b>Official data only</b><span>Every number comes from a published source whose terms allow commercial use, and each figure shows who published it and when.</span></div>
+      <div><b>News never changes a score</b><span>Scores come from data alone. News and "what it could mean" notes sit beside them and never feed into them.</span></div>
+      <div><b>Same yardstick everywhere</b><span>Each indicator is judged against fixed good and bad levels, so a country is measured the same way wherever it is.</span></div>
+      <div><b>Never investment advice</b><span>Company cards show who has business in a country and what could help or weigh on them. Pulse never says to buy, sell or invest.</span></div>
+      <div><b>No political sides</b><span>Pulse reports what happened and what each side said, in the same way and tone. It never says who to vote for.</span></div>
+      <div><b>Gaps stay gaps</b><span>Missing data is never counted as zero. If there isn't enough, Pulse says so.</span></div>
+    </div>
+
+    <h2>How the scores work</h2>
+    <details open><summary>From data to a 0–100 score</summary><div>
+      <ul>
+        <li><b>Level.</b> The latest value is placed on a straight line between a "bad" level (0) and a "good" level (100). Where both too low and too high are bad, like inflation, there is a target band and the score falls away on both sides.</li>
+        <li><b>Direction.</b> Pulse compares that with the same measure a year earlier. No change is 50; 20 points better is 100; 20 points worse is 0.</li>
+        <li><b>Indicator score</b> = 70% level + 30% direction.</li>
+        <li><b>Area score.</b> A weighted average of the indicators in that area. Core indicators count 3, major ones 2, supporting ones 1. Some indicators are shown but not scored, like the exchange rate or the murder rate, where higher isn't simply better or worse.</li>
+        <li><b>Overall score.</b> The average of the seven areas, each counting equally. At least five areas need a score, otherwise Pulse shows "not enough data".</li>
+      </ul>
+    </div></details>
+    <details><summary>The seven areas and what counts most in each</summary><div>
+      <table>
+        <tr><th>Area</th><th>What counts most</th></tr>
+        <tr><td>Economic growth</td><td>Real GDP growth, GDP per head, labour productivity</td></tr>
+        <tr><td>Financial stability</td><td>Inflation, unemployment, private credit growth</td></tr>
+        <tr><td>International trade</td><td>Current-account balance, export growth</td></tr>
+        <tr><td>Investment environment</td><td>Private investment, investment growth, foreign investment inflows</td></tr>
+        <tr><td>Government &amp; fiscal health</td><td>Public debt, budget balance, interest costs</td></tr>
+        <tr><td>Industry &amp; competitiveness</td><td>Output per hour, manufacturing output, R&amp;D spending</td></tr>
+        <tr><td>Political stability</td><td>World Bank governance scores: political stability, rule of law, control of corruption, regulatory quality, government effectiveness</td></tr>
+      </table>
+      <p>Some countries don't have every indicator. When an area is missing too much, it shows "not enough data" instead of a guess.</p>
+    </div></details>
+    <details><summary>Old data, "not enough data" and "out of date"</summary><div>
+      <ul>
+        <li><b>Not enough data:</b> too many of an area's indicators are missing for a fair score. It stays blank and doesn't count.</li>
+        <li><b>Out of date:</b> the figures exist but are too old. The area shows striped grey with the date of its last score and never counts toward the current overall score.</li>
+        <li>Yearly figures are counted from about six months after the year ends, which is when most are actually published.</li>
+      </ul>
+    </div></details>
+
+    <h2>Where the data comes from</h2>
+    <details open><summary>Economic and governance data</summary><div>
+      <table>
+        <tr><th>Source</th><th>Used for</th></tr>
+        <tr><td>World Bank</td><td>Yearly economic data and the Worldwide Governance Indicators for most countries (licence CC BY 4.0, checked series by series)</td></tr>
+        <tr><td>UNODC, via the World Bank</td><td>Murder rate (intentional homicides per 100,000 people). Shown for context and never scored</td></tr>
+        <tr><td>Malaysia: DOSM, Bank Negara Malaysia, data.gov.my</td><td>Monthly and quarterly national figures for Malaysia</td></tr>
+        <tr><td>Germany: Destatis, Eurostat, Bundesbank, ECB</td><td>Monthly and quarterly national figures for Germany</td></tr>
+        <tr><td>ECB euro reference rates</td><td>Exchange rates shown on the Charts page. Where a rate is fixed by law, Pulse uses the official fixed rate. Cross rates are calculated by Pulse</td></tr>
+      </table>
+      <p>Malaysia and Germany have the most detail because their national statistics offices publish data Pulse can reuse commercially. For other countries Pulse starts with World Bank data and plans to add each country's own statistics office and central bank, one at a time, once each one's terms are checked.</p>
+    </div></details>
+    <details><summary>News, signals and companies</summary><div>
+      <ul>
+        <li><b>News and elections:</b> refreshed weekly. Election dates come only from official election bodies or government sites; if there is no official date, Pulse says "no date announced". Summaries are in Pulse's own words and link to the source.</li>
+        <li><b>"What it could mean" notes:</b> for big moves in the data, Pulse uses fixed rules, the same in every country, to describe what a change could signal and who could benefit or feel pressure. They describe possibilities, not forecasts.</li>
+        <li><b>Company cards:</b> the largest companies headquartered in each country (ranked by revenue where published, otherwise by another published measure of size, which the card names), plus mostly foreign companies with a large, sourced stake there. Each card links to the page the facts came from and shows the date it was checked.</li>
+      </ul>
+    </div></details>
+    <details><summary>Maps, flags and fonts</summary><div>
+      <ul>
+        <li>Country outlines: Natural Earth (public domain). Seven small islands are drawn enlarged so they can be seen.</li>
+        <li>Flags: flag-icons (MIT licence).</li>
+        <li>Font: Cascadia Code (SIL Open Font Licence).</li>
+      </ul>
+    </div></details>
+
+    <h2>How often it updates</h2>
+    <ul>
+      <li>Data: checked automatically every hour when a publisher normally releases new figures, plus a full sweep every night to catch revisions.</li>
+      <li>News and elections: refreshed weekly. Company cards are updated from time to time and show the date they were last checked.</li>
+      <li>Every figure shows the date its publisher released it. A check runs before each update goes live, and if it fails, the site keeps its last good version.</li>
+      <li>When a publisher revises a number, Pulse keeps the old value as history and uses the new one.</li>
+    </ul>
+
+    <h2>What Pulse is not</h2>
+    <p>Pulse is information, not advice. Scores and notes are not forecasts and are not a recommendation to buy, sell or invest in anything, or to vote any way. Official figures get revised, scores depend on the benchmarks above, and some countries have less data than others. Use Pulse as a starting point, then check the sources.</p>
+  </div>
 </section>
 
 <section class="charts" id="charts" aria-label="Charts">
@@ -697,7 +828,23 @@ function electionSoon(id){
    Types of business, plus named companies only from the sourced exposure list. Never advice to buy, sell or invest. */
 const NIA = 'For information only, not investment advice. Pulse never tells anyone to buy, sell or invest. Company names show businesses that, according to their own public reports, operate in or sell to this country.';
 const catSite = c => (c || '').replace('Government and Fiscal Health', 'Government & Fiscal').replace('Industry and Competitiveness', 'Industry & Competitiveness');
-function expoOf(id){ return (NEWS && NEWS.countries[id] && NEWS.countries[id].exposure) || []; }
+function coOf(id){ const c = COMPANIES && COMPANIES.countries[id]; return c ? (c.domestic || []).concat(c.affected || []) : []; }
+function expoOf(id){ const c = coOf(id); return c.length ? c : ((NEWS && NEWS.countries[id] && NEWS.countries[id].exposure) || []); }
+function coCard(e){
+  return `<details class="co"><summary><span class="co-n">${esc(e.name)}</span><span class="co-s">${esc(e.sector || '')}${e.hq ? ' · ' + esc(e.hq) : ''}</span>${e.exposure ? `<span class="co-x ${e.exposure === 'direct' ? 'd' : 'i'}">${e.exposure === 'direct' ? 'Direct' : 'Indirect'}</span>` : ''}<span class="co-w">${esc(e.why || '')}</span></summary>
+    <p>${esc(e.what || '')}</p>
+    ${impactHTML(e.helps, e.hurts).replace('COULD BENEFIT', 'COULD HELP IT').replace('COULD FEEL PRESSURE', 'COULD WEIGH ON IT')}
+    ${e.uncertainty ? `<p class="co-u"><b>Uncertain:</b> ${esc(e.uncertainty)}</p>` : ''}
+    <small>${(e.cats || []).map(catSite).join(' · ')}${e.checked ? ' · checked ' + esc(e.checked) : ''} · <a href="${e.url}" target="_blank" rel="noopener noreferrer">${esc(e.src || 'Source')} ↗</a></small></details>`;
+}
+function companySection(id){
+  const c = COMPANIES && COMPANIES.countries[id];
+  if (c) return `<h3>Company exposure</h3>
+    ${(c.domestic || []).length ? `<div class="co-g">Largest local companies <span>by revenue</span></div>${c.domestic.map(coCard).join('')}` : ''}
+    ${(c.affected || []).length ? `<div class="co-g">Foreign companies with big exposure</div>${c.affected.map(coCard).join('')}` : ''}`;
+  const ex = expoOf(id);
+  return ex.length ? `<h3>Companies with business here</h3>${ex.map(e => `<div class="expo"><b>${esc(e.name)}</b> · ${esc(e.sector || '')}<br>${esc(e.what)}<small>${(e.cats || []).map(catSite).join(' · ')}${e.checked ? ' · checked ' + esc(e.checked) : ''} · <a href="${e.url}" target="_blank" rel="noopener noreferrer">${esc(e.src)} ↗</a></small></div>`).join('')}` : '';
+}
 function impactHTML(ben, pre){
   ben = ben || []; pre = pre || [];
   if (!ben.length && !pre.length) return '';
@@ -726,12 +873,16 @@ function tally(lists){
 function impactSection(id){
   const sg = sigsOf(id), nw = NEWS && NEWS.countries[id] ? [].concat(NEWS.countries[id].political || [], ...Object.values(NEWS.countries[id].areas || {})) : [];
   const ex = expoOf(id);
-  if (!sg.length && !nw.some(n => n.benefit || n.pressure) && !ex.length) return '';
+  if (!sg.length && !nw.some(n => n.benefit || n.pressure) && !ex.length) return '';   // ex includes companies.json
   const ben = tally(sg.map(x => x.benefit).concat(nw.map(n => n.benefit || []))), pre = tally(sg.map(x => x.pressure).concat(nw.map(n => n.pressure || [])));
   // James, 2 Dec: keep the notes themselves, but no "What it could mean" heading or intro paragraph
+  // James, 6 Dec: a country with few big moves (e.g. Japan) still gets cards: its most notable smaller changes, labelled
+  const rdAll = Object.values((LIVE && LIVE.readings && LIVE.readings[id]) || {}).filter(r => !sg.some(x => x.ind === r.ind));
+  const rd = rdAll.filter(r => !r.steady).concat(rdAll.filter(r => r.steady)).slice(0, Math.max(0, 3 - sg.length));
   return `${sg.slice(0, 4).map(sigCard).join('')}
+    ${rd.length ? `<p class="nonews" style="margin:4px 0 8px">${sg.length ? 'Smaller changes worth knowing:' : 'No big changes compared with a year earlier. The most notable smaller ones:'}</p>${rd.map(sigCard).join('')}` : ''}
     ${sg.length > 4 ? `<p class="nonews">${sg.length - 4} more change${sg.length - 4 === 1 ? '' : 's'} in the seven areas below.</p>` : ''}
-    ${ex.length ? `<h3>Companies with business here</h3>${ex.map(e => `<div class="expo"><b>${esc(e.name)}</b> · ${esc(e.sector || '')}<br>${esc(e.what)}<small>${(e.cats || []).map(catSite).join(' · ')}${e.checked ? ' · checked ' + esc(e.checked) : ''} · <a href="${e.url}" target="_blank" rel="noopener noreferrer">${esc(e.src)} ↗</a></small></div>`).join('')}` : ''}
+    ${companySection(id)}
     <div class="nia">${NIA}</div>`;
 }
 function electionBlock(id){
@@ -1467,6 +1618,7 @@ function renderArea(f, d){
       const rd = (LIVE && LIVE.readings && LIVE.readings[f.id] || {}); const r = Object.values(rd).find(x => catSite(x.cat) === name);
       if (!sg.length && !hasNews && r) return '<h3>What the latest data could mean</h3><p class="about" style="margin-top:0">No recent news for this area, so this is Pulse’s reading of its latest data.</p>' + sigCard(r) + `<div class="nia">${NIA}</div>`;
       return sg.length ? '<h3>Big changes · what they could mean</h3>' + sg.map(sigCard).join('') + `<div class="nia">${NIA}</div>` : ''; })()}
+    ${(() => { const cs = coOf(f.id).filter(e => (e.cats || []).map(catSite).includes(name)); return cs.length ? '<h3>Companies linked to this area</h3>' + cs.map(coCard).join('') : ''; })()}
     <h3>What the data says · real data</h3>
     ${name === 'Economic Growth' ? growthBlock(f.id, true) : name === 'Financial Stability' ? stabilityBlock(f.id) + unempBlock(f.id) : ''}
     ${a.data.map(([k, v]) => `<div class="dline"><span>${k}</span><b>${v}</b></div>`).join('')}
@@ -1564,6 +1716,12 @@ fetch('data/news.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).th
   }
   if (typeof renderQuick === 'function') renderQuick();
   if (selected) renderPanel();
+}).catch(() => {});
+
+/* COMPANY-01 (James, 4 Dec): five plus five company exposure per country */
+let COMPANIES = null;
+fetch('data/companies.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j) return; COMPANIES = j; if (selected) renderPanel();
 }).catch(() => {});
 
 /* ---------- real scores (SCORE-1.0) ---------- */
@@ -1732,14 +1890,20 @@ function drawCdetail(r){
     if (e.key === 'Escape'){ open(false); btn.focus(); } };
   document.addEventListener('click', e => { if (!e.target.closest('#cfilter')) open(false); });
   document.querySelectorAll('.views button').forEach(b => b.onclick = () => setView(b.dataset.view));
+  document.getElementById('aboutlink').onclick = () => setView(document.body.classList.contains('view-about') ? 'global' : 'about');
 })();
 function setView(v){
   document.body.classList.toggle('view-charts', v === 'charts');
+  document.body.classList.toggle('view-about', v === 'about');
   document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false'));
-  if (v === 'charts'){ if (panel.classList.contains('open')) closePanel(); history.replaceState(null, '', '#charts'); document.getElementById('charts').scrollTop = 0; renderCharts(); }
-  else if (location.hash === '#charts') history.replaceState(null, '', location.pathname + location.search);
+  document.getElementById('aboutlink').setAttribute('aria-current', v === 'about' ? 'page' : 'false');
+  if (v !== 'global' && panel.classList.contains('open')) closePanel();
+  if (v === 'charts'){ history.replaceState(null, '', '#charts'); document.getElementById('charts').scrollTop = 0; renderCharts(); }
+  else if (v === 'about'){ history.replaceState(null, '', '#about'); document.getElementById('about').scrollTop = 0; }
+  else if (location.hash === '#charts' || location.hash === '#about') history.replaceState(null, '', location.pathname + location.search);
 }
 if (location.hash === '#charts') setView('charts');
+else if (location.hash === '#about') setView('about');
 let crt; window.addEventListener('resize', () => { clearTimeout(crt); crt = setTimeout(() => { if (document.body.classList.contains('view-charts')) renderCharts(); }, 200); });
 
 // world.json: Natural Earth 1:110m country outlines (public domain), via world-atlas, converted to GeoJSON
