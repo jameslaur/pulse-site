@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T01:26:20+00:00",
+ "generated_at": "2026-12-09T07:54:22+00:00",
  "cards": {
   "276": [
    {
@@ -35,16 +35,16 @@
    {
     "card_id": "DEU.GOODS_BALANCE_M",
     "n": "Goods trade balance",
-    "v": "€15.6bn",
-    "p": "Sep 2026",
-    "c": "from €15.5bn a year ago",
-    "t": "flat",
-    "period": "2026-09-01",
-    "updated": "2026-11-26",
+    "v": "€11.9bn",
+    "p": "Oct 2026",
+    "c": "from €17.3bn a year ago",
+    "t": "bad",
+    "period": "2026-10-01",
+    "updated": "2026-12-09",
     "label": "provisional",
     "stale": false,
     "checking": false,
-    "check_detail": "site 15.6 vs headline 15.6",
+    "check_detail": "site 11.9 vs headline 11.9",
     "dataset": "BBK:BBDA1"
    },
    {
@@ -3846,13 +3846,13 @@
    ],
    [
     "Goods exports",
-    "Goods exports, Sep 2026",
-    "€141.1bn"
+    "Goods exports, Oct 2026",
+    "€138.2bn"
    ],
    [
     "Goods trade balance",
-    "Goods trade balance, Sep 2026",
-    "€15.6bn"
+    "Goods trade balance, Oct 2026",
+    "€11.9bn"
    ],
    [
     "Trade ÷ GDP",
