@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T01:41:25+00:00",
+ "generated_at": "2026-12-11T05:44:55+00:00",
  "cards": {
   "276": [
    {
@@ -202,12 +202,12 @@
    {
     "card_id": "MYS.UNEMPLOYMENT",
     "n": "Unemployment",
-    "v": "2.9%",
-    "p": "Sep 2026",
-    "c": "from 3.0% a year ago",
-    "t": "good",
-    "period": "2026-09-01",
-    "updated": "2026-11-11",
+    "v": "3.0%",
+    "p": "Oct 2026",
+    "c": "same as a year ago",
+    "t": "flat",
+    "period": "2026-10-01",
+    "updated": "2026-12-11",
     "label": "final",
     "stale": false,
     "checking": false,
@@ -1429,6 +1429,10 @@
     ],
     [
      "2026-09",
+     3.0
+    ],
+    [
+     "2026-10",
      3.0
     ]
    ],
@@ -3724,8 +3728,8 @@
    ],
    [
     "Industrial production vs a year ago",
-    "Industrial production vs a year ago, Sep 2026",
-    "+6.3%"
+    "Industrial production vs a year ago, Oct 2026",
+    "+6.2%"
    ],
    [
     "Inflation",
@@ -3734,8 +3738,8 @@
    ],
    [
     "Unemployment",
-    "Unemployment, Sep 2026",
-    "2.9%"
+    "Unemployment, Oct 2026",
+    "3.0%"
    ],
    [
     "Policy rate (OPR)",
@@ -3993,10 +3997,10 @@
   "countries": {
    "458": {
     "as_of": "2026-12",
-    "overall": 72.8,
+    "overall": 72.9,
     "stale": {},
     "cats": [
-     73.3,
+     74.1,
      85.0,
      85.0,
      66.9,
@@ -5964,8 +5968,8 @@
      ],
      [
       "2026-10",
-      74.7,
-      75.5,
+      74.8,
+      76.2,
       87.1,
       87.1,
       68.4,
@@ -5975,8 +5979,8 @@
      ],
      [
       "2026-11",
-      74.7,
-      76.1,
+      74.8,
+      76.8,
       86.4,
       87.1,
       68.4,
@@ -5986,8 +5990,8 @@
      ],
      [
       "2026-12",
-      72.8,
-      73.3,
+      72.9,
+      74.1,
       85.0,
       85.0,
       66.9,
@@ -98317,18 +98321,19 @@
  "readings": {
   "458": {
    "Economic Growth": {
-    "ind": "RETAIL_SALES",
+    "ind": "INDUSTRIAL_PROD",
     "cat": "Economic Growth",
-    "dir": "down",
-    "fact": "Retail sales growth: 5.0% in Oct 2025 → 4.2% in Sep 2026",
-    "means": "Only a small change, so the effects below may be mild. Shoppers are spending less than a year earlier.",
+    "dir": "up",
+    "fact": "Industrial output growth: 4.2% in Nov 2025 → 6.2% in Oct 2026",
+    "means": "Only a small change, so the effects below may be mild. Factories, mines and utilities are producing more than a year earlier.",
     "benefit": [
-     "Discount and value retailers"
+     "Manufacturers and their suppliers",
+     "Freight, logistics and ports",
+     "Industrial property owners",
+     "Energy suppliers"
     ],
     "pressure": [
-     "Retailers of non-essentials",
-     "Shopping-centre owners",
-     "Consumer brands"
+     "Buyers competing for parts and raw materials"
     ],
     "note": null,
     "steady": true
