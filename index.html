@@ -212,6 +212,8 @@
   .confwhy{font-size:12.5px;color:var(--muted);line-height:1.45;margin:8px 0 0}
   .confwhy a{color:#C3D2F4;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
   .abasis{font-size:12.5px;color:var(--muted);margin:-8px 0 14px}
+  .apart{font-size:12.5px;line-height:1.5;color:#E8CE95;background:rgba(232,206,149,.08);border-left:3px solid #E8CE95;border-radius:4px;padding:7px 10px;margin:-4px 0 14px}
+  .alim{font-size:12.5px;line-height:1.5;color:#E8CE95;background:rgba(232,206,149,.08);border-left:3px solid #E8CE95;border-radius:4px;padding:7px 10px;margin:-4px 0 14px}
   .expo{border-top:1px solid var(--line);padding:10px 0;font-size:13px;line-height:1.5}
   .expo b{color:var(--ink)} .expo small{color:#A3B1C6;display:block;font-size:11.5px}
   .expo a{font-size:12px;color:#9DB7FF}
@@ -417,6 +419,7 @@
         <tr><td>High</td><td>All seven areas have enough data to be scored.</td></tr>
         <tr><td>Medium</td><td>Six of seven areas are scored. The missing one is left out of the average.</td></tr>
         <tr><td>Low</td><td>Five or fewer areas are scored. Treat it as a rough guide.</td></tr>
+        <tr><td>One step lower</td><td>An indicator whose source has old gaps in its history is scored from its latest unbroken years only. Pulse marks it on the area page and lowers that country's confidence by one step.</td></tr>
       </table>
       <table>
         <tr><th>Label</th><th>On a signal (a change worth noting)</th></tr>
@@ -718,6 +721,17 @@ const AREA_ABOUT = {
   'Industry & Competitiveness': 'How productive and cost-competitive the country’s industries are: output per hour worked, labour costs and manufacturing strength. This decides whether local firms can win against foreign rivals.',
   'Political Stability': 'How steady and dependable the political system is: the risk of unrest or unconstitutional change, whether laws and contracts are enforced, how much corruption there is, and how well government works. The score uses World Bank governance data only. Elections and political news are shown below but never change the score, and Pulse doesn’t take sides.'
 };
+
+/* AREA-NOTES-01 (12 Dec): what each area's score does NOT capture. Same plain wording for every country, no sides taken. */
+const AREA_BLIND = {
+  'Economic Growth': 'How the growth is shared between people, activity that never gets officially counted, and whether growth rests on one big industry or many.',
+  'Financial Stability': 'The health of the banks, how much households and companies owe, and pressure on the currency. These can change quickly and matter a lot, but are not in this score.',
+  'International Trade': 'Who the country trades with and how much depends on one partner or one product, plus tariffs, sanctions and shipping disruption.',
+  'Investment Environment': 'How easy it is in practice to start a business, enforce a contract or keep property, and how confident investors feel.',
+  'Government & Fiscal': 'Money the government holds in reserve (including reserves kept abroad that may be frozen), spending on defence or emergencies, how much of the budget depends on one export such as oil, debts owed in foreign currency, and borrowing kept off the official books. If a country does not publish debt interest or the primary balance, those parts are left out instead of guessed, so the score rests on fewer figures.',
+  'Industry & Competitiveness': 'Energy and technology costs, supply-chain risk, and how much industry depends on a few large firms.',
+  'Political Stability': 'Events as they happen. The score comes from yearly surveys and expert ratings, so a recent election, protest or conflict only shows up when the next yearly update is published.'
+};
 const AREAS = {'678':{}, '690':{}, '480':{}, '174':{}, '462':{},'032':{}, '036':{}, '076':{}, '124':{}, '156':{}, '250':{}, '356':{}, '360':{}, '380':{}, '392':{}, '484':{}, '643':{}, '682':{}, '710':{}, '410':{}, '792':{}, '826':{}, '840':{}, '028':{}, '044':{}, '052':{}, '192':{}, '212':{}, '214':{}, '308':{}, '332':{}, '388':{}, '659':{}, '662':{}, '670':{}, '780':{}, '084':{}, '328':{}, '740':{}, '222':{}, 
   '458': {
     'Economic Growth': {
@@ -910,6 +924,11 @@ function scoreConf(id){
   if (scored < 6){ level = 'low'; why = `Only ${scored} of ${total} areas have enough data (${list} ${gaps.length > 1 ? 'are' : 'is'} missing), so treat the score as a rough guide.`; }
   else if (scored < total || stale){ level = 'medium'; why = `${scored} of ${total} areas are scored, from ${inds} indicators. ${list} ${gaps.length > 1 ? 'have' : 'has'} too little data, so it is left out of the average.`; }
   else { level = 'high'; why = `All ${total} areas are scored, from ${inds} indicators. ${c.annual ? 'Mostly yearly figures, so the score moves slowly.' : 'A mix of monthly and yearly figures.'}`; }
+  const lim = c.limited || [];   // GAPS-03: indicators scored from a shorter, unbroken stretch of data: one step lower
+  if (lim.length){
+    const n = lim.length, add = ` ${n} indicator${n > 1 ? 's use' : ' uses'} only the latest unbroken years of data (${lim.map(x => x.ind).join(', ')}) because older years are missing at the source.`;
+    if (level === 'high'){ level = 'medium'; why = `All ${total} areas are scored, from ${inds} indicators.` + add + ' That lowers confidence by one step.'; } else why += add;
+  }
   return {level, why};
 }
 function sigConf(x){
@@ -1672,8 +1691,14 @@ function renderArea(f, d){
     <div class="ahead"><span class="aico">${icon(name, 24)}</span><h1 style="font-size:26px">${name}</h1></div>
     <div style="display:flex;align-items:center;gap:8px;margin:6px 0 16px"><span style="font-size:28px;font-weight:600;color:${score != null ? scaleText(score) : '#A3B1C6'}">${score != null ? score : 'Not enough data'}</span>${sb()}</div>
     ${(() => { const c = SC && SC.countries[f.id]; const b = c && c.based_on[area]; if (!b) return ''; const [h, t] = b.split(' of '); return +t ? `<p class="abasis">Based on ${h} of ${t} indicators${score == null ? '' : '.'}</p>` : '<p class="abasis">No indicators are available for this area yet.</p>'; })()}
+    ${(() => { const c = SC && SC.countries[f.id]; const v = c && c.cover && c.cover[area]; if (v == null || v >= 1) return ''; const pc = Math.round(v * 100);
+      return v < 0.8 ? `<p class="apart" id="partnote"><b>Partial picture.</b> This score rests on about ${pc}% of what Pulse normally measures for this area. The other figures are not available to Pulse for this country, so the real picture could look different. Read the score as a starting point.</p>` : `<p class="abasis">Rests on about ${pc}% of what Pulse normally measures for this area.</p>`; })()}
+    ${(() => { const c = SC && SC.countries[f.id]; const L = ((c && c.limited) || []).filter(x => x.cat === area); if (!L.length) return ''; const gp = x => { const g = x.gaps || []; return g.length ? ` (missing before then: ${g.slice(0, 5).join(', ')}${g.length > 5 ? ' and ' + (g.length - 5) + ' more' : ''})` : ''; };
+      return `<p class="alim" id="limnote"><b>Shorter history.</b> ${L.map(x => `${esc(x.ind)} is scored from ${x.from} to ${x.to} only${gp(x)}`).join('; ')}. The source has gaps in earlier years, so Pulse uses just the recent unbroken years. Confidence for this country is one step lower.</p>`; })()}
     <h3>What this area means</h3>
     <p class="about">${AREA_ABOUT[name]}</p>
+    <h3>What this score doesn’t capture</h3>
+    <p class="about" id="blindnote">${AREA_BLIND[name]} A score is a starting point, not the whole story.</p>
     ${(() => { const sg = sigsOf(f.id).filter(x => catSite(x.cat) === name); const hasNews = name === 'Political Stability' ? !!(NEWS && NEWS.countries[f.id] && (NEWS.countries[f.id].political || []).length) : a.news.length > 0;
       const rd = (LIVE && LIVE.readings && LIVE.readings[f.id] || {}); const r = Object.values(rd).find(x => catSite(x.cat) === name);
       if (!sg.length && !hasNews && r) return '<h3>What the latest data could mean</h3><p class="about" style="margin-top:0">No recent news for this area, so this is Pulse’s reading of its latest data.</p>' + sigCard(r) + `<div class="nia">${NIA}</div>`;
