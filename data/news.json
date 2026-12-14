@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-13",
  "policy": "News is summarised in Pulse's own words with a link to the source. Every party and candidate is described the same way, using what they themselves said or did. Business notes describe practical effects only and never judge politicians. News never changes any score. Election alerts appear automatically when a national election or referendum is less than 90 days away. \"What it could mean\" notes name types of business that could benefit or feel pressure, and companies only where their own public reports or reliable news show business in that country. This is information, not investment advice: Pulse never tells anyone to buy, sell or invest.",
  "countries": {
   "458": {
@@ -4576,6 +4576,21 @@
     ],
     "Inflation": [
      {
+      "h": "Bank of Canada cites 3.1% October inflation as too high",
+      "date": "9 Dec 2026",
+      "src": "Bank of Canada",
+      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+      "sum": "In its rate decision the Bank said CPI inflation was 3.1% in October, 2.2% excluding gasoline, and that higher producer and import prices are expected to feed into consumer prices.",
+      "means": "Cost pass-through from imports could raise prices for retailers and consumers over coming months.",
+      "benefit": [
+       "Domestic producers competing with imports"
+      ],
+      "pressure": [
+       "Retailers reliant on imports",
+       "Households with tight budgets"
+      ]
+     },
+     {
       "h": "Inflation holds at 3.1% in October as gasoline and grocery prices rise",
       "date": "16 Nov 2026",
       "src": "BNN Bloomberg",
@@ -4593,6 +4608,21 @@
     ],
     "Unemployment": [
      {
+      "h": "Canada gains 24,000 jobs in November; unemployment rate falls to 6.4%",
+      "date": "4 Dec 2026",
+      "src": "BNN Bloomberg (Statistics Canada data)",
+      "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/04/unemployment-falls-to-64-amid-gain-of-24000-jobs-in-november-statcan/",
+      "sum": "Statistics Canada data showed 24,000 jobs added in November after about 114,000 lost over the prior three months; the rate fell to 6.4% from 6.7%, partly because about 57,000 fewer people were looking for work. Average hourly wages rose 2.4% year on year.",
+      "means": "A steadier job market could support household spending, though slower participation may limit how far the rate decline reflects hiring.",
+      "benefit": [
+       "Finance, insurance and real estate employers",
+       "Construction firms"
+      ],
+      "pressure": [
+       "Manufacturing and information-sector workers"
+      ]
+     },
+     {
       "h": "Unemployment rate rises to 6.7% in October",
       "date": "6 Nov 2026",
       "src": "Statistics Canada",
@@ -4609,6 +4639,23 @@
      }
     ],
     "Policy interest rate": [
+     {
+      "h": "Bank of Canada raises its policy rate to 2.75%",
+      "date": "9 Dec 2026",
+      "src": "Bank of Canada",
+      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+      "sum": "The Bank raised its overnight rate target by 0.25 points to 2.75%, after October CPI inflation of 3.1% (2.2% excluding gasoline). It said growth is likely to slow in Q4 because of new US tariffs; the next announcement is 27 January 2027.",
+      "means": "Borrowing costs could rise for variable-rate mortgage and business loan holders, while the Canadian dollar may firm.",
+      "benefit": [
+       "Savers",
+       "Importers if the dollar firms"
+      ],
+      "pressure": [
+       "Variable-rate borrowers",
+       "Housing and construction firms",
+       "Export-oriented manufacturers"
+      ]
+     },
      {
       "h": "Bank of Canada raises policy rate to 2.5%, first hike in three years",
       "date": "28 Oct 2026",
@@ -9871,6 +9918,22 @@
     ],
     "Inflation": [
      {
+      "h": "US consumer prices fell 0.1% in November; annual rate 3.7%",
+      "date": "10 Dec 2026",
+      "src": "US Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "sum": "BLS reported the CPI fell 0.1% in November after rising 0.4% in October, with the 12-month rate at 3.7%. Gasoline fell 8.6% on the month; core prices rose 0.2% (2.9% over 12 months), and food rose 0.5%.",
+      "means": "Lower fuel prices could ease costs for transport-heavy businesses and households, while food and shelter costs may keep budgets tight.",
+      "benefit": [
+       "Households with long commutes",
+       "Transport and delivery firms"
+      ],
+      "pressure": [
+       "Fuel retailers",
+       "Lower-income households facing food and rent costs"
+      ]
+     },
+     {
       "h": "Consumer prices rose 0.4% in October; annual rate not published",
       "date": "10 Nov 2026",
       "src": "Bureau of Labor Statistics",
@@ -9884,17 +9947,25 @@
        "Households with fuel-heavy budgets",
        "Transport and delivery firms"
       ]
-     },
-     {
-      "h": "PCE price index rose 2.1% annualised in Q3",
-      "date": "25 Nov 2026",
-      "src": "Bureau of Economic Analysis",
-      "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
-      "sum": "The PCE price index rose 2.1% in Q3, down from 5.0% in Q2; excluding food and energy it rose 2.5%, down from 3.3%.",
-      "means": "Slower quarterly inflation could ease some pressure on the Fed, though monthly CPI data for October were firmer."
      }
     ],
     "Unemployment": [
+     {
+      "h": "US payrolls change by -6,000 in November; unemployment rate 4.0%",
+      "date": "4 Dec 2026",
+      "src": "US Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/news.Release/empsit.htm",
+      "sum": "BLS reported total nonfarm employment was essentially unchanged in November (-6,000) and the unemployment rate was 4.0%. Health care added 17,000 jobs and manufacturing 13,000, while transportation and warehousing lost 13,000.",
+      "means": "Flat hiring could temper wage growth and consumer spending, particularly in logistics and retail.",
+      "benefit": [
+       "Healthcare employers seeking staff",
+       "Manufacturers hiring"
+      ],
+      "pressure": [
+       "Logistics and warehousing workers",
+       "Retail workers"
+      ]
+     },
      {
       "h": "Unemployment rate at 4.0% in November; payrolls fall by 6,000",
       "date": "4 Dec 2026",
@@ -9910,17 +9981,26 @@
        "Job seekers in slowing sectors",
        "Businesses reliant on consumer demand"
       ]
-     },
-     {
-      "h": "Unemployment rate at 4.1% in October",
-      "date": "6 Nov 2026",
-      "src": "Bureau of Labor Statistics",
-      "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm",
-      "sum": "The unemployment rate was 4.1%, little changed from September, with about 7.1 million people unemployed. Payrolls rose 165,000.",
-      "means": "A steady jobless rate could support household spending while keeping hiring competitive for employers."
      }
     ],
     "Policy interest rate": [
+     {
+      "h": "Fed raises federal funds target range to 4-4.25%",
+      "date": "9 Dec 2026",
+      "src": "Federal Reserve",
+      "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "sum": "The FOMC raised the target range by 0.25 points, to 4 to 4.25%, with no dissents recorded. Its statement said inflation remains elevated and that the increase is meant to support a return to its 2% goal; it said job gains have kept pace with the workforce.",
+      "means": "Borrowing costs could rise for variable-rate loans and new mortgages, and may slow some interest-sensitive spending.",
+      "benefit": [
+       "Savers",
+       "Lenders earning interest on loans"
+      ],
+      "pressure": [
+       "Borrowers with variable-rate loans",
+       "Housing and construction firms",
+       "Highly indebted companies"
+      ]
+     },
      {
       "h": "Federal funds target range held at 3.75-4%",
       "date": "28 Oct 2026",
