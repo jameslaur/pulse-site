@@ -1640,22 +1640,23 @@ const liveNow = () => { try { return !!LIVE; } catch (e) { return false; } };   
 const RM_RES = [['all', 'All four together'], ['minerals', 'Minerals'], ['oil', 'Oil'], ['gas', 'Natural gas'], ['coal', 'Coal']];
 const METRICS = {};
 RM_RES.forEach(([r, n]) => {
-  METRICS['RM:size:' + r] = {head: 'size', name: n + ' · production size', title: n + ' production size', unit: 'US$ billions a year', kind: 'log', ramp: 'res',
+  METRICS['RM:size:' + r] = {head: 'size', name: n + ' · production size', title: (r === 'all' ? 'Raw materials' : n) + ' production size', unit: 'US$ billions a year', kind: 'log', ramp: 'res',
     get: id => { const x = liveNow() && LIVE.rawmat && LIVE.rawmat[id]; return x && x[r] ? x[r].usd : null; },
     yr: id => LIVE.rawmat[id][r].year, fmt: v => v < 1 ? '$' + Math.round(v * 1000) + 'm' : '$' + (v < 100 ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + 'bn',
-    note: 'What a country digs or pumps out in a year, after costs (World Bank, latest year). Brighter = bigger. Not part of any score.'};
-  METRICS['RM:dep:' + r] = {head: 'dep', name: n + ' · dependence', title: n + ' dependence', unit: '% of GDP', kind: 'sqrt', ramp: 'res',
+    note: 'What a country digs or pumps out in a year, after costs (World Bank, latest year). Yellow = a lot, dark purple = none. Not part of any score.'};
+  METRICS['RM:dep:' + r] = {head: 'dep', name: n + ' · dependence', title: (r === 'all' ? 'Raw materials' : n) + ' dependence', unit: '% of GDP', kind: 'sqrt', ramp: 'res',
     get: id => { const x = liveNow() && LIVE.rawmat && LIVE.rawmat[id]; return x && x[r] ? x[r].pct : null; },
     yr: id => LIVE.rawmat[id][r].year, fmt: v => (v < 10 ? v.toFixed(1) : Math.round(v)) + '% of GDP',
-    note: 'Its share of the whole economy (World Bank, latest year). Brighter = leans on it more. Not part of any score.'};
+    note: 'Its share of the whole economy (World Bank, latest year). Yellow = leans on it a lot, dark purple = not at all. Not part of any score.'};
 });
 METRICS['RM:size:minerals'].note += ' Minerals = tin, gold, lead, zinc, iron, copper, nickel, silver, bauxite, phosphate only (no lithium or rare earths).';
 METRICS['RM:dep:minerals'].note += ' Minerals = tin, gold, lead, zinc, iron, copper, nickel, silver, bauxite, phosphate only.';
 METRICS['MURDER'] = {head: 'crime', name: 'Murder rate', title: 'Murder rate', unit: 'per 100,000 people', kind: 'sqrt', ramp: 'crime',
   get: id => { const x = liveNow() && LIVE.safety && LIVE.safety[id]; return x ? x.v : null; },
   yr: id => LIVE.safety[id].year, fmt: v => v.toFixed(1) + ' per 100,000',
-  note: 'Murders per 100,000 people (UNODC via World Bank, latest year, so years differ). Countries count crime differently. Brighter = more. Not part of any score.'};
-const RAMPS = {res: d3.interpolateRgbBasis(['#3F5B80', '#2F86A6', '#3FB8A0', '#B7DF6B', '#F7E479']), crime: d3.interpolateRgbBasis(['#5B4B7A', '#9A4E86', '#D4577A', '#F18B5C', '#F9D983'])};
+  note: 'Murders per 100,000 people (UNODC via World Bank, latest year, so years differ). Countries count crime differently. Dark purple = more murders, yellow = fewer. Not part of any score.'};
+const PY = ['#46085C', '#3B528B', '#21908D', '#5DC863', '#FDE725'];     // dark purple, blue, teal, green, bright yellow: distinct colours, not shades
+const RAMPS = {res: d3.interpolateRgbBasis(PY), crime: d3.interpolateRgbBasis(PY.slice().reverse())};   // raw materials: none = dark purple, a lot = yellow. Murder rate: reversed, more murders = darker purple
 let metSel = null, metCache = null;
 function metInfo(key){                         // the figures behind one map filter: value per country, and how a value maps to colour 0-100
   if (metCache && metCache.key === key) return metCache;
@@ -1682,7 +1683,7 @@ function renderFilterMenu(){
 }
 function filterMenuHTML(menu, selInd, selK, withMet){      // one menu design for the globe and for Charts
   const openGroups = new Set([...menu.querySelectorAll('.fexp[aria-expanded="true"]')].map(b => b.dataset.exp)); if (selInd && selK >= 0) openGroups.add(String(selK)); if (withMet && metSel && metSel.startsWith('RM:')) openGroups.add('rm');
-  const met = !withMet ? '' : `<li class="sep" role="separator"></li><li role="none" class="fgrp"><div class="frow"><button type="button" class="fexp fwide" data-exp="rm" aria-expanded="${openGroups.has('rm')}" aria-label="Show the raw materials choices">Raw materials ${FCHEV}</button></div><ul class="fsub" role="group" aria-label="Raw materials"${openGroups.has('rm') ? '' : ' hidden'}>${[['size', 'Production size (US$ a year)'], ['dep', 'Dependence (% of GDP)']].map(([hd, lb]) => `<li class="fhead" role="presentation">${lb}</li>` + RM_RES.map(([r, n]) => { const k = 'RM:' + hd + ':' + r, c = Object.values(DATA).filter(d => METRICS[k].get(d.id) != null).length; return `<li role="none"><button type="button" role="menuitemradio" data-k="-2" data-met="${k}" aria-checked="false"><span class="box">${FTICK}</span>${n}<span class="fcnt" title="Countries with a figure">${c}</span></button></li>`; }).join('')).join('')}</ul></li><li role="none"><button type="button" role="menuitemradio" data-k="-2" data-met="MURDER" aria-checked="false"><span class="box">${FTICK}</span>Murder rate<span class="fcnt" title="Countries with a figure">${Object.values(DATA).filter(d => METRICS.MURDER.get(d.id) != null).length}</span></button></li>`;
+  const met = !withMet ? '' : `<li class="sep" role="separator"></li><li role="none" class="fgrp"><div class="frow"><button type="button" role="menuitemradio" data-k="-2" data-met="RM:size:all" data-metgrp="RM" aria-checked="false"><span class="box">${FTICK}</span>Raw materials</button><button type="button" class="fexp" data-exp="rm" aria-expanded="${openGroups.has('rm')}" aria-label="Show the raw materials choices">${FCHEV}</button></div><ul class="fsub" role="group" aria-label="Raw materials"${openGroups.has('rm') ? '' : ' hidden'}>${[['size', 'Production size (US$ a year)'], ['dep', 'Dependence (% of GDP)']].map(([hd, lb]) => `<li class="fhead" role="presentation">${lb}</li>` + RM_RES.map(([r, n]) => { const k = 'RM:' + hd + ':' + r, c = Object.values(DATA).filter(d => METRICS[k].get(d.id) != null).length; return `<li role="none"><button type="button" role="menuitemradio" data-k="-2" data-met="${k}" aria-checked="false"><span class="box">${FTICK}</span>${n}<span class="fcnt" title="Countries with a figure">${c}</span></button></li>`; }).join('')).join('')}</ul></li><li role="none"><button type="button" role="menuitemradio" data-k="-2" data-met="MURDER" aria-checked="false"><span class="box">${FTICK}</span>Murder rate<span class="fcnt" title="Countries with a figure">${Object.values(DATA).filter(d => METRICS.MURDER.get(d.id) != null).length}</span></button></li>`;
   return FILTERS.map((n, i) => {
     const k = i - 1;
     if (i === 0) return `<li role="none"><button type="button" role="menuitemradio" data-k="-1" aria-checked="false"><span class="box">${FTICK}</span>${n}</button></li>`;
@@ -1692,7 +1693,7 @@ function filterMenuHTML(menu, selInd, selK, withMet){      // one menu design fo
 }
 function markFilter(){
   const menu = document.getElementById('fmenu'); if (!menu) return;
-  menu.querySelectorAll('button[role=menuitemradio]').forEach(x => x.setAttribute('aria-checked', String(x.dataset.met ? x.dataset.met === metSel : !metSel && +x.dataset.k === filt && (x.dataset.ind || null) === indSel)));
+  menu.querySelectorAll('button[role=menuitemradio]').forEach(x => x.setAttribute('aria-checked', String(x.dataset.metgrp ? !!metSel && metSel.startsWith('RM:') : x.dataset.met ? x.dataset.met === metSel : !metSel && +x.dataset.k === filt && (x.dataset.ind || null) === indSel)));
   const cur = document.getElementById('fcur'); if (cur) cur.textContent = filtName();
   const lt = document.getElementById('legtitle'); if (lt) lt.textContent = metSel ? METRICS[metSel].title : filt < 0 ? 'Economic score' : filtName() + ' score';
   paintLegend();
