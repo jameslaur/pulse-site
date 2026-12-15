@@ -40,6 +40,22 @@
   .fmenu button[aria-checked="true"] .box{background:var(--blue);border-color:var(--blue)}
   .fmenu button[aria-checked="false"] .box svg{display:none}
   .fmenu .sep{height:1px;background:var(--line);margin:4px 8px}
+  /* FILTER-IND-01 (15 Dec): indicator drop-downs under each area */
+  .fmenu .frow{display:flex;align-items:stretch;gap:2px}
+  .fmenu .frow>button:first-child{flex:1;width:auto}
+  .fmenu .fexp{width:40px;flex:0 0 40px;justify-content:center;padding:0;color:#A3B1C6}
+  .fmenu .fexp svg{transition:transform .15s}
+  .fmenu .fexp[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .fmenu .fsub{list-style:none;margin:0 0 4px 18px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+  .fmenu .fsub[hidden]{display:none}
+  .fmenu .fsub button{font-size:13px;padding:7px 10px;min-height:36px}
+  .fmenu .fcnt{margin-left:auto;font-size:11.5px;color:#8392AB}
+  .fmenu{max-height:min(70vh,560px);overflow-y:auto}
+  .fmenu .fwide{width:100%;justify-content:space-between}
+  .fmenu .fwide svg{transition:transform .15s;color:#A3B1C6}
+  .fmenu .fwide[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .fmenu .fhead{list-style:none;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#8392AB;padding:8px 10px 2px}
+  .legend .bar.met{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
   .search{position:relative;width:min(340px,100%)}
   .search input{width:100%;font:inherit;font-size:15px;padding:12px 14px 12px 40px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(12,20,38,.85);color:var(--ink);outline:none}
   .search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,125,255,.25)}
@@ -1307,7 +1323,7 @@ function drawScore(el, id){
     band: (svg, x, y, m) => { const g = svg.append('defs').append('linearGradient').attr('id', 'sg'+id).attr('x1', 0).attr('x2', 0).attr('y1', 1).attr('y2', 0);
       SC_STOPS.forEach(([v, c]) => g.append('stop').attr('offset', v + '%').attr('stop-color', c));
       svg.append('rect').attr('x', 3).attr('y', y(100)).attr('width', 3).attr('height', y(0)-y(100)).attr('rx', 1.5).attr('fill', `url(#sg${id})`); },
-    series:[{name:'Score', color:'rgba(201,211,226,.7)', width:2, dots: v => scale(v), data: SCORE_HIST[id].map(([yr, v]) => [new Date(yr,0,1), v, String(yr)])}]});
+    series:[{name:'Score', color:'rgba(201,211,226,.7)', width:2, dots: v => scaleScore(v), data: SCORE_HIST[id].map(([yr, v]) => [new Date(yr,0,1), v, String(yr)])}]});
 }
 /* ---------- compare: the country you're viewing is always blue; each country you add gets the next colour and keeps it until removed ---------- */
 const MAIN = '#3987e5';
@@ -1424,16 +1440,18 @@ function spark(id, n){
 const TONE = {good:'#75E0A7', bad:'#FDA29B', flat:'#A3B1C6'};
 const NAVY = '#1E3A66', OCEAN_IN = '#0D1A35', OCEAN_OUT = '#070E20', BORDER = 'rgba(120,150,200,.35)';
 /* score colours (James 1 Dec): dark red at 20 and below, dark green from 85, still deepening to 100 (90 lighter than 100) */
+for (const k in DATA) DATA[k].id = k;                // every country knows its own id (the map filters look figures up by it)
 const SC_STOPS = [[0,'#4A0808'],[20,'#8E1414'],[32,'#D2361F'],[45,'#F08A24'],[57,'#F4CF4C'],[67,'#B8DB61'],[76,'#6BC466'],[85,'#2FA354'],[92,'#188241'],[100,'#0A4E25']];
-const scale = d3.scaleLinear().domain(SC_STOPS.map(x => x[0])).range(SC_STOPS.map(x => x[1])).clamp(true);
+const scaleScore = d3.scaleLinear().domain(SC_STOPS.map(x => x[0])).range(SC_STOPS.map(x => x[1])).clamp(true);
+const scale = v => metSel ? RAMPS[METRICS[metSel].ramp](Math.max(0, Math.min(100, v)) / 100) : scaleScore(v);   // map filters swap in a plain light-to-bright ramp
 const inkOn = v => d3.hsl(scale(v)).l < 0.45 ? '#FFFFFF' : '#06111F';                  // text on a score colour
-const scaleText = v => { const c = d3.hsl(scale(v)); c.l = Math.max(c.l, 0.58); return c.formatHex(); };   // score-coloured text on the dark page
+const scaleText = v => { const c = d3.hsl(scaleScore(v)); c.l = Math.max(c.l, 0.58); return c.formatHex(); };   // score-coloured text on the dark page
 let STRIPE = null;                                                                       // "out of date" fill (James 1 Dec)
 function stripe(){ if (STRIPE) return STRIPE; const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d');
   g.fillStyle = '#3A4558'; g.fillRect(0, 0, 8, 8); g.strokeStyle = '#8D99AD'; g.lineWidth = 2;
   g.beginPath(); g.moveTo(-2, 10); g.lineTo(10, -2); g.moveTo(-2, 2); g.lineTo(2, -2); g.moveTo(6, 10); g.lineTo(10, 6); g.stroke();
   return (STRIPE = ctx.createPattern(c, 'repeat')); }
-const staleOf = d => filt >= 0 && d && d.stale ? d.stale[filt] || null : null;
+const staleOf = d => !metSel && filt >= 0 && !indSel && d && d.stale ? d.stale[filt] || null : null;
 
 /* ---------- globe ---------- */
 const stage = document.getElementById('stage');
@@ -1579,9 +1597,10 @@ function showTip(f, x, y){
   const d = DATA[f.id];
   const v = d ? scoreOf(d) : null;
   tip.innerHTML = !d ? `<b>${esc(f.properties.name)}</b><span style="color:#A3B1C6">NO DATA</span>`
-    : v == null && staleOf(d) ? `<b>${d.name}</b><span style="color:#C9D2E0">${FILTERS[filt + 1]}: out of date</span><span style="color:#A3B1C6">Last score ${Math.round(staleOf(d).score)}, in ${fmtMonth(staleOf(d).until)}. Newer figures haven’t been published, so it isn’t counted now.</span>`
-    : v == null ? `<b>${d.name}</b><span style="color:#A3B1C6">Not enough data for ${FILTERS[filt + 1]}</span>`
-    : `<b>${d.name}</b>${filt < 0 ? 'Score' : FILTERS[filt + 1] + ' score'} ${v} ${sb()} · click for details`;
+    : v == null && staleOf(d) ? `<b>${d.name}</b><span style="color:#C9D2E0">${filtName()}: out of date</span><span style="color:#A3B1C6">Last score ${Math.round(staleOf(d).score)}, in ${fmtMonth(staleOf(d).until)}. Newer figures haven’t been published, so it isn’t counted now.</span>`
+    : metSel ? (v == null ? `<b>${d.name}</b><span style="color:#A3B1C6">No ${esc(METRICS[metSel].title.toLowerCase())} figure</span>` : `<b>${d.name}</b>${esc(METRICS[metSel].title)}: ${METRICS[metSel].fmt(metInfo(metSel).vals[d.id])} (${METRICS[metSel].yr(d.id)}) · click for details`)
+    : v == null ? `<b>${d.name}</b><span style="color:#A3B1C6">Not enough data for ${filtName()}</span>`
+    : `<b>${d.name}</b>${filt < 0 ? 'Score' : filtName() + ' score'} ${v} ${sb()} · click for details`;
   tip.style.display = 'block';
   const tw = tip.offsetWidth;
   tip.style.left = Math.min(x + 14, W - tw - 8) + 'px'; tip.style.top = (y + 16) + 'px';
@@ -1614,25 +1633,102 @@ let mode = 'simple', area = null;
 
 /* ---------- globe filter: Overall score or one of the six categories (one at a time) ---------- */
 const FILTERS = ['Overall score', 'Economic growth', 'Financial stability', 'International trade', 'Investment environment', 'Government & fiscal', 'Industry & competitiveness', 'Political stability'];
-let filt = -1;                                   // -1 = Overall score; 0–5 = index into each country's cats
-function scoreOf(d){ if (filt < 0) return d.score; const c = d.cats && d.cats[filt]; return c && c[1] != null ? c[1] : null; }
+let cfilt = -1, cind = null;                      // Charts page filter (declared here because both menus are built together)
+/* RAWMAT-01 + CRIME-01 (James, 15 Dec): map-only filters that colour by a real-world figure, not a score. They never change any score.
+   Colours use a plain light-to-bright scale (no red/green) because "more oil" or "more murders" is a size, not good or bad. */
+const liveNow = () => { try { return !!LIVE; } catch (e) { return false; } };   // the menu is built before the data file has loaded
+const RM_RES = [['all', 'All four together'], ['minerals', 'Minerals'], ['oil', 'Oil'], ['gas', 'Natural gas'], ['coal', 'Coal']];
+const METRICS = {};
+RM_RES.forEach(([r, n]) => {
+  METRICS['RM:size:' + r] = {head: 'size', name: n + ' · production size', title: n + ' production size', unit: 'US$ billions a year', kind: 'log', ramp: 'res',
+    get: id => { const x = liveNow() && LIVE.rawmat && LIVE.rawmat[id]; return x && x[r] ? x[r].usd : null; },
+    yr: id => LIVE.rawmat[id][r].year, fmt: v => v < 1 ? '$' + Math.round(v * 1000) + 'm' : '$' + (v < 100 ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + 'bn',
+    note: 'What a country digs or pumps out in a year, after costs (World Bank, latest year). Brighter = bigger. Not part of any score.'};
+  METRICS['RM:dep:' + r] = {head: 'dep', name: n + ' · dependence', title: n + ' dependence', unit: '% of GDP', kind: 'sqrt', ramp: 'res',
+    get: id => { const x = liveNow() && LIVE.rawmat && LIVE.rawmat[id]; return x && x[r] ? x[r].pct : null; },
+    yr: id => LIVE.rawmat[id][r].year, fmt: v => (v < 10 ? v.toFixed(1) : Math.round(v)) + '% of GDP',
+    note: 'Its share of the whole economy (World Bank, latest year). Brighter = leans on it more. Not part of any score.'};
+});
+METRICS['RM:size:minerals'].note += ' Minerals = tin, gold, lead, zinc, iron, copper, nickel, silver, bauxite, phosphate only (no lithium or rare earths).';
+METRICS['RM:dep:minerals'].note += ' Minerals = tin, gold, lead, zinc, iron, copper, nickel, silver, bauxite, phosphate only.';
+METRICS['MURDER'] = {head: 'crime', name: 'Murder rate', title: 'Murder rate', unit: 'per 100,000 people', kind: 'sqrt', ramp: 'crime',
+  get: id => { const x = liveNow() && LIVE.safety && LIVE.safety[id]; return x ? x.v : null; },
+  yr: id => LIVE.safety[id].year, fmt: v => v.toFixed(1) + ' per 100,000',
+  note: 'Murders per 100,000 people (UNODC via World Bank, latest year, so years differ). Countries count crime differently. Brighter = more. Not part of any score.'};
+const RAMPS = {res: d3.interpolateRgbBasis(['#3F5B80', '#2F86A6', '#3FB8A0', '#B7DF6B', '#F7E479']), crime: d3.interpolateRgbBasis(['#5B4B7A', '#9A4E86', '#D4577A', '#F18B5C', '#F9D983'])};
+let metSel = null, metCache = null;
+function metInfo(key){                         // the figures behind one map filter: value per country, and how a value maps to colour 0-100
+  if (metCache && metCache.key === key) return metCache;
+  const m = METRICS[key], vals = {}; let mx = 0;
+  for (const id in DATA){ const v = m.get(id); if (v != null && isFinite(v)){ vals[id] = v; mx = Math.max(mx, v); } }
+  const lo = mx / 1e4, pos = v => m.kind === 'log' ? (v <= lo ? 0 : Math.max(0, Math.min(100, 100 * Math.log(v / lo) / Math.log(mx / lo)))) : (mx > 0 ? 100 * Math.sqrt(Math.max(0, v) / mx) : 0);
+  const inv = p => m.kind === 'log' ? lo * Math.pow(mx / lo, p / 100) : mx * Math.pow(p / 100, 2);
+  return metCache = {key, vals, mx, pos, inv, n: Object.keys(vals).length};
+}
+const shortNum = v => v >= 100 ? String(Math.round(v)) : v >= 10 ? String(Math.round(v)) : v >= 1 ? v.toFixed(1) : v > 0 ? '<1' : '0';
+let filt = -1, indSel = null, IND_LIST = [];     // filt: -1 = Overall score; 0-6 = area; indSel = one indicator inside that area (FILTER-IND-01)
+function filtName(){ if (metSel) return METRICS[metSel].title; if (indSel){ const x = IND_LIST.find(y => y.k === indSel); if (x) return x.name; } return FILTERS[filt + 1]; }
+function scoreOf(d){
+  if (metSel){ const v = metInfo(metSel).vals[d.id]; return v != null ? metInfo(metSel).pos(v) : null; }
+  if (indSel){ const v = d.iscore && d.iscore[indSel]; return v != null ? v : null; }
+  if (filt < 0) return d.score; const c = d.cats && d.cats[filt]; return c && c[1] != null ? c[1] : null;
+}
+const FTICK = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const FCHEV = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function renderFilterMenu(){
+  const menu = document.getElementById('fmenu'); if (!menu) return;
+  menu.innerHTML = filterMenuHTML(menu, indSel, filt, true); markFilter();
+  const cm = document.getElementById('cfmenu'); if (cm){ cm.innerHTML = filterMenuHTML(cm, cind, cfilt); markCFilter(); }
+}
+function filterMenuHTML(menu, selInd, selK, withMet){      // one menu design for the globe and for Charts
+  const openGroups = new Set([...menu.querySelectorAll('.fexp[aria-expanded="true"]')].map(b => b.dataset.exp)); if (selInd && selK >= 0) openGroups.add(String(selK)); if (withMet && metSel && metSel.startsWith('RM:')) openGroups.add('rm');
+  const met = !withMet ? '' : `<li class="sep" role="separator"></li><li role="none" class="fgrp"><div class="frow"><button type="button" class="fexp fwide" data-exp="rm" aria-expanded="${openGroups.has('rm')}" aria-label="Show the raw materials choices">Raw materials ${FCHEV}</button></div><ul class="fsub" role="group" aria-label="Raw materials"${openGroups.has('rm') ? '' : ' hidden'}>${[['size', 'Production size (US$ a year)'], ['dep', 'Dependence (% of GDP)']].map(([hd, lb]) => `<li class="fhead" role="presentation">${lb}</li>` + RM_RES.map(([r, n]) => { const k = 'RM:' + hd + ':' + r, c = Object.values(DATA).filter(d => METRICS[k].get(d.id) != null).length; return `<li role="none"><button type="button" role="menuitemradio" data-k="-2" data-met="${k}" aria-checked="false"><span class="box">${FTICK}</span>${n}<span class="fcnt" title="Countries with a figure">${c}</span></button></li>`; }).join('')).join('')}</ul></li><li role="none"><button type="button" role="menuitemradio" data-k="-2" data-met="MURDER" aria-checked="false"><span class="box">${FTICK}</span>Murder rate<span class="fcnt" title="Countries with a figure">${Object.values(DATA).filter(d => METRICS.MURDER.get(d.id) != null).length}</span></button></li>`;
+  return FILTERS.map((n, i) => {
+    const k = i - 1;
+    if (i === 0) return `<li role="none"><button type="button" role="menuitemradio" data-k="-1" aria-checked="false"><span class="box">${FTICK}</span>${n}</button></li>`;
+    const subs = IND_LIST.filter(x => x.cat === k && x.n > 0), open = openGroups.has(String(k));
+    return `${i === 1 ? '<li class="sep" role="separator"></li>' : ''}<li role="none" class="fgrp"><div class="frow"><button type="button" role="menuitemradio" data-k="${k}" aria-checked="false"><span class="box">${FTICK}</span>${n}</button>${subs.length ? `<button type="button" class="fexp" data-exp="${k}" aria-expanded="${open}" aria-label="Show the ${esc(n)} indicators">${FCHEV}</button>` : ''}</div>${subs.length ? `<ul class="fsub" role="group" aria-label="${esc(n)} indicators"${open ? '' : ' hidden'}>${subs.map(s => `<li role="none"><button type="button" role="menuitemradio" data-k="${k}" data-ind="${s.k}" aria-checked="false"><span class="box">${FTICK}</span>${esc(s.name)}<span class="fcnt" title="Countries with a score for this indicator">${s.n}</span></button></li>`).join('')}</ul>` : ''}</li>`;
+  }).join('') + met;
+}
+function markFilter(){
+  const menu = document.getElementById('fmenu'); if (!menu) return;
+  menu.querySelectorAll('button[role=menuitemradio]').forEach(x => x.setAttribute('aria-checked', String(x.dataset.met ? x.dataset.met === metSel : !metSel && +x.dataset.k === filt && (x.dataset.ind || null) === indSel)));
+  const cur = document.getElementById('fcur'); if (cur) cur.textContent = filtName();
+  const lt = document.getElementById('legtitle'); if (lt) lt.textContent = metSel ? METRICS[metSel].title : filt < 0 ? 'Economic score' : filtName() + ' score';
+  paintLegend();
+}
+let LEG0 = null;
+function paintLegend(){                          // the key under the globe follows the filter: scores 0-100, or the real figure with its own scale
+  const bar = document.querySelector('.legend .bar'), tk = document.querySelector('.legend .ticks'), note = document.getElementById('legnote'); if (!bar || !tk || !note) return;
+  if (!LEG0) LEG0 = {ticks: tk.innerHTML, note: note.textContent};
+  if (!metSel){ bar.style.background = ''; bar.classList.remove('met'); tk.innerHTML = LEG0.ticks; note.textContent = LEG0.note; return; }
+  const m = METRICS[metSel], info = metInfo(metSel), ramp = RAMPS[m.ramp];
+  bar.style.background = 'linear-gradient(90deg,' + d3.range(0, 11).map(i => ramp(i / 10)).join(',') + ')'; bar.classList.add('met');
+  const lab = v => m.kind === 'log' ? (v < 1 ? '$' + Math.round(v * 1000) + 'm' : '$' + (v < 10 ? v.toFixed(1) : Math.round(v)) + 'bn') : (m.unit.startsWith('%') ? (v < 10 ? v.toFixed(1) : Math.round(v)) + '%' : (v < 10 ? v.toFixed(1) : String(Math.round(v))));
+  tk.innerHTML = [0, 25, 50, 75, 100].map(p => `<span>${p === 0 && m.kind !== 'log' ? '0' : lab(info.inv(p))}</span>`).join('');
+  note.textContent = m.note + ` ${info.n} of ${Object.keys(DATA).length} countries have a figure.`;
+}
+function setMetric(key){                         // a map-only filter (raw materials, murder rate): colours by a real figure, never a score
+  metSel = key; metCache = null; filt = -1; indSel = null; markFilter(); draw(); if (typeof renderQuick === 'function') renderQuick();
+}
+function setFilter(k, ind){                      // one choice at a time: Overall, an area, or one indicator inside an area
+  metSel = null; metCache = null; filt = k; indSel = ind || null; markFilter(); draw(); if (typeof renderQuick === 'function') renderQuick();
+  if (selected && DATA[selected.id]){ area = filt >= 0 ? filt : null; renderPanel(); panel.scrollTop = 0; }
+}
 (function initFilter(){
   const btn = document.getElementById('fbtn'), menu = document.getElementById('fmenu');
-  const tick = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  menu.innerHTML = FILTERS.map((n, i) => `${i === 1 ? '<li class="sep" role="separator"></li>' : ''}<li role="none"><button type="button" role="menuitemradio" data-k="${i - 1}" aria-checked="${i === 0}"><span class="box">${tick}</span>${n}</button></li>`).join('');
-  const open = o => { menu.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); if (o) menu.querySelector('[aria-checked="true"]').focus(); };
+  renderFilterMenu();
+  const open = o => { menu.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); if (o){ const c = menu.querySelector('[aria-checked="true"]'); if (c){ const g = c.closest('.fsub'); if (g) g.hidden = false; c.focus(); } } };
   btn.onclick = e => { e.stopPropagation(); open(!menu.classList.contains('open')); };
   menu.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
-    filt = +b.dataset.k;                                           // ticking one unticks the other (one at a time)
-    menu.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b));
-    document.getElementById('fcur').textContent = FILTERS[filt + 1];
-    document.getElementById('legtitle').textContent = filt < 0 ? 'Economic score' : FILTERS[filt + 1] + ' score';
-    open(false); btn.focus(); draw(); if (typeof renderQuick === 'function') renderQuick();
-    if (selected && DATA[selected.id]){ area = filt >= 0 ? filt : null; renderPanel(); panel.scrollTop = 0; }
+    if (b.dataset.exp !== undefined){                                // the little arrow: show or hide that area's indicators
+      const sub = b.closest('.fgrp').querySelector('.fsub'); const o = sub.hidden; sub.hidden = !o; b.setAttribute('aria-expanded', o); return;
+    }
+    if (b.dataset.met) setMetric(b.dataset.met); else setFilter(+b.dataset.k, b.dataset.ind); open(false); btn.focus();
   };
   menu.onkeydown = e => {
-    const items = [...menu.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+    const items = [...menu.querySelectorAll('button')].filter(b => b.offsetParent !== null), i = items.indexOf(document.activeElement);
     if (e.key === 'ArrowDown'){ e.preventDefault(); items[(i + 1) % items.length].focus(); }
     if (e.key === 'ArrowUp'){ e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
     if (e.key === 'Escape'){ open(false); btn.focus(); }
@@ -1682,7 +1778,7 @@ function renderPanel(){
       <button type="button" data-m="advanced" aria-pressed="${mode==='advanced'}">Advanced</button>
     </div>
     <h3>Seven areas ${sb(' style="margin-left:6px"')} <span style="text-transform:none;letter-spacing:0;font-weight:400">· tap one for news</span></h3>
-    <div class="cats">${d.cats.map(([n,s], k) => `<button type="button" class="cat" data-k="${k}"><div><span class="nm">${icon(n, 16)}${n}</span><b>${s != null ? s : (d.stale && d.stale[k]) ? '<small class="oodl">Out of date</small>' : '–'}</b></div><div class="track${s == null && d.stale && d.stale[k] ? ' stripe' : ''}"><div class="fill" style="width:${s || 0}%;background:${s != null ? scale(s) : 'transparent'}"></div></div><span class="more">${(AREAS[f.id][n] && AREAS[f.id][n].news.length) ? AREAS[f.id][n].news.length + ' news · ' : ''}Details →</span></button>`).join('')}</div>
+    <div class="cats">${d.cats.map(([n,s], k) => `<button type="button" class="cat" data-k="${k}"><div><span class="nm">${icon(n, 16)}${n}</span><b>${s != null ? s : (d.stale && d.stale[k]) ? '<small class="oodl">Out of date</small>' : '–'}</b></div><div class="track${s == null && d.stale && d.stale[k] ? ' stripe' : ''}"><div class="fill" style="width:${s || 0}%;background:${s != null ? scaleScore(s) : 'transparent'}"></div></div><span class="more">${(AREAS[f.id][n] && AREAS[f.id][n].news.length) ? AREAS[f.id][n].news.length + ' news · ' : ''}Details →</span></button>`).join('')}</div>
     <h3>Key indicators · real data</h3>
     ${d.inds.map(i => `<div class="ind">
         <div class="row top"><span class="name">${i.n}</span>${spark(f.id, i.n)}<span class="val">${i.v}</span></div>
@@ -1709,6 +1805,7 @@ function renderArea(f, d){
     <button type="button" class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${d.name}</button>
     <div class="ahead"><span class="aico">${icon(name, 24)}</span><h1 style="font-size:26px">${name}</h1></div>
     <div style="display:flex;align-items:center;gap:8px;margin:6px 0 16px"><span style="font-size:28px;font-weight:600;color:${score != null ? scaleText(score) : '#A3B1C6'}">${score != null ? score : 'Not enough data'}</span>${sb()}</div>
+    ${indSel && IND_LIST.some(x => x.k === indSel && x.cat === area) ? (() => { const v = d.iscore && d.iscore[indSel]; return `<p class="abasis" id="indnote">Globe colour: <b>${esc(filtName())}</b> · ${v != null ? 'score ' + v + ' out of 100' : 'no score for this country yet'}. An indicator’s score is 70% how strong its latest figure is and 30% which way it moved over the last year.</p>`; })() : ''}
     ${(() => { const c = SC && SC.countries[f.id]; const b = c && c.based_on[area]; if (!b) return ''; const [h, t] = b.split(' of '); return +t ? `<p class="abasis">Based on ${h} of ${t} indicators${score == null ? '' : '.'}</p>` : '<p class="abasis">No indicators are available for this area yet.</p>'; })()}
     ${(() => { const c = SC && SC.countries[f.id]; const v = c && c.cover && c.cover[area]; if (v == null || v >= 1) return ''; const pc = Math.round(v * 100);
       return v < 0.8 ? `<p class="apart" id="partnote"><b>Partial picture.</b> This score rests on about ${pc}% of what Pulse normally measures for this area. The other figures are not available to Pulse for this country, so the real picture could look different. Read the score as a starting point.</p>` : `<p class="abasis">Rests on about ${pc}% of what Pulse normally measures for this area.</p>`; })()}
@@ -1837,11 +1934,13 @@ function applyScores(sc){
     const r = v => v == null ? null : Math.round(v);
     d.score = r(c.overall);
     d.cats = d.cats.map(([n], k) => [n, r(c.cats[k])]);
-    d.stale = c.stale || {};
+    d.stale = c.stale || {}; d.iscore = {}; for (const k in (c.inds || {})) d.iscore[k] = r(c.inds[k]);
     SCORE_HIST[id] = c.hist.filter(h => h[1] != null).map(h => [new Date(+h[0].slice(0, 4), +h[0].slice(5) - 1, 1), h[1], fmtMonth(h[0])]);
   }
+  IND_LIST = (sc.ind_list || []).map(x => ({...x, n: Object.values(sc.countries).filter(c => c.inds && c.inds[x.k] != null).length})); renderFilterMenu();
   const lb = document.getElementById('legbadge'); if (lb) lb.style.display = 'none';
   const ln = document.getElementById('legnote'); if (ln) ln.textContent = `Pulse covers ${Object.keys(sc.countries).length} countries so far. Scores are out of 100, from checked official data, and update when new figures are released. Small islands are drawn a little larger than life so you can see them.`;
+  LEG0 = null; paintLegend();
   if (features.length) draw();
   if (typeof renderQuick === 'function') renderQuick();
   if (document.body.classList.contains('view-charts')) renderCharts();
@@ -1852,18 +1951,24 @@ function fmtMonth(m){ return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','S
    Today = ranked by current score. Other tabs = ranked by growth since then: points gained, where points gained
    inside the 40-70 band count 1.2x (countries becoming more dependable). Drops are weighted the same way. */
 const PERIODS = [['today','Today',0],['3m','3M',3],['6m','6M',6],['1y','1Y',12],['5y','5Y',60],['10y','10Y',120],['all','All time',null]];
-let cfilt = -1, cper = 'today', copen = null;
+let cper = 'today', copen = null;   // cind = one indicator inside the chosen area (FILTER-IND-01)
+function cname(){ if (cind){ const x = IND_LIST.find(y => y.k === cind); if (x) return x.name; } return FILTERS[cfilt + 1]; }
+function markCFilter(){
+  const m = document.getElementById('cfmenu'); if (!m) return;
+  m.querySelectorAll('button[role=menuitemradio]').forEach(x => x.setAttribute('aria-checked', String(+x.dataset.k === cfilt && (x.dataset.ind || null) === cind)));
+}
 function boosted(a, b){
   const lo = Math.min(a, b), hi = Math.max(a, b), ov = (x, y) => Math.max(0, Math.min(hi, y) - Math.max(lo, x));
   const g = ov(0, 40) + 1.2 * ov(40, 70) + ov(70, 100); return b >= a ? g : -g;
 }
-function cseries(id, k){                       // [month, value] for overall (k=-1) or category k
+function cseries(id, k, ind){                  // [month, value] for overall (k=-1), category k, or one indicator
   const c = SC && SC.countries[id]; if (!c) return [];
+  if (ind){ const v = c.ihist && c.ihist[ind]; return v ? c.hist.map((h, i) => [h[0], v[i]]).filter(h => h[1] != null) : []; }
   return c.hist.map(h => [h[0], h[k + 2]]).filter(h => h[1] != null);
 }
 function monthsBack(m, n){ const y = +m.slice(0, 4), mo = +m.slice(5) - 1 - n; const d = new Date(y, mo, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
 function crow(id){
-  const s = cseries(id, cfilt); if (!s.length) return {id, s, now:null};
+  const s = cseries(id, cfilt, cind); if (!s.length) return {id, s, now:null};
   const last = s[s.length - 1], P = PERIODS.find(p => p[0] === cper);
   let base = null, win;
   if (cper === 'today'){ const b = s.filter(h => h[0] <= monthsBack(last[0], 1)).pop(); base = b || null; win = s.filter(h => h[0] > monthsBack(last[0], 12)); }
@@ -1926,8 +2031,9 @@ function spk(win, col){
   return `<svg class="spk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 }
 const sign = (v, d = 1) => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(d);
+function setCFilter(k, ind){ cfilt = k; cind = ind || null; markCFilter(); renderCharts(); }
 function renderCharts(){
-  const ids = Object.keys(DATA), meas = FILTERS[cfilt + 1], P = PERIODS.find(p => p[0] === cper);
+  const ids = Object.keys(DATA), meas = cname(), P = PERIODS.find(p => p[0] === cper);
   document.getElementById('cfcur').textContent = meas;
   document.querySelectorAll('#ptabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === cper));
   if (!REAL){ document.getElementById('crank').innerHTML = '<li class="nonews" style="padding:16px 0">Scores are loading…</li>'; return; }
@@ -1939,7 +2045,7 @@ function renderCharts(){
     return `<li class="crow2${copen === r.id ? ' open' : ''}" data-id="${r.id}">
       <button type="button" aria-expanded="${copen === r.id}"><span class="rk">${r.rank != null ? i + 1 : '–'}</span>
         <span class="nm" title="${d.name}">${flag(r.id, 26, 'cflag').replace('role="img"', 'aria-hidden="true"')}${SHORT[r.id] || d.name}</span>
-        ${spk(r.win, col) || '<span></span>'}${shapeSVG(r.id, r.now != null && !r.stale ? scale(r.now) : '#5B6A82')}${fxCell(r.id)}<span class="gap"></span>
+        ${spk(r.win, col) || '<span></span>'}${shapeSVG(r.id, r.now != null && !r.stale ? scaleScore(r.now) : '#5B6A82')}${fxCell(r.id)}<span class="gap"></span>
         <span class="sc" style="color:${r.now != null && !r.stale ? scaleText(r.now) : 'var(--muted)'}">${r.stale ? '<small class="oodl">Out of date</small>' : r.now != null ? Math.round(r.now) : '–'}</span>
         <span class="ch" style="color:${up(r.ch)}">${r.ch != null ? sign(r.ch) + ' pts' : '–'}<small>${since}</small></span>
         <svg class="chev2" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1964,7 +2070,7 @@ function cdetail(r){
     return [n, Math.round(last[1]), from ? sign(last[1] - from[1]) : '–']; });
   const g = (AREAS[id] || {})['Economic Growth'], inv = (AREAS[id] || {})['Investment Environment'];
   const cards = d.inds.filter(i => ['GDP growth', 'Unemployment', 'Inflation'].includes(i.n));
-  return `<h3>${FILTERS[cfilt + 1]} · full history</h3><div class="chart"><div class="plot" id="cdplot"></div></div>
+  return `<h3>${cname()} · full history</h3><div class="chart"><div class="plot" id="cdplot"></div></div>
     <h3>All seven areas · change ${cper === 'today' ? 'over 1 year' : back == null ? 'over all available history' : 'over ' + P[1]}</h3>
     <table class="ctab"><tbody>${cats.map(([n, v, c]) => `<tr><td>${n}</td><td>${v}</td><td>${c}</td></tr>`).join('')}</tbody></table>
     <h3>Growth indicators · real data</h3>
@@ -1974,7 +2080,7 @@ function cdetail(r){
 }
 function drawCdetail(r){
   if (!r) return; const el = document.getElementById('cdplot'); if (!el) return;
-  lineChart(el, {h: 180, y:[0,100], fmt: v => Math.round(v) + ' / 100', aria: `${DATA[r.id].name} ${FILTERS[cfilt + 1]} by month`, notes:[{x: new Date(2020,0,1), text:'COVID-19'}],
+  lineChart(el, {h: 180, y:[0,100], fmt: v => Math.round(v) + ' / 100', aria: `${DATA[r.id].name} ${cname()} by month`, notes:[{x: new Date(2020,0,1), text:'COVID-19'}],
     marks: (cper !== 'today' && r.base) ? [{x: new Date(+r.base[0].slice(0, 4), +r.base[0].slice(5) - 1, 1), y: r.base[1], color: CCOL[r.id], label: `${PERIODS.find(p => p[0] === cper)[1]} starts · ${fmtMonth(r.base[0])}`}] : [],
     series:[{name: DATA[r.id].name, color: CCOL[r.id] || '#3987e5', width: 2.2, data: r.s.map(h => [new Date(+h[0].slice(0, 4), +h[0].slice(5) - 1, 1), h[1], fmtMonth(h[0])])}]});
   document.querySelectorAll('.golink').forEach(b => b.onclick = () => { const f = features.find(x => x.id === b.dataset.go); setView('global'); if (f) select(f, true); });
@@ -1984,12 +2090,13 @@ function drawCdetail(r){
   document.getElementById('ptabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; cper = b.dataset.p; renderCharts(); };
   const btn = document.getElementById('cfbtn'), menu = document.getElementById('cfmenu');
   const tick = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  menu.innerHTML = FILTERS.map((n, i) => `${i === 1 ? '<li class="sep" role="separator"></li>' : ''}<li role="none"><button type="button" role="menuitemradio" data-k="${i - 1}" aria-checked="${i === 0}"><span class="box">${tick}</span>${n}</button></li>`).join('');
-  const open = o => { menu.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); if (o) menu.querySelector('[aria-checked="true"]').focus(); };
+  menu.innerHTML = filterMenuHTML(menu, cind, cfilt); markCFilter();
+  const open = o => { menu.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); if (o){ const c = menu.querySelector('[aria-checked="true"]'); if (c){ const g = c.closest('.fsub'); if (g) g.hidden = false; c.focus(); } } };
   btn.onclick = e => { e.stopPropagation(); open(!menu.classList.contains('open')); };
-  menu.onclick = e => { const b = e.target.closest('button'); if (!b) return; cfilt = +b.dataset.k;
-    menu.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); open(false); btn.focus(); renderCharts(); };
-  menu.onkeydown = e => { const items = [...menu.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+  menu.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.exp !== undefined){ const sub = b.closest('.fgrp').querySelector('.fsub'); const o = sub.hidden; sub.hidden = !o; b.setAttribute('aria-expanded', o); return; }
+    setCFilter(+b.dataset.k, b.dataset.ind); open(false); btn.focus(); };
+  menu.onkeydown = e => { const items = [...menu.querySelectorAll('button')].filter(b => b.offsetParent !== null), i = items.indexOf(document.activeElement);
     if (e.key === 'ArrowDown'){ e.preventDefault(); items[(i + 1) % items.length].focus(); }
     if (e.key === 'ArrowUp'){ e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
     if (e.key === 'Escape'){ open(false); btn.focus(); } };
@@ -2048,9 +2155,9 @@ function layoutQuick(){
 function featFromHash(h){ return features.find(x => slug(x.properties.name) === h) || features.find(x => DATA[x.id] && slug(DATA[x.id].name) === h); }   // e.g. #united-states as well as #united-states-of-america
 function paintChip(b){                            // quick-country chips follow the selected filter
   const id = b.dataset.id, v = scoreOf(DATA[id]);
-  const st = v == null ? staleOf(DATA[id]) : null;
-  b.innerHTML = `<i class="${st ? 'stripe' : ''}" style="background:${v != null ? scale(v) : NAVY};color:${v != null ? inkOn(v) : '#E6ECF5'}" title="${st ? 'Out of date' : ''}">${v != null ? v : st ? '' : '–'}</i>${flag(id, 22, 'cflag').replace('role="img"', 'aria-hidden="true"')}${DATA[id].name}${electionSoon(id) ? '<span class="esoon">Election soon</span>' : ''}${isWatched(id) ? '<span class="wst" aria-hidden="true">★</span>' : ''}`;
-  b.setAttribute('aria-label', `${DATA[id].name}, ${REAL ? '' : 'sample '}${filt < 0 ? 'score' : FILTERS[filt + 1] + ' score'} ${v != null ? v : 'not available'}${isWatched(id) ? ', on your watchlist' : ''}. Show details`);
+  const st = v == null ? staleOf(DATA[id]) : null, mv = metSel && v != null ? metInfo(metSel).vals[id] : null;
+  b.innerHTML = `<i class="${st ? 'stripe' : ''}" style="background:${v != null ? scale(v) : NAVY};color:${v != null ? inkOn(v) : '#E6ECF5'}" title="${st ? 'Out of date' : mv != null ? METRICS[metSel].fmt(mv) : ''}">${mv != null ? shortNum(mv) : v != null ? v : st ? '' : '–'}</i>${flag(id, 22, 'cflag').replace('role="img"', 'aria-hidden="true"')}${DATA[id].name}${electionSoon(id) ? '<span class="esoon">Election soon</span>' : ''}${isWatched(id) ? '<span class="wst" aria-hidden="true">★</span>' : ''}`;
+  b.setAttribute('aria-label', `${DATA[id].name}, ${REAL ? '' : 'sample '}${metSel ? METRICS[metSel].title : filt < 0 ? 'score' : filtName() + ' score'} ${v != null ? (metSel ? METRICS[metSel].fmt(metInfo(metSel).vals[id]) : v) : 'not available'}${isWatched(id) ? ', on your watchlist' : ''}. Show details`);
 }
 function renderQuick(){ document.querySelectorAll('#quick .chip[data-id]').forEach(paintChip); }
 fetch('world.json').then(r => r.json()).then(world => {
