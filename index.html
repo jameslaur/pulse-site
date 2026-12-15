@@ -1124,6 +1124,25 @@ function safetyCard(id){
     ${newsDrop(id, 'Murder rate')}
   </div>`;
 }
+/* RESERVES-01 (James, 12 Dec): foreign reserves as a context figure on the Government & Fiscal page. Never scored.
+   IMF International Financial Statistics, republished by the World Bank under CC BY 4.0. */
+function reservesCard(id){
+  const x = LIVE && LIVE.reserves && LIVE.reserves[id];
+  if (!x || (x.mo == null && x.usd == null)) return '';
+  const fmtUsd = v => v >= 100 ? '$' + Math.round(v).toLocaleString('en-US') + ' billion' : v >= 1 ? '$' + v.toFixed(1) + ' billion' : '$' + Math.round(v * 1000) + ' million';
+  const main = x.mo != null ? `${x.mo} months of imports` : fmtUsd(x.usd);
+  const yr = x.mo != null ? x.mo_year : x.usd_year;
+  const base = x.mo != null && x.mo_five != null ? `from ${x.mo_five} in ${x.mo_five_year}` : (x.usd != null && x.usd_five != null && x.mo == null ? `from ${fmtUsd(x.usd_five)} in ${x.usd_five_year}` : '');
+  const ch = x.mo != null && x.mo_five != null ? x.mo - x.mo_five : null;
+  const tone = ch == null ? 'flat' : ch > 0.2 ? 'good' : ch < -0.2 ? 'bad' : 'flat';
+  const usd = x.mo != null && x.usd != null ? `<div class="row"><span class="chg" style="color:#A3B1C6">${fmtUsd(x.usd)} in total</span><span class="meta">${x.usd_year !== yr ? x.usd_year : ''}</span></div>` : '';
+  return `<div class="ind" id="resnote">
+    <div class="row top"><span class="name">Foreign reserves</span><span class="val">${main}</span></div>
+    <div class="row"><span class="chg" style="color:${TONE[tone]}">${base}</span><span class="meta">${yr} · context only</span></div>
+    ${usd}
+    <div class="expl">${mode === 'simple' ? 'The foreign money and gold a country’s central bank holds, shown as how many months of imports it could pay for. About 3 months is a common rule of thumb; more is a bigger cushion. This is shown for information and is not part of the score. The figure counts reserves held abroad, which can be frozen or hard to use, and it says nothing about debts owed in foreign currency.' : '<span style="font-size:12px;color:#A3B1C6">Total reserves including gold, in months of imports and US dollars · IMF International Financial Statistics via World Bank WDI FI.RES.TOTL.MO and FI.RES.TOTL.CD · CC BY 4.0 · not scored. Includes reserves that may be frozen or hard to use.</span>'}</div>
+  </div>`;
+}
 const indKey = n => / per /.test(n) ? 'Exchange rate' : n;   // "US dollars per euro" etc. share the news key "Exchange rate"
 function newsDrop(id, n){
   const L = (IND_NEWS[id] || {})[n] || (IND_NEWS[id] || {})[indKey(n)] || []; if (!L.length) return '';
@@ -1699,6 +1718,7 @@ function renderArea(f, d){
     <p class="about">${AREA_ABOUT[name]}</p>
     <h3>What this score doesn’t capture</h3>
     <p class="about" id="blindnote">${AREA_BLIND[name]} A score is a starting point, not the whole story.</p>
+    ${name === 'Government & Fiscal' ? reservesCard(f.id) : ''}
     ${(() => { const sg = sigsOf(f.id).filter(x => catSite(x.cat) === name); const hasNews = name === 'Political Stability' ? !!(NEWS && NEWS.countries[f.id] && (NEWS.countries[f.id].political || []).length) : a.news.length > 0;
       const rd = (LIVE && LIVE.readings && LIVE.readings[f.id] || {}); const r = Object.values(rd).find(x => catSite(x.cat) === name);
       if (!sg.length && !hasNews && r) return '<h3>What the latest data could mean</h3><p class="about" style="margin-top:0">No recent news for this area, so this is Pulse’s reading of its latest data.</p>' + sigCard(r) + `<div class="nia">${NIA}</div>`;
