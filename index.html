@@ -1643,20 +1643,21 @@ RM_RES.forEach(([r, n]) => {
   METRICS['RM:size:' + r] = {head: 'size', name: n + ' · production size', title: (r === 'all' ? 'Raw materials' : n) + ' production size', unit: 'US$ billions a year', kind: 'log', ramp: 'res',
     get: id => { const x = liveNow() && LIVE.rawmat && LIVE.rawmat[id]; return x && x[r] ? x[r].usd : null; },
     yr: id => LIVE.rawmat[id][r].year, fmt: v => v < 1 ? '$' + Math.round(v * 1000) + 'm' : '$' + (v < 100 ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + 'bn',
-    note: 'What a country digs or pumps out in a year, after costs (World Bank, latest year). Yellow = a lot, dark purple = none. Not part of any score.'};
+    note: 'What a country digs or pumps out in a year, after costs (World Bank, latest year). Green = a lot, red = little or none. Not part of any score.'};
   METRICS['RM:dep:' + r] = {head: 'dep', name: n + ' · dependence', title: (r === 'all' ? 'Raw materials' : n) + ' dependence', unit: '% of GDP', kind: 'sqrt', ramp: 'res',
     get: id => { const x = liveNow() && LIVE.rawmat && LIVE.rawmat[id]; return x && x[r] ? x[r].pct : null; },
     yr: id => LIVE.rawmat[id][r].year, fmt: v => (v < 10 ? v.toFixed(1) : Math.round(v)) + '% of GDP',
-    note: 'Its share of the whole economy (World Bank, latest year). Yellow = leans on it a lot, dark purple = not at all. Not part of any score.'};
+    note: 'Its share of the whole economy (World Bank, latest year). Green = leans on it a lot, red = barely or not at all. Not part of any score.'};
 });
 METRICS['RM:size:minerals'].note += ' Minerals = tin, gold, lead, zinc, iron, copper, nickel, silver, bauxite, phosphate only (no lithium or rare earths).';
 METRICS['RM:dep:minerals'].note += ' Minerals = tin, gold, lead, zinc, iron, copper, nickel, silver, bauxite, phosphate only.';
 METRICS['MURDER'] = {head: 'crime', name: 'Murder rate', title: 'Murder rate', unit: 'per 100,000 people', kind: 'sqrt', ramp: 'crime',
   get: id => { const x = liveNow() && LIVE.safety && LIVE.safety[id]; return x ? x.v : null; },
   yr: id => LIVE.safety[id].year, fmt: v => v.toFixed(1) + ' per 100,000',
-  note: 'Murders per 100,000 people (UNODC via World Bank, latest year, so years differ). Countries count crime differently. Dark purple = more murders, yellow = fewer. Not part of any score.'};
-const PY = ['#46085C', '#3B528B', '#21908D', '#5DC863', '#FDE725'];     // dark purple, blue, teal, green, bright yellow: distinct colours, not shades
-const RAMPS = {res: d3.interpolateRgbBasis(PY), crime: d3.interpolateRgbBasis(PY.slice().reverse())};   // raw materials: none = dark purple, a lot = yellow. Murder rate: reversed, more murders = darker purple
+  note: 'Murders per 100,000 people (UNODC via World Bank, latest year, so years differ). Countries count crime differently. Purple = more murders, yellow = fewer. Not part of any score.'};
+const PURPLE = '#6B1E9E', YELLOW = '#FDE725';                           // only yellow and a vivid purple, so no value looks like the ocean or a country with no data
+const YP = d3.interpolateLab(YELLOW, PURPLE), PY = d3.interpolateLab(PURPLE, YELLOW);
+const RAMPS = {res: t => scaleScore(t * 100), crime: YP};   // raw materials use the same red-to-green scale as the overall score (red = little or none, green = a lot)   // both: low = yellow, high = purple (raw materials: more = purple; murder rate: more murders = purple)
 let metSel = null, metCache = null;
 function metInfo(key){                         // the figures behind one map filter: value per country, and how a value maps to colour 0-100
   if (metCache && metCache.key === key) return metCache;
