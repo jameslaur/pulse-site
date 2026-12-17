@@ -508,7 +508,7 @@
 
 <section class="charts" id="charts" aria-label="Charts">
   <div class="cwrap"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Charts</h1>
-    <p class="lead">Every country Pulse covers, ranked like a stock list. <b>Today</b> ranks by current score; the other tabs rank by how much the score has grown over that time.</p>
+    <p class="lead" id="clead">Every country Pulse covers, ranked like a stock list. <b>Today</b> ranks by current score; the other tabs rank by how much the score has grown over that time.</p>
     <div class="cbar">
       <div class="filter" id="cfilter">
         <button type="button" class="fbtn" id="cfbtn" aria-haspopup="true" aria-expanded="false" aria-controls="cfmenu">
@@ -1159,6 +1159,25 @@ function reservesCard(id){
     <div class="expl">${mode === 'simple' ? 'The foreign money and gold a country’s central bank holds, shown as how many months of imports it could pay for. About 3 months is a common rule of thumb; more is a bigger cushion. This is shown for information and is not part of the score. The figure counts reserves held abroad, which can be frozen or hard to use, and it says nothing about debts owed in foreign currency.' : '<span style="font-size:12px;color:#A3B1C6">Total reserves including gold, in months of imports and US dollars · IMF International Financial Statistics via World Bank WDI FI.RES.TOTL.MO and FI.RES.TOTL.CD · CC BY 4.0 · not scored. Includes reserves that may be frozen or hard to use.</span>'}</div>
   </div>`;
 }
+/* BANKS-01 (James, 15 Dec): bank health as context figures on the Financial Stability page. Never scored.
+   IMF Financial Soundness Indicators, republished by the World Bank under CC BY-4.0. */
+function bankCard(id){
+  const x = LIVE && LIVE.banks && LIVE.banks[id];
+  if (!x || (!x.npl && !x.cap)) return '';
+  const row = (label, o, worseWhenHigher) => {
+    if (!o) return '';
+    const ch = o.five != null ? o.v - o.five : null;
+    const tone = ch == null || Math.abs(ch) < 0.3 ? 'flat' : ((ch > 0) === worseWhenHigher ? 'bad' : 'good');
+    const base = o.five != null ? `from ${o.five}% in ${o.five_year}` : '';
+    return `<div class="row top"><span class="name">${label}</span><span class="val">${o.v}%</span></div>
+    <div class="row"><span class="chg" style="color:${TONE[tone]}">${base}</span><span class="meta">${o.year} · context only</span></div>`;
+  };
+  return `<div class="ind" id="banknote">
+    ${row('Banks’ bad loans', x.npl, true)}
+    ${row('Banks’ capital cushion', x.cap, false)}
+    <div class="expl">${mode === 'simple' ? 'Bad loans are the share of all bank loans that are 90 days or more overdue or unlikely to be repaid; lower is healthier. The capital cushion is the banks’ own core money as a share of everything they hold; higher means they can take bigger losses. These are shown for information and are not part of the score. Countries measure them in slightly different ways, so compare with care.' : '<span style="font-size:12px;color:#A3B1C6">Non-performing loans to gross loans and Tier 1 capital to assets (deposit takers) · IMF Financial Soundness Indicators via World Bank WDI FB.AST.NPER.ZS and FB.BNK.CAPA.ZS · CC BY-4.0 · not scored. National definitions differ.</span>'}</div>
+  </div>`;
+}
 const indKey = n => / per /.test(n) ? 'Exchange rate' : n;   // "US dollars per euro" etc. share the news key "Exchange rate"
 function newsDrop(id, n){
   const L = (IND_NEWS[id] || {})[n] || (IND_NEWS[id] || {})[indKey(n)] || []; if (!L.length) return '';
@@ -1633,7 +1652,7 @@ let mode = 'simple', area = null;
 
 /* ---------- globe filter: Overall score or one of the six categories (one at a time) ---------- */
 const FILTERS = ['Overall score', 'Economic growth', 'Financial stability', 'International trade', 'Investment environment', 'Government & fiscal', 'Industry & competitiveness', 'Political stability'];
-let cfilt = -1, cind = null;                      // Charts page filter (declared here because both menus are built together)
+let cfilt = -1, cind = null, cmet = null;                      // Charts page filter (declared here because both menus are built together)
 /* RAWMAT-01 + CRIME-01 (James, 15 Dec): map-only filters that colour by a real-world figure, not a score. They never change any score.
    Colours use a plain light-to-bright scale (no red/green) because "more oil" or "more murders" is a size, not good or bad. */
 const liveNow = () => { try { return !!LIVE; } catch (e) { return false; } };   // the menu is built before the data file has loaded
@@ -1679,11 +1698,11 @@ const FTICK = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true
 const FCHEV = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function renderFilterMenu(){
   const menu = document.getElementById('fmenu'); if (!menu) return;
-  menu.innerHTML = filterMenuHTML(menu, indSel, filt, true); markFilter();
-  const cm = document.getElementById('cfmenu'); if (cm){ cm.innerHTML = filterMenuHTML(cm, cind, cfilt); markCFilter(); }
+  menu.innerHTML = filterMenuHTML(menu, indSel, filt, true, metSel); markFilter();
+  const cm = document.getElementById('cfmenu'); if (cm){ cm.innerHTML = filterMenuHTML(cm, cind, cfilt, true, cmet); markCFilter(); }
 }
-function filterMenuHTML(menu, selInd, selK, withMet){      // one menu design for the globe and for Charts
-  const openGroups = new Set([...menu.querySelectorAll('.fexp[aria-expanded="true"]')].map(b => b.dataset.exp)); if (selInd && selK >= 0) openGroups.add(String(selK)); if (withMet && metSel && metSel.startsWith('RM:')) openGroups.add('rm');
+function filterMenuHTML(menu, selInd, selK, withMet, selMet){      // one menu design for the globe and for Charts
+  const openGroups = new Set([...menu.querySelectorAll('.fexp[aria-expanded="true"]')].map(b => b.dataset.exp)); if (selInd && selK >= 0) openGroups.add(String(selK)); if (withMet && selMet && selMet.startsWith('RM:')) openGroups.add('rm');
   const met = !withMet ? '' : `<li class="sep" role="separator"></li><li role="none" class="fgrp"><div class="frow"><button type="button" role="menuitemradio" data-k="-2" data-met="RM:size:all" data-metgrp="RM" aria-checked="false"><span class="box">${FTICK}</span>Raw materials</button><button type="button" class="fexp" data-exp="rm" aria-expanded="${openGroups.has('rm')}" aria-label="Show the raw materials choices">${FCHEV}</button></div><ul class="fsub" role="group" aria-label="Raw materials"${openGroups.has('rm') ? '' : ' hidden'}>${[['size', 'Production size (US$ a year)'], ['dep', 'Dependence (% of GDP)']].map(([hd, lb]) => `<li class="fhead" role="presentation">${lb}</li>` + RM_RES.map(([r, n]) => { const k = 'RM:' + hd + ':' + r, c = Object.values(DATA).filter(d => METRICS[k].get(d.id) != null).length; return `<li role="none"><button type="button" role="menuitemradio" data-k="-2" data-met="${k}" aria-checked="false"><span class="box">${FTICK}</span>${n}<span class="fcnt" title="Countries with a figure">${c}</span></button></li>`; }).join('')).join('')}</ul></li><li role="none"><button type="button" role="menuitemradio" data-k="-2" data-met="MURDER" aria-checked="false"><span class="box">${FTICK}</span>Murder rate<span class="fcnt" title="Countries with a figure">${Object.values(DATA).filter(d => METRICS.MURDER.get(d.id) != null).length}</span></button></li>`;
   return FILTERS.map((n, i) => {
     const k = i - 1;
@@ -1818,6 +1837,7 @@ function renderArea(f, d){
     <h3>What this score doesn’t capture</h3>
     <p class="about" id="blindnote">${AREA_BLIND[name]} A score is a starting point, not the whole story.</p>
     ${name === 'Government & Fiscal' ? reservesCard(f.id) : ''}
+    ${name === 'Financial Stability' ? bankCard(f.id) : ''}
     ${(() => { const sg = sigsOf(f.id).filter(x => catSite(x.cat) === name); const hasNews = name === 'Political Stability' ? !!(NEWS && NEWS.countries[f.id] && (NEWS.countries[f.id].political || []).length) : a.news.length > 0;
       const rd = (LIVE && LIVE.readings && LIVE.readings[f.id] || {}); const r = Object.values(rd).find(x => catSite(x.cat) === name);
       if (!sg.length && !hasNews && r) return '<h3>What the latest data could mean</h3><p class="about" style="margin-top:0">No recent news for this area, so this is Pulse’s reading of its latest data.</p>' + sigCard(r) + `<div class="nia">${NIA}</div>`;
@@ -1954,10 +1974,10 @@ function fmtMonth(m){ return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','S
    inside the 40-70 band count 1.2x (countries becoming more dependable). Drops are weighted the same way. */
 const PERIODS = [['today','Today',0],['3m','3M',3],['6m','6M',6],['1y','1Y',12],['5y','5Y',60],['10y','10Y',120],['all','All time',null]];
 let cper = 'today', copen = null;   // cind = one indicator inside the chosen area (FILTER-IND-01)
-function cname(){ if (cind){ const x = IND_LIST.find(y => y.k === cind); if (x) return x.name; } return FILTERS[cfilt + 1]; }
+function cname(){ if (cmet) return METRICS[cmet].title; if (cind){ const x = IND_LIST.find(y => y.k === cind); if (x) return x.name; } return FILTERS[cfilt + 1]; }
 function markCFilter(){
   const m = document.getElementById('cfmenu'); if (!m) return;
-  m.querySelectorAll('button[role=menuitemradio]').forEach(x => x.setAttribute('aria-checked', String(+x.dataset.k === cfilt && (x.dataset.ind || null) === cind)));
+  m.querySelectorAll('button[role=menuitemradio]').forEach(x => x.setAttribute('aria-checked', String(x.dataset.metgrp ? !!cmet && cmet.startsWith('RM:') : x.dataset.met ? x.dataset.met === cmet : !cmet && +x.dataset.k === cfilt && (x.dataset.ind || null) === cind)));
 }
 function boosted(a, b){
   const lo = Math.min(a, b), hi = Math.max(a, b), ov = (x, y) => Math.max(0, Math.min(hi, y) - Math.max(lo, x));
@@ -2033,12 +2053,36 @@ function spk(win, col){
   return `<svg class="spk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 }
 const sign = (v, d = 1) => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(d);
-function setCFilter(k, ind){ cfilt = k; cind = ind || null; markCFilter(); renderCharts(); }
+function setCFilter(k, ind){ cmet = null; cfilt = k; cind = ind || null; markCFilter(); renderCharts(); }
+function setCMetric(key){ cmet = key; cfilt = -1; cind = null; markCFilter(); renderCharts(); }   // Charts: rank by a real-world figure (raw materials, murder rate); never a score
+/* CHARTS-METRICS-01 (James, 15 Dec): Raw materials and Murder rate on Charts. A ranked list of each country's latest figure (no time tabs, no history). Never a score. */
+function mShort(m, v){ return m.unit.startsWith('US$') ? m.fmt(v) : m.unit === '% of GDP' ? (v < 10 ? v.toFixed(1) : Math.round(v)) + '%' : v.toFixed(1); }
+function renderChartsMetric(ids){
+  const m = METRICS[cmet], info = metInfo(cmet);
+  const rows = ids.map(id => ({id, v: info.vals[id] != null ? info.vals[id] : null})).sort((a, b) => (a.v == null) - (b.v == null) || (b.v - a.v) || a.id.localeCompare(b.id));
+  document.getElementById('crank').innerHTML = rows.map((r, i) => {
+    const d = DATA[r.id], has = r.v != null, yr = has ? m.yr(r.id) : '';
+    return `<li class="crow2${copen === r.id ? ' open' : ''}" data-id="${r.id}">
+      <button type="button" aria-expanded="${copen === r.id}"><span class="rk">${has ? i + 1 : '–'}</span>
+        <span class="nm" title="${d.name}">${flag(r.id, 26, 'cflag').replace('role="img"', 'aria-hidden="true"')}${SHORT[r.id] || d.name}</span>
+        <span></span>${shapeSVG(r.id, has ? RAMPS[m.ramp](info.pos(r.v) / 100) : '#5B6A82')}${fxCell(r.id)}<span class="gap"></span>
+        <span class="sc cmv" style="color:${has ? '#EAF0FA' : 'var(--muted)'}">${has ? mShort(m, r.v) : '–'}</span>
+        <span class="ch" style="color:var(--muted)">${has ? yr : 'no figure'}<small>${has ? m.unit : 'not published'}</small></span>
+        <svg class="chev2" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="cdet">${copen === r.id ? `<h3>${esc(m.title)}</h3><p class="about">${esc(m.note)}</p>${has ? `<div class="dline"><span>${esc(m.name)}, ${yr}</span><b>${m.fmt(r.v)}</b></div>` : '<p class="about">No figure published for this country.</p>'}<button type="button" class="golink" data-go="${r.id}">Open ${d.name} on the globe →</button>` : ''}</div></li>`;
+  }).join('');
+  document.querySelectorAll('#crank .crow2 > button').forEach(b => b.onclick = () => { const id = b.parentNode.dataset.id; copen = copen === id ? null : id; renderCharts(); });
+  document.querySelectorAll('.golink').forEach(b => b.onclick = () => { const f = features.find(x => x.id === b.dataset.go); setView('global'); setMetric(cmet); if (f) select(f, true); });
+  document.getElementById('cnote').innerHTML = `${esc(m.note)} Ranked by each country’s latest figure, so years differ; ${info.n} of ${ids.length} countries have one. This is a real-world figure, not a score, so there are no time tabs.`;
+}
 function renderCharts(){
   const ids = Object.keys(DATA), meas = cname(), P = PERIODS.find(p => p[0] === cper);
   document.getElementById('cfcur').textContent = meas;
   document.querySelectorAll('#ptabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === cper));
   if (!REAL){ document.getElementById('crank').innerHTML = '<li class="nonews" style="padding:16px 0">Scores are loading…</li>'; return; }
+  document.getElementById('ptabs').style.display = cmet ? 'none' : '';
+  const cl = document.getElementById('clead'); if (cl){ if (cl.dataset.o === undefined) cl.dataset.o = cl.innerHTML; cl.innerHTML = cmet ? 'Every country Pulse covers, ranked by one real-world figure (<b>latest year available</b>). This is information about the country, not a score.' : cl.dataset.o; }
+  if (cmet) return renderChartsMetric(ids);
   const rows = ids.map(crow).sort((a, b) => (a.rank == null) - (b.rank == null) || (b.rank - a.rank) || a.id.localeCompare(b.id));   // unranked (out of date / no history) last
   const up = v => v == null ? 'var(--muted)' : v > 0.05 ? '#3FBF7F' : v < -0.05 ? '#F06A5B' : 'var(--muted)';
   document.getElementById('crank').innerHTML = rows.map((r, i) => {
@@ -2092,12 +2136,12 @@ function drawCdetail(r){
   document.getElementById('ptabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; cper = b.dataset.p; renderCharts(); };
   const btn = document.getElementById('cfbtn'), menu = document.getElementById('cfmenu');
   const tick = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  menu.innerHTML = filterMenuHTML(menu, cind, cfilt); markCFilter();
+  menu.innerHTML = filterMenuHTML(menu, cind, cfilt, true, cmet); markCFilter();
   const open = o => { menu.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); if (o){ const c = menu.querySelector('[aria-checked="true"]'); if (c){ const g = c.closest('.fsub'); if (g) g.hidden = false; c.focus(); } } };
   btn.onclick = e => { e.stopPropagation(); open(!menu.classList.contains('open')); };
   menu.onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.exp !== undefined){ const sub = b.closest('.fgrp').querySelector('.fsub'); const o = sub.hidden; sub.hidden = !o; b.setAttribute('aria-expanded', o); return; }
-    setCFilter(+b.dataset.k, b.dataset.ind); open(false); btn.focus(); };
+    if (b.dataset.met) setCMetric(b.dataset.met); else setCFilter(+b.dataset.k, b.dataset.ind); open(false); btn.focus(); };
   menu.onkeydown = e => { const items = [...menu.querySelectorAll('button')].filter(b => b.offsetParent !== null), i = items.indexOf(document.activeElement);
     if (e.key === 'ArrowDown'){ e.preventDefault(); items[(i + 1) % items.length].focus(); }
     if (e.key === 'ArrowUp'){ e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
