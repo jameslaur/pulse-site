@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-20",
  "policy": "News is summarised in Pulse's own words with a link to the source. Every party and candidate is described the same way, using what they themselves said or did. Business notes describe practical effects only and never judge politicians. News never changes any score. Election alerts appear automatically when a national election or referendum is less than 90 days away. \"What it could mean\" notes name types of business that could benefit or feel pressure, and companies only where their own public reports or reliable news show business in that country. This is information, not investment advice: Pulse never tells anyone to buy, sell or invest.",
  "countries": {
   "458": {
@@ -17,20 +17,28 @@
      "name": "Sarawak state election",
      "date": "2026-12-12",
      "national": false,
-     "status": "scheduled",
-     "detail": "The Election Commission set 12 December as polling day for the 13th Sarawak state election, with nomination on 28 November and early voting on 8 December. A state election, not a national one.",
+     "status": "held",
+     "detail": "Held on 12 December 2026 (a state election, not a national one). The Star reported on 13 December that Gabungan Parti Sarawak (GPS) won 77 of 82 seats, DAP 3, Parti Bangsa Malaysia 1 and an independent 1; the Election Commission deferred the Belaga result because ballot boxes could not be moved safely. Final figures are published by the Election Commission.",
      "body": "Election Commission of Malaysia (SPR), via RTM",
      "url": "https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/prn-sarawak-ke-13-spr-tetapkan-12-disember-sebagai-hari-mengundi/"
     }
    ],
    "political": [
     {
-     "h": "Anwar says no cabinet reshuffle needed after Loke's resignation",
-     "date": "16 Nov 2026",
-     "src": "Bernama",
-     "url": "https://bernama.com/en/news.php?id=2635312",
-     "sum": "DAP secretary-general Anthony Loke has resigned as Transport Minister; Prime Minister Anwar Ibrahim said he had asked him to reconsider and had not yet formally accepted the resignation. Anwar said the government is stable and no urgent reshuffle is needed.",
-     "means": "A change at the Transport Ministry could affect the timing of transport projects and decisions. Existing laws and the 2027 budget are unaffected so far."
+     "h": "GPS wins 77 of 82 seats in Sarawak state election",
+     "date": "13 Dec 2026",
+     "src": "The Star",
+     "url": "https://www.thestar.com.my/news/nation/2026/12/13/gps-dominates-state-polls",
+     "sum": "Gabungan Parti Sarawak won 77 of the 82 seats in the 12 December state election, including 29 unopposed, while DAP won 3, Parti Bangsa Malaysia 1 and an independent 1. GPS chairman Abang Johari Openg said the coalition would press for Sarawak's rights under the Malaysia Agreement 1963.",
+     "means": "The state's governing arrangement could continue without change, which may keep Sarawak's existing investment and infrastructure plans on their current course. Disputes over state-federal rights may remain a topic in future talks."
+    },
+    {
+     "h": "PKR sits out Sarawak state election; Anwar and DAP give differing views",
+     "date": "26 Nov 2026",
+     "src": "The Vibes",
+     "url": "https://www.thevibes.com/articles/news/130017/anwar-pkrs-decision-to-sit-out-sarawak-polls-is-cooperation-not-submission",
+     "sum": "PKR said it would not field candidates in the 12 December Sarawak election, citing its cooperation with GPS in the unity government. Anwar called this \"cooperation, not submission\"; Sarawak DAP chairman Chong Chieng Jen said Sarawak needs a stronger opposition to hold GPS accountable.",
+     "means": "A state election: federal policy and the national budget are not changed by this decision."
     },
     {
      "h": "Parliament approves Budget 2027 allocations at committee stage",
@@ -43,14 +51,6 @@
       "Government contractors",
       "Healthcare suppliers"
      ]
-    },
-    {
-     "h": "PKR sits out Sarawak state election; Anwar and DAP give differing views",
-     "date": "26 Nov 2026",
-     "src": "The Vibes",
-     "url": "https://www.thevibes.com/articles/news/130017/anwar-pkrs-decision-to-sit-out-sarawak-polls-is-cooperation-not-submission",
-     "sum": "PKR said it would not field candidates in the 12 December Sarawak election, citing its cooperation with GPS in the unity government. Anwar called this \"cooperation, not submission\"; Sarawak DAP chairman Chong Chieng Jen said Sarawak needs a stronger opposition to hold GPS accountable.",
-     "means": "A state election: federal policy and the national budget are not changed by this decision."
     }
    ],
    "areas": {
@@ -687,6 +687,23 @@
      }
     ],
     "Policy interest rate": [
+     {
+      "h": "ECB raises its key interest rates by 0.25 points",
+      "date": "17 Dec 2026",
+      "src": "European Central Bank",
+      "url": "https://www.ecb.europa.eu/press/press_conference/visual-mps/2026/html/mopo_statement_explained_december.en.html",
+      "sum": "The ECB, which sets rates for Germany and the rest of the euro area, raised its key rates by 0.25 percentage points on 17 December. It said energy prices have stayed high for longer, that inflation will likely rise a bit further before easing next year, and that the move is meant to limit the effect of energy costs on other prices.",
+      "means": "Borrowing costs for German firms and households could rise and may slow interest-sensitive spending, while deposit returns could improve.",
+      "benefit": [
+       "Savers holding deposits",
+       "Banks earning wider lending margins"
+      ],
+      "pressure": [
+       "Borrowers with variable-rate loans",
+       "Property developers",
+       "Highly indebted companies"
+      ]
+     },
      {
       "h": "ECB holds rates, deposit rate stays at 2.50%",
       "date": "29 Oct 2026",
@@ -4644,6 +4661,23 @@
       "date": "9 Dec 2026",
       "src": "Bank of Canada",
       "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+      "sum": "The Bank of Canada raised its overnight rate target by 0.25 points to 2.75%, saying inflation is too high and cost pressures remain elevated. It reported CPI inflation of 3.1% in October, Q3 growth of 2.2%, and expects growth to slow in Q4 because of new US tariffs. The next decision is on 27 January 2027.",
+      "means": "Variable-rate loan and mortgage costs in Canada could rise and may cool borrowing, while tariff effects could add to pressure on exporters.",
+      "benefit": [
+       "Savers",
+       "Lenders earning interest on loans"
+      ],
+      "pressure": [
+       "Borrowers with variable-rate loans",
+       "Housing and construction firms",
+       "Exporters facing US tariffs"
+      ]
+     },
+     {
+      "h": "Bank of Canada raises its policy rate to 2.75%",
+      "date": "9 Dec 2026",
+      "src": "Bank of Canada",
+      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
       "sum": "The Bank raised its overnight rate target by 0.25 points to 2.75%, after October CPI inflation of 3.1% (2.2% excluding gasoline). It said growth is likely to slow in Q4 because of new US tariffs; the next announcement is 27 January 2027.",
       "means": "Borrowing costs could rise for variable-rate mortgage and business loan holders, while the Canadian dollar may firm.",
       "benefit": [
@@ -4654,22 +4688,6 @@
        "Variable-rate borrowers",
        "Housing and construction firms",
        "Export-oriented manufacturers"
-      ]
-     },
-     {
-      "h": "Bank of Canada raises policy rate to 2.5%, first hike in three years",
-      "date": "28 Oct 2026",
-      "src": "Bank of Canada",
-      "url": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
-      "sum": "The Bank of Canada raised its policy rate by 25 basis points to 2.5%, saying inflation has been higher and more persistent than expected. It projects CPI inflation near 3.5% by year-end and averaging 3% in 2027; the next decision is scheduled for 9 December.",
-      "means": "Higher borrowing costs could slow mortgage and business lending and may support savers' returns.",
-      "benefit": [
-       "Savers and holders of deposits",
-       "Banks' net interest margins"
-      ],
-      "pressure": [
-       "Mortgage holders renewing",
-       "Businesses with variable-rate debt"
       ]
      }
     ],
@@ -6276,6 +6294,23 @@
     ],
     "Policy interest rate": [
      {
+      "h": "Bank Indonesia raises BI-Rate to 6.25%",
+      "date": "16 Dec 2026",
+      "src": "Bank Indonesia",
+      "url": "https://www.bi.go.id/en/iru/highlight-news/Pages/BI-Rate-Raised-25-bps-to-6,25-Strengthening-Stability,-Supporting-Economic-Growth.aspx",
+      "sum": "Bank Indonesia raised the BI-Rate by 25 basis points to 6.25%, citing efforts to stabilise the rupiah and a pre-emptive step to keep 2027 inflation within its 2.5±1% target. It reported November CPI of 3.01% and the rupiah at Rp18,415 per US dollar on 15 December.",
+      "means": "Loan costs for Indonesian firms and households could rise, while a steadier rupiah may ease the cost of imported goods and foreign-currency debt.",
+      "benefit": [
+       "Importers",
+       "Companies with US-dollar debt",
+       "Savers"
+      ],
+      "pressure": [
+       "Borrowers with variable-rate loans",
+       "Property and consumer-credit firms"
+      ]
+     },
+     {
       "h": "Bank Indonesia raised BI-Rate 25 bps to 6.00% to support the rupiah",
       "date": "18 Nov 2026",
       "src": "Bank Indonesia",
@@ -7118,6 +7153,24 @@
     ],
     "Policy interest rate": [
      {
+      "h": "Bank of Japan raises its policy rate to about 1.5%",
+      "date": "18 Dec 2026",
+      "src": "Bank of Japan",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "sum": "The BOJ raised its uncollateralised overnight call rate target to about 1.5% by a 7-2 vote, effective 21 December. It said it will keep raising the rate and adjusting accommodation; the two dissenters (Asada and Sato) wanted to hold to assess earlier hikes and higher uncertainty.",
+      "means": "Loan and mortgage rates in Japan could edge up and the yen may find some support, which could change import costs and overseas earnings translation for firms.",
+      "benefit": [
+       "Banks and insurers",
+       "Importers if the yen strengthens",
+       "Savers"
+      ],
+      "pressure": [
+       "Variable-rate mortgage borrowers",
+       "Highly indebted companies",
+       "Exporters if the yen strengthens"
+      ]
+     },
+     {
       "h": "Bank of Japan holds rate at 1.25%; one board member proposes 1.5%",
       "date": "30 Oct 2026",
       "src": "The Edge Malaysia (Reuters)",
@@ -7440,6 +7493,22 @@
      }
     ],
     "Policy interest rate": [
+     {
+      "h": "Banxico holds its target rate at 6.25%, one member votes to raise",
+      "date": "17 Dec 2026",
+      "src": "Banco de México",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/%7B14AC4FB4-390E-3B0C-BA3D-C035E78959FF%7D.pdf",
+      "sum": "Banco de México kept its overnight target rate at 6.25%; Jonathan Heath voted for 6.50%. Headline inflation rose to 3.88% in November while core eased to 3.65%. The board said it would hold the rate at its current level for a prolonged period and that risks to inflation are tilted upward.",
+      "means": "Borrowing costs in Mexico could stay steady for some time, which may keep loan terms stable but limit relief for borrowers.",
+      "benefit": [
+       "Savers",
+       "Banks"
+      ],
+      "pressure": [
+       "Borrowers with variable-rate loans",
+       "Housing and consumer-credit firms"
+      ]
+     },
      {
       "h": "Banxico cuts policy rate to 6.25% and signals extended pause",
       "date": "5 Nov 2026",
@@ -7846,6 +7915,23 @@
      }
     ],
     "Policy interest rate": [
+     {
+      "h": "Bank of Russia keeps key rate at 14% and flags inflation risks",
+      "date": "18 Dec 2026",
+      "src": "Bank of Russia",
+      "url": "https://cbr.ru/eng/press/event/?id=33084",
+      "sum": "The Bank of Russia held its key rate at 14% on 18 December. It said inflation accelerated in recent months, estimated underlying inflation at 5% to 7%, and said that if inflation does not slow it could leave no room for cuts through 2027 or even raise the rate.",
+      "means": "Borrowing costs in Russia could stay high into 2027, which may limit credit-funded investment and consumer lending.",
+      "benefit": [
+       "Savers",
+       "Banks earning interest income"
+      ],
+      "pressure": [
+       "Borrowers",
+       "Capital-intensive firms",
+       "Homebuyers using mortgages"
+      ]
+     },
      {
       "h": "Bank of Russia holds key rate at 14%",
       "date": "23 Oct 2026",
@@ -9345,6 +9431,22 @@
     ],
     "Policy interest rate": [
      {
+      "h": "Türkiye's central bank holds its policy rate at 36%",
+      "date": "10 Dec 2026",
+      "src": "Hürriyet Daily News",
+      "url": "https://www.hurriyetdailynews.com/central-bank-holds-rate-at-36-percent-230396",
+      "sum": "The central bank kept its one-week repo rate at 36%, with the overnight lending rate at 39% and borrowing rate at 34.5%. It said tight policy will stay until price stability is reached, that underlying inflation is slowing, and that it would tighten if the outlook worsens significantly. The next meeting is on 21 January 2027.",
+      "means": "Loan costs for Turkish firms and households could remain high, which may continue to restrain credit-driven spending.",
+      "benefit": [
+       "Savers in lira deposits",
+       "Banks"
+      ],
+      "pressure": [
+       "Borrowers",
+       "Construction and retail firms reliant on credit"
+      ]
+     },
+     {
       "h": "Central bank cuts policy rate by 100 bp to 36%",
       "date": "22 Oct 2026",
       "src": "Hürriyet Daily News",
@@ -9665,6 +9767,21 @@
      }
     ],
     "Policy interest rate": [
+     {
+      "h": "Bank of England holds Bank Rate at 4% on a 5-4 vote",
+      "date": "17 Dec 2026",
+      "src": "Bank of England",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+      "sum": "The MPC kept Bank Rate at 4%. Four members voted for a rise to 4.25%; the majority said a back-to-back increase was not needed and that a rise as soon as February was possible. The Bank reported UK CPI inflation of 3.6% in November and expects a peak near 4% in mid-2027.",
+      "means": "Mortgage and loan costs could stay near current levels for now, though the split vote may signal further rises are possible in early 2027.",
+      "benefit": [
+       "Savers"
+      ],
+      "pressure": [
+       "Borrowers with variable-rate loans",
+       "Housebuilders"
+      ]
+     },
      {
       "h": "Bank Rate raised 0.25 points to 4%",
       "date": "5 Nov 2026",
@@ -10651,20 +10768,20 @@
      "name": "General election (House of Assembly)",
      "date": "2026-12-16",
      "national": true,
-     "status": "upcoming",
-     "detail": "Early general election for the 21 House of Assembly seats, called on 18 November 2026 in the Prime Minister's address to the nation; Nomination Day was 30 November 2026 and polling day is 16 December 2026. News reports said the Dominica Labour Party incumbent in Cottage was returned unopposed after no other nomination was filed. The Electoral Office publishes candidate and nomination notices.",
+     "status": "held",
+     "detail": "Held on 16 December 2026, more than a year early, after the Prime Minister called it on 18 November. Reuters (via ThePrint, 17 December) reported the Dominica Labour Party won 16 of 21 elected seats, the United Workers' Party 4 and an independent 1; an Organization of American States mission observed the vote. Official results are published by the Electoral Office.",
      "body": "Electoral Office of Dominica (date announced by the Office of the Prime Minister)",
      "url": "https://pressroomopm.gov.dm/address-to-the-nation-prime-minister-hon-roosevelt-skerrit-november-18/"
     }
    ],
    "political": [
     {
-     "h": "Early general election set for 16 December",
-     "date": "18 Nov 2026",
-     "src": "Office of the Prime Minister of Dominica",
-     "url": "https://pressroomopm.gov.dm/address-to-the-nation-prime-minister-hon-roosevelt-skerrit-november-18/",
-     "sum": "Prime Minister Roosevelt Skerrit announced that Parliament would be dissolved, with Nomination Day on 30 November and the general election on 16 December 2026, more than a year before the constitutional deadline. He said 36,923 electors were registered. The opposition United Workers Party (UWP) and Dominica Freedom Party boycotted the previous election in December 2022.",
-     "means": "Policy continues unchanged until the vote; businesses may delay some decisions until the new government's programme is known."
+     "h": "Dominica Labour Party wins 16 of 21 seats in early election",
+     "date": "17 Dec 2026",
+     "src": "Reuters via ThePrint",
+     "url": "https://theprint.in/world/dominicas-skerrit-wins-re-election-extending-22-year-rule/3128908/",
+     "sum": "Reuters reported that Prime Minister Roosevelt Skerrit's Dominica Labour Party won 16 of 21 elected seats on 16 December, the United Workers' Party won 4 and an independent won 1. Skerrit had said he wanted to avoid spending the year 'looking over my shoulder at an election'; UWP leader Thomson Fontaine had challenged the government.",
+     "means": "Continuity of the current government could mean its announced plans, such as the timeline to wind down citizenship-by-investment by 2030, stay on their current path."
     },
     {
      "h": "Nominations close: DLP fields 21 candidates, UWP 16",
