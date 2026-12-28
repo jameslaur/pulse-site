@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-27",
  "policy": "News is summarised in Pulse's own words with a link to the source. Every party and candidate is described the same way, using what they themselves said or did. Business notes describe practical effects only and never judge politicians. News never changes any score. Election alerts appear automatically when a national election or referendum is less than 90 days away. \"What it could mean\" notes name types of business that could benefit or feel pressure, and companies only where their own public reports or reliable news show business in that country. This is information, not investment advice: Pulse never tells anyone to buy, sell or invest.",
  "countries": {
   "458": {
@@ -4208,6 +4208,23 @@
     ],
     "Policy interest rate": [
      {
+      "h": "Copom holds Selic at 13.75% at its last meeting of 2026",
+      "date": "9 Dec 2026",
+      "src": "Banco Central do Brasil",
+      "url": "https://www.bcb.gov.br/content/copom/atascopom/Copom283-not20261209283.pdf",
+      "sum": "The committee voted unanimously on 8–9 December to keep the Selic at 13.75%. It projects 2026 inflation (IPCA) at 5.5%, said longer-term expectations remain above target, and said policy will stay tight for as long as needed.",
+      "means": "Financing costs for Brazilian businesses and households could stay high for longer, which may keep credit-sensitive spending subdued.",
+      "benefit": [
+       "Savers and fixed-income holders",
+       "Banks"
+      ],
+      "pressure": [
+       "Borrowers",
+       "Real estate developers",
+       "Highly indebted companies"
+      ]
+     },
+     {
       "h": "Copom holds Selic at 13.75%",
       "date": "4 Nov 2026",
       "src": "Banco Central do Brasil",
@@ -5467,6 +5484,23 @@
     ],
     "Policy interest rate": [
      {
+      "h": "ECB raises its key interest rates by 0.25 points",
+      "date": "17 Dec 2026",
+      "src": "European Central Bank",
+      "url": "https://www.ecb.europa.eu/press/press_conference/visual-mps/2026/html/mopo_statement_explained_december.en.html",
+      "sum": "The ECB, which sets rates for Germany and the rest of the euro area, raised its key rates by 0.25 percentage points on 17 December. It said energy prices have stayed high for longer, that inflation will likely rise a bit further before easing next year, and that the move is meant to limit the effect of energy costs on other prices.",
+      "means": "Borrowing costs for French firms and households could rise and may slow interest-sensitive spending, while deposit returns could improve.",
+      "benefit": [
+       "Savers holding deposits",
+       "Banks earning wider lending margins"
+      ],
+      "pressure": [
+       "Borrowers with variable-rate loans",
+       "Property developers",
+       "Highly indebted companies"
+      ]
+     },
+     {
       "h": "ECB holds deposit rate at 2.50%",
       "date": "29 Oct 2026",
       "src": "European Central Bank",
@@ -5908,6 +5942,23 @@
      }
     ],
     "Policy interest rate": [
+     {
+      "h": "RBI raises repo rate by 0.5 points to 6.00%",
+      "date": "4 Dec 2026",
+      "src": "Reserve Bank of India",
+      "url": "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+      "sum": "The Reserve Bank of India's Monetary Policy Committee raised the repo rate by 50 basis points to 6.00% at its 2–4 December meeting and kept a 'calibrated tightening' stance. Five members voted for 50 basis points and one for 25; the RBI projects 2026-27 GDP growth of 7.5% and CPI inflation of 5.3%.",
+      "means": "Loan rates linked to the repo rate could rise, which may raise financing costs for businesses and households, while deposit rates could improve.",
+      "benefit": [
+       "Savers and depositors",
+       "Banks earning wider lending margins"
+      ],
+      "pressure": [
+       "Borrowers with floating-rate loans",
+       "Property developers",
+       "Highly indebted companies"
+      ]
+     },
      {
       "h": "RBI raised repo rate 25 bps to 5.50% and shifted to 'calibrated tightening'",
       "date": "7 Oct 2026",
@@ -6686,6 +6737,23 @@
      }
     ],
     "Policy interest rate": [
+     {
+      "h": "ECB raises its key interest rates by 0.25 points",
+      "date": "17 Dec 2026",
+      "src": "European Central Bank",
+      "url": "https://www.ecb.europa.eu/press/press_conference/visual-mps/2026/html/mopo_statement_explained_december.en.html",
+      "sum": "The ECB, which sets rates for Germany and the rest of the euro area, raised its key rates by 0.25 percentage points on 17 December. It said energy prices have stayed high for longer, that inflation will likely rise a bit further before easing next year, and that the move is meant to limit the effect of energy costs on other prices.",
+      "means": "Borrowing costs for Italian firms and households could rise and may slow interest-sensitive spending, while deposit returns could improve.",
+      "benefit": [
+       "Savers holding deposits",
+       "Banks earning wider lending margins"
+      ],
+      "pressure": [
+       "Borrowers with variable-rate loans",
+       "Property developers",
+       "Highly indebted companies"
+      ]
+     },
      {
       "h": "ECB holds deposit rate at 2.50%",
       "date": "29 Oct 2026",
